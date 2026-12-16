@@ -480,7 +480,8 @@ nav.tabs button{white-space:nowrap;flex:none}
 <script id="pulse-static-shim">
 /* Публичный «Пульс»: чтение зашифрованных данных CRM и очереди заданий.
    Данные лежат в data/*.enc.json, ключ выводится из пароля в браузере.
-   Сервер не нужен. Подключается в начало <body> при публикации. */
+   Сервер не нужен. При каждом опросе отчёт заново читает файлы данных,
+   поэтому открытая страница обновляется автоматически. */
 (function () {
   window.__PULSE_STATIC__ = true;
   window.__API_BASE__ = '';
@@ -489,6 +490,10 @@ nav.tabs button{white-space:nowrap;flex:none}
   var encoder = new TextEncoder();
   var crm = null;
   var tasks = null;
+  var password = null;
+  var key = null;
+  var keyStamp = null;
+  var refreshing = null;
 
   function b64(value) {
     var raw = atob(value);
@@ -510,9 +515,9 @@ nav.tabs button{white-space:nowrap;flex:none}
     return response.json();
   }
 
-  async function deriveKey(password, salt, iterations) {
+  async function deriveKey(pass, salt, iterations) {
     var base = await crypto.subtle.importKey(
-      'raw', encoder.encode(password), 'PBKDF2', false, ['deriveKey']
+      'raw', encoder.encode(pass), 'PBKDF2', false, ['deriveKey']
     );
     return crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: salt, iterations: iterations, hash: 'SHA-256' },
@@ -520,21 +525,49 @@ nav.tabs button{white-space:nowrap;flex:none}
     );
   }
 
-  async function decryptFile(path, key) {
-    var file = await getJson(path);
-    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(file.iv) }, key, b64(file.ct));
+  async function decryptObject(file, k) {
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(file.iv) }, k, b64(file.ct));
     return JSON.parse(decoder.decode(plain));
   }
 
-  async function unlock(password) {
+  async function loadData() {
+    if (!password) throw new Error('no password');
     var meta = await getJson('data/kdf.json');
-    if (meta.v !== 1 || meta.kdf !== 'PBKDF2-SHA256') throw new Error('Формат данных не поддерживается');
-    var key = await deriveKey(password, b64(meta.salt), meta.iter);
-    var nextCRM = await decryptFile('data/crm.enc.json', key);
-    var nextTasks = await decryptFile('data/agent-tasks.enc.json', key);
-    crm = nextCRM;
-    tasks = nextTasks;
+    var salt = b64(meta.salt);
+    var stamp = Array.prototype.join.call(salt, ',') + ':' + meta.iter;
+    if (!key || keyStamp !== stamp) {
+      key = await deriveKey(password, salt, meta.iter);
+      keyStamp = stamp;
+    }
+    var ts = Date.now();
+    var files = await Promise.all([
+      getJson('data/crm.enc.json?ts=' + ts),
+      getJson('data/agent-tasks.enc.json?ts=' + ts)
+    ]);
+    crm = await decryptObject(files[0], key);
+    tasks = await decryptObject(files[1], key);
     if (crm && crm.asof) document.title = 'Digital Legacy · Пульс · ' + crm.asof;
+  }
+
+  function refresh() {
+    if (!refreshing) {
+      refreshing = loadData().finally(function () { refreshing = null; });
+    }
+    return refreshing;
+  }
+
+  async function unlock(pass) {
+    password = pass;
+    key = null;
+    keyStamp = null;
+    try {
+      await loadData();
+    } catch (error) {
+      password = null;
+      key = null;
+      keyStamp = null;
+      throw error;
+    }
   }
 
   function showLogin() {
@@ -554,24 +587,36 @@ nav.tabs button{white-space:nowrap;flex:none}
 
     var endpoint = parsed.pathname.slice('/api/'.length);
     if (endpoint === 'login') {
-      var password = '';
-      try { password = String(JSON.parse((init && init.body) || '{}').password || ''); } catch (e) {}
-      return unlock(password).then(
+      var entered = '';
+      try { entered = String(JSON.parse((init && init.body) || '{}').password || ''); } catch (e) {}
+      return unlock(entered).then(
         function () { return json({ token: 'static' }); },
         function () { return json({ error: 'Неверный пароль' }, 401); }
       );
     }
-    if (endpoint === 'logout') return Promise.resolve(json({}));
+    if (endpoint === 'logout') {
+      password = null; key = null; keyStamp = null; crm = null; tasks = null;
+      return Promise.resolve(json({}));
+    }
     if (endpoint === 'crm') {
-      if (!crm) {
+      if (!password) {
         setTimeout(showLogin, 0);
         return Promise.resolve(json({ error: 'Нужен вход' }, 401));
       }
-      return Promise.resolve(json({ crm: crm, pending: [], warning: '' }));
+      return refresh().then(
+        function () { return json({ crm: crm, pending: [], warning: '' }); },
+        function () {
+          if (crm) return json({ crm: crm, pending: [], warning: 'Обновление недоступно, показан последний загруженный снимок.' });
+          return json({ error: 'Данные временно недоступны' }, 503);
+        }
+      );
     }
     if (endpoint === 'agent-tasks') {
-      if (!tasks) return Promise.resolve(json({ error: 'Нужен вход' }, 401));
-      return Promise.resolve(json(tasks));
+      if (!password) return Promise.resolve(json({ error: 'Нужен вход' }, 401));
+      return refresh().then(
+        function () { return json(tasks); },
+        function () { return tasks ? json(tasks) : json({ error: 'Данные временно недоступны' }, 503); }
+      );
     }
     return Promise.resolve(json({ error: 'Публичная версия доступна только для чтения' }, 403));
   };

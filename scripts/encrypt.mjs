@@ -18,7 +18,15 @@ if (!crmPath || !tasksPath) throw new Error('usage: encrypt.mjs crm.json agent-t
 const outDir = process.env.PULSE_OUT_DIR || 'data';
 await mkdir(outDir, { recursive: true });
 
-const salt = webcrypto.getRandomValues(new Uint8Array(16));
+let salt = webcrypto.getRandomValues(new Uint8Array(16));
+try {
+  const prior = JSON.parse(await readFile(path.join(outDir, 'kdf.json'), 'utf8'));
+  if (prior && prior.v === 1 && prior.kdf === 'PBKDF2-SHA256' && prior.salt) {
+    salt = new Uint8Array(Buffer.from(prior.salt, 'base64'));
+  }
+} catch (error) {
+  // первого коммита ещё нет — соль создаётся заново
+}
 const base = await subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveKey']);
 const key = await subtle.deriveKey(
   { name: 'PBKDF2', salt, iterations: ITER, hash: 'SHA-256' },
