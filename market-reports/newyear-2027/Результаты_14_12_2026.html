@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ru" class="js"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Legacy — VK Реклама: три кампании, три цены подписки</title>
+<style>
+:root{
+  --bg:#0B132B; --bg2:#0A1024; --surface:#101B36; --surface2:#14223F;
+  --line:rgba(91,192,222,.16); --line2:rgba(91,192,222,.34);
+  --text:#F1F6FF; --muted:#A6B8D3; --dim:#7C8FAB;
+  --cyan:#5BC0DE; --sand:#F4D6B0; --amber:#D97706; --good:#5EEAD4; --bad:#FF9AA2;
+  --c1:#5BC0DE; --c2:#F4D6B0; --life:#D97706;
+  --r:20px; --rs:14px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  margin:0;background:
+    radial-gradient(1200px 700px at 85% -10%,rgba(91,192,222,.16),transparent 62%),
+    radial-gradient(900px 600px at -5% 25%,rgba(244,214,176,.07),transparent 60%),
+    var(--bg);
+  color:var(--text);font-family:var(--font);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;
+  overflow-x:hidden;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,footer,header{position:relative;z-index:1}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(18px) saturate(140%);background:rgba(8,14,32,.72);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:22px;height:66px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand img{width:32px;height:32px;border-radius:50%;background:#0b1020;border:1px solid var(--line);box-shadow:0 0 22px rgba(91,192,222,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.brand-text span{font-size:11px;color:var(--muted);white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);font-size:13px;padding:8px 12px;border-radius:999px;white-space:nowrap;position:relative;transition:color .2s}
+.nav a:hover{color:var(--text);text-decoration:none;background:rgba(91,192,222,.08)}
+.nav a[aria-current="true"]{color:var(--text);background:rgba(91,192,222,.12)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.date-chip{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.btn{cursor:pointer;border:1px solid var(--line2);background:rgba(91,192,222,.06);color:var(--text);font-size:13px;padding:8px 14px;border-radius:999px;transition:.18s}
+.btn:hover{background:rgba(91,192,222,.16);transform:translateY(-1px)}
+.btn.primary{background:var(--cyan);border-color:transparent;color:#071426;font-weight:600}
+.btn.primary:hover{background:#7ad2ea}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--sand));opacity:.85}
+
+.hero{padding-top:72px;padding-bottom:34px;position:relative}
+.hero::before{content:"";position:absolute;right:-160px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(91,192,222,.2),transparent 65%);filter:blur(10px);pointer-events:none;animation:float 14s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-24px,18px,0) scale(1.06)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+h1{margin:0;font-size:clamp(34px,5vw,66px);line-height:1.02;letter-spacing:-.035em;font-weight:650}
+h1 .grad{background:linear-gradient(100deg,#E9F6FF 0%,var(--cyan) 45%,var(--sand) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:24px 0 0;max-width:860px;font-size:17px;color:var(--muted)}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);background:rgba(91,192,222,.04);padding:6px 11px;border-radius:999px}
+.chip b{color:var(--text);font-weight:500}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.price-card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(91,192,222,.10),rgba(16,27,54,.75) 42%,rgba(16,27,54,.95));border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 20px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.price-card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.price-card::after{content:"";position:absolute;inset:auto -30% -60% auto;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(91,192,222,.16),transparent 65%);pointer-events:none}
+.pc-top{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.badge{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:3px 8px;color:var(--text);background:rgba(91,192,222,.08);white-space:nowrap}
+.badge.good{border-color:rgba(94,234,212,.45);color:var(--good);background:rgba(94,234,212,.07)}
+.badge.warn{border-color:rgba(255,154,162,.4);color:var(--bad);background:rgba(255,154,162,.06)}
+.pc-val{font-size:clamp(38px,4.6vw,54px);font-weight:640;letter-spacing:-.03em;margin-top:20px;line-height:1}
+.pc-val small{font-size:.45em;font-weight:500;color:var(--muted);margin-left:3px}
+.pc-sub{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.pc-meta{margin-top:16px;font-size:13px;color:var(--muted)}
+
+section{padding:56px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px;flex-wrap:wrap}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.section-head h2{margin:0;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.025em;font-weight:620;line-height:1.12}
+.section-head p{margin:10px 0 0;color:var(--muted);font-size:14.5px;max-width:760px}
+.card{min-width:0;background:linear-gradient(180deg,rgba(91,192,222,.07),rgba(16,27,54,.6) 38%,rgba(16,27,54,.85));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.card p.sub{margin:0;color:var(--muted);font-size:13px}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(91,192,222,.04);flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--muted);font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.18s}
+.seg button[aria-pressed="true"]{background:var(--cyan);color:#071426;font-weight:600}
+.seg button:hover:not([aria-pressed="true"]){color:var(--text)}
+select{background:rgba(91,192,222,.06);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;font-family:inherit}
+.note{font-size:12px;color:var(--dim);margin-top:12px}
+.note b{color:var(--muted);font-weight:500}
+
+.camp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.camp-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(180deg,rgba(91,192,222,.06),rgba(16,27,54,.75));transition:border-color .3s,transform .35s}
+.camp-card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.cc-head{display:flex;flex-direction:column;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cc-head h3{font-size:18px;margin:2px 0 0;line-height:1.25;font-weight:600}
+.cc-id{font-size:12px;color:var(--dim);font-family:var(--mono)}
+.cc-meta{display:flex;flex-direction:column;gap:4px;margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+.cc-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.cc-kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(6,13,28,.35)}
+.cc-kpi span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+.cc-kpi b{display:block;font-size:19px;font-weight:620;margin-top:3px;letter-spacing:-.01em}
+.cc-verdict{margin:18px 0 0;font-size:13.5px;color:#D7E3F6;min-height:62px}
+.cc-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn.ghost:hover{color:var(--text);background:rgba(91,192,222,.1)}
+.mini{font-size:11px;color:var(--dim);margin-top:6px}
+
+.compare-layout{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}
+.compare-layout>*{min-width:0}
+.metric-chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+.metric-chips button{border:1px solid var(--line);background:rgba(91,192,222,.03);color:var(--muted);font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.18s}
+.metric-chips button:hover{color:var(--text)}
+.metric-chips button[aria-pressed="true"]{background:rgba(91,192,222,.18);border-color:rgba(91,192,222,.55);color:var(--text)}
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 130px;align-items:center;gap:14px}
+.bar-row .lbl{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.bar-row .track{height:12px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar-row .fill{height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(91,192,222,.18)}
+.bar-row .val{text-align:right;font-size:14.5px;font-weight:600;white-space:nowrap}
+.bar-unit{font-size:11px;color:var(--dim);margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.anatomy{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.an-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:rgba(6,13,28,.3)}
+.an-row b{font-weight:650}
+.an-row .eq{color:var(--dim)}
+.an-name{flex-basis:100%;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.verdict-strip{margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:14px;padding:16px 18px;background:linear-gradient(100deg,rgba(91,192,222,.1),rgba(16,27,54,.4));font-size:14px;color:#D7E3F6}
+.verdict-strip b{color:var(--text)}
+
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:rgba(10,18,38,.6);margin-top:18px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;font-weight:500;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+th:first-child,td:first-child{text-align:left;color:var(--muted);font-weight:400}
+thead th{position:sticky;top:0;background:#0d1933}
+tbody tr:last-child td{border-bottom:0}
+td.best{color:var(--good);font-weight:650}
+.best-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--good);margin-left:7px;vertical-align:middle}
+.table-note{font-size:12px;color:var(--dim);margin-top:10px}
+
+.demo-grid{display:grid;grid-template-columns:340px 1fr;gap:14px}
+.demo-grid>*{min-width:0}
+.demo-facts{display:flex;flex-direction:column;gap:12px}
+.fact{border-left:2px solid var(--line2);padding:4px 0 4px 14px}
+.fact b{display:block;font-size:15px;font-weight:650;line-height:1.35}
+.fact span{font-size:12.5px;color:var(--muted)}
+.fact.good{border-color:var(--good)} .fact.warn{border-color:var(--sand)} .fact.bad{border-color:var(--bad)}
+.agebars{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.age-row{display:grid;grid-template-columns:64px 1fr 46px;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.age-row .t{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.age-row .f{height:100%;border-radius:99px;background:linear-gradient(90deg,rgba(91,192,222,.55),var(--cyan));width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.age-row b{text-align:right;color:var(--text);font-weight:600}
+.demo-table table{min-width:640px}
+.demo-table th,.demo-table td{padding:11px 12px}
+tr.zero td{color:var(--dim)}
+tr.zero td:first-child{color:var(--dim)}
+
+.geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.geo-grid>*{min-width:0}
+.geo-card h3{display:flex;align-items:center;gap:9px}
+.coverage{font-size:12.5px;color:var(--muted);margin:10px 0 16px}
+.coverage b{color:var(--text)}
+.city-list{display:flex;flex-direction:column;gap:8px}
+.city{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.city:last-child{border-bottom:0}
+.city span{color:var(--muted)}
+.city b{font-weight:600}
+.city small{color:var(--dim);font-size:11.5px}
+
+.winner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.winner{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(170deg,rgba(91,192,222,.08),rgba(16,27,54,.8));position:relative;overflow:hidden}
+.winner.best{border-color:rgba(94,234,212,.4)}
+.winner.worst{border-color:rgba(255,154,162,.3)}
+.winner .w-k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+.winner .w-v{font-size:38px;font-weight:650;letter-spacing:-.03em;margin-top:8px;line-height:1}
+.winner .w-v small{font-size:.45em;font-weight:500;color:var(--muted)}
+.winner h3{font-size:15px;margin:10px 0 8px;font-weight:600}
+.winner p{font-size:13.5px;color:var(--muted);margin:0}
+.winner p b{color:var(--text);font-weight:600}
+
+.concl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.concl{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:rgba(16,27,54,.6)}
+.concl h3{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:9px}
+.concl h3 i{width:7px;height:7px;border-radius:50%;background:var(--cyan);display:inline-block}
+.concl.ok h3 i{background:var(--good)} .concl.hyp h3 i{background:var(--sand)} .concl.act h3 i{background:var(--cyan)} .concl.miss h3 i{background:var(--bad)}
+.concl ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.concl li{font-size:14px;color:#D2DEEF}
+.concl li b{color:var(--text);font-weight:600}
+
+.test-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:14px}
+.test-grid>*{min-width:0}
+.card ul{margin:14px 0 0;padding-left:18px;display:grid;gap:7px;color:#D2DEEF;font-size:14px}
+.card li::marker{color:var(--dim)}
+
+.sources details{border-top:1px solid var(--line)}
+.sources details:first-of-type{border-top:0}
+.sources summary{cursor:pointer;padding:20px 0;font-size:15px;font-weight:600;list-style:none;display:flex;align-items:center;gap:10px}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary::after{content:"+";margin-left:auto;color:var(--dim);font-weight:400;font-size:18px}
+.sources details[open] summary::after{content:"–"}
+.details-body{padding:0 0 22px}
+.src-table{width:100%;border-collapse:collapse;font-size:13px;min-width:660px}
+.src-table th,.src-table td{text-align:left;white-space:normal;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--muted)}
+.src-table th{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.src-table td:first-child{color:var(--text);width:36%}
+.formula{font-family:var(--mono);font-size:12px;color:#CFDBEF;background:rgba(91,192,222,.05);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;overflow-x:auto}
+.check{display:grid;gap:9px;margin-top:8px}
+.check div{font-size:13px;color:var(--muted)}
+.check b{color:var(--text);font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.js [data-reveal]{opacity:0;transform:translateY(18px)}
+.js [data-reveal].in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .js [data-reveal]{opacity:1;transform:none}
+}
+@media (max-width:1100px){
+  .price-grid,.camp-grid,.winner-grid{grid-template-columns:1fr 1fr}
+  .compare-layout,.demo-grid,.test-grid{grid-template-columns:1fr}
+  .hero::before{display:none}
+}
+@media (max-width:820px){
+  .wrap{padding:0 18px}
+  .nav{display:none}
+  .top-actions .date-chip{display:none}
+  .price-grid,.camp-grid,.winner-grid,.geo-grid,.concl-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:86px 1fr 102px;gap:10px}
+  section{padding:40px 0}
+  .hero{padding-top:44px}
+  .cc-verdict{min-height:0}
+}
+@media (max-width:480px){
+  .price-grid{grid-template-columns:1fr}
+  .brand-text span{display:none}
+  .btn{padding:7px 11px}
+  .pc-val{font-size:42px}
+  .winner .w-v{font-size:32px}
+}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface2:#fff;--text:#111;--muted:#444;--dim:#666;--line:#ddd;--line2:#bbb;--cyan:#0b6f8a;--sand:#8a5a00;--amber:#8a5a00;--good:#0b7a5b;--bad:#a11;--c1:#0b6f8a;--c2:#8a5a00;--life:#8a5a00}
+  body{background:#fff !important;color:#111}
+  body::after{display:none !important}
+  .topbar,.no-print,.hero-chips,.metric-chips,.controls,.progress{display:none !important}
+  .wrap{max-width:none;padding:0}
+  section{padding:16px 0;break-inside:avoid}
+  .hero{padding:0 0 8px}
+  .hero::before{display:none}
+  .hero h1{font-size:30px}
+  .hero h1 .grad{background:none !important;-webkit-text-fill-color:#0b6f8a !important;color:#0b6f8a !important}
+  .card,.price-card,.camp-card,.winner,.concl,.table-scroll,.src-table{border-color:#ddd;background:#fff !important;break-inside:avoid;box-shadow:none}
+  .table-scroll{overflow:visible}
+  table{min-width:0;font-size:11px}
+  .src-table{font-size:11px}
+  .bar-row .fill{background:#0b6f8a !important}
+  .age-row .f{background:#0b6f8a !important}
+  details>*{display:block}
+  summary::after{display:none}
+  a{color:#111;text-decoration:none}
+  footer{border-color:#ddd}
+}
+</style>
+<style id="pulse-theme">
+:root{--bg:#f5f3ee;--bg2:#f5f3ee;--surface:#fffdf9;--surface2:#f7f3eb;--line:#e6e2d8;--line2:#d8d0c0;--text:#17191c;--muted:#4b4f56;--dim:#777b80;--cyan:#7a5c2e;--sand:#56708f;--amber:#b7791f;--good:#2f7a5b;--bad:#a8463c;--c1:#7a5c2e;--c2:#56708f;--life:#b7791f;--font:Onest,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--r:14px;--rs:10px}
+body{background:var(--bg);color:var(--text);font-size:15px}body::after,.hero::before{display:none}.topbar{background:rgba(245,243,238,.96)}.brand img{box-shadow:none}.hero{padding-top:38px}.hero h1{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.13;font-size:clamp(32px,4vw,48px)}h1 .grad{background:none;color:var(--cyan);-webkit-text-fill-color:var(--cyan)}.btn.primary{background:#7a5c2e;color:white}.btn.primary:hover{background:#624725}.card,.campaign-card{box-shadow:0 1px 2px rgba(23,25,28,.04),0 8px 28px rgba(23,25,28,.05)}.archive{margin:28px 0 56px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.archive summary{cursor:pointer;font-size:18px;font-weight:600}.archive p{color:var(--muted)}.archive iframe{width:100%;height:800px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+@media print{.archive iframe{display:none}}
+</style></head>
+<body><noscript><style>.controls,.metric-chips,.btn,.nav,.progress{display:none !important}.nojs{display:block !important}</style><div class="nojs" style="display:none;margin:18px auto 0;max-width:1184px;padding:14px 18px;border:1px solid rgba(244,214,176,.45);border-radius:14px;background:rgba(244,214,176,.08);color:#f3e7d6;font-size:14px">Просмотрщик не выполняет скрипты: показаны три кампании, демография и выводы. Интерактив и переключатели доступны при открытии файла в браузере (Chrome). Статичная версия для печати — в PDF рядом с файлом.</div></noscript>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <img alt="Digital Legacy" src="data:image/png;base64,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">
+      <div class="brand-text"><b>Digital Legacy</b><span>VK Реклама · аналитика</span></div>
+    </div>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#overview" aria-current="true">Обзор</a>
+      <a href="#campaigns" aria-current="false">Кампании</a>
+      <a href="#compare" aria-current="false">Сравнение</a>
+      <a href="#demographics" aria-current="false">Демография</a>
+      <a href="#geo" aria-current="false">География</a>
+      <a href="#conclusions" aria-current="false">Выводы</a>
+      <a href="#sources" aria-current="false">Источники</a>
+    </nav>
+    <div class="top-actions">
+      <span class="date-chip">Срез 14.12.2026</span>
+      <button class="btn" type="button" id="printBtn">Печать / PDF</button>
+    </div>
+  </div>
+  <div class="progress" id="progress" style="transform: scaleX(0);"></div>
+</header>
+
+<main>
+  <section class="hero wrap in" id="overview" data-reveal="">
+    <div class="eyebrow">Digital Legacy · VK Реклама · подписка на сообщество</div>
+    <h1>Три кампании.<br><span class="grad">Три цены подписки.</span></h1>
+    <p class="lead">«Жизнь» остаётся самой дешёвой — 43,25 ₽ за подписку. Среди новогодних лучше кампания 2: 47,62 ₽ против 94,08 ₽ у кампании 1. Разница — в цене клика, конверсии и в том, кого именно увидела реклама.</p>
+    <div class="hero-chips">
+      <span class="chip">Периоды: новогодние — <b>1–14 дек</b>, «Жизнь» — <b>1–6 дек</b></span>
+      <span class="chip">Подписки: <b>14 · 21 · 23</b> — по каждой кампании отдельно</span>
+      <span class="chip">Демография: <b>выгрузка VK</b> по кампаниям 1 и 2</span>
+      <span class="chip">Баланс на снимке: <b>188,12 ₽</b></span>
+    </div>
+    <div class="price-grid" id="heroPrices"><article class="price-card in" data-reveal=""><div class="pc-top"><i class="dot" style="background:var(--c1)"></i>Кампания 1<span class="badge warn">дороже всех</span></div><div class="pc-val"><span data-count="94.08142857142857" data-fmt="money">94,08 ₽</span></div><div class="pc-sub">цена подписки</div><div class="pc-meta">1&nbsp;317,14 ₽ → 14 подписок</div></article><article class="price-card in" data-reveal=""><div class="pc-top"><i class="dot" style="background:var(--c2)"></i>Кампания 2<span class="badge good">лучшая новогодняя</span></div><div class="pc-val"><span data-count="47.61904761904762" data-fmt="money">47,62 ₽</span></div><div class="pc-sub">цена подписки</div><div class="pc-meta">1&nbsp;000,00 ₽ → 21 подписок</div></article><article class="price-card in" data-reveal=""><div class="pc-top"><i class="dot" style="background:var(--life)"></i>Жизнь<span class="badge good">лучшая среди всех</span></div><div class="pc-val"><span data-count="43.24956521739131" data-fmt="money">43,25 ₽</span></div><div class="pc-sub">цена подписки</div><div class="pc-meta">994,74 ₽ → 23 подписок</div></article></div>
+  </section>
+
+  <section class="wrap" id="campaigns">
+    <div class="section-head">
+      <div>
+        <div class="kicker">01 / Кампании</div>
+        <h2>Каждая — отдельно</h2>
+        <p>Три самостоятельных результата без объединения новогодних кампаний. Периоды разные — сравнение ниже дано с этой оговоркой.</p>
+      </div>
+    </div>
+    <div class="camp-grid" id="campGrid"><article class="camp-card in" data-reveal=""><div class="cc-head"><span class="tag"><i style="background:var(--c1)"></i>Кампания 1</span><h3>«Новый год 2027 — подписки сообщества» (1)</h3><div class="cc-id">ID 46292804</div></div><div class="cc-meta"><span>Цель: Подписка на сообщество</span><span>Бюджет: 300 ₽ в день</span><span>Период: 1–14 дек (показы 8–14 дек)</span><span>Статус: «Достигнута дата …» — сокращённая запись в кабинете</span></div><div class="cc-kpis"><div class="cc-kpi"><span>Расход</span><b>1&nbsp;317,14 ₽</b></div><div class="cc-kpi"><span>Подписки</span><b>14</b></div><div class="cc-kpi"><span>Цена</span><b>94,08 ₽</b></div><div class="cc-kpi"><span>CTR</span><b>0,17 %</b></div></div><p class="cc-verdict">Самый дорогой клик и самая низкая конверсия в клик среди трёх. Часть бюджета ушла в сегменты без подписок: мужчины и 18–24.</p><div class="cc-actions"><button class="btn ghost" type="button" data-focus="c1">Демография →</button><button class="btn ghost" type="button" data-focus="compare">К сравнению ↗</button></div></article><article class="camp-card in" data-reveal=""><div class="cc-head"><span class="tag"><i style="background:var(--c2)"></i>Кампания 2</span><h3>«Новый год 2027 — подписки сообщества» (2)</h3><div class="cc-id">ID 47051850</div></div><div class="cc-meta"><span>Цель: Подписка на сообщество</span><span>Бюджет: 1 000 ₽ за всё время</span><span>Период: 1–14 дек (показы 11–14 дек)</span><span>Статус: «Достигнута дата …»; бюджет 1 000 ₽ за всё время израсходован</span></div><div class="cc-kpis"><div class="cc-kpi"><span>Расход</span><b>1&nbsp;000,00 ₽</b></div><div class="cc-kpi"><span>Подписки</span><b>21</b></div><div class="cc-kpi"><span>Цена</span><b>47,62 ₽</b></div><div class="cc-kpi"><span>CTR</span><b>0,33 %</b></div></div><p class="cc-verdict">Самая высокая конверсия в клик среди кампаний с одинаковой целью и самый дешёвый клик. Драйвер — аудитория 65+.</p><div class="cc-actions"><button class="btn ghost" type="button" data-focus="c2">Демография →</button><button class="btn ghost" type="button" data-focus="compare">К сравнению ↗</button></div></article><article class="camp-card in" data-reveal=""><div class="cc-head"><span class="tag"><i style="background:var(--life)"></i>Жизнь</span><h3>«Жизнь — подписчики Digital Legacy»</h3><div class="cc-id">ID 45376048</div></div><div class="cc-meta"><span>Цель: Подписка на сообщество</span><span>Бюджет: 1 000 ₽ (лимит)</span><span>Период: 1–6 дек</span><span>Статус: Исторический ориентир; показы 5–6 дек</span></div><div class="cc-kpis"><div class="cc-kpi"><span>Расход</span><b>994,74 ₽</b></div><div class="cc-kpi"><span>Подписки</span><b>23</b></div><div class="cc-kpi"><span>Цена</span><b>43,25 ₽</b></div><div class="cc-kpi"><span>CTR</span><b>0,21 %</b></div></div><p class="cc-verdict">Лучшая цена подписки за счёт высокого CR и низкой цены показов. Другой период и другой розыгрыш аукциона.</p><div class="cc-actions"><button class="btn ghost" type="button" data-focus="compare">К сравнению ↗</button></div></article></div>
+  </section>
+
+  <section class="wrap" id="compare">
+    <div class="section-head">
+      <div>
+        <div class="kicker">02 / Сравнение</div>
+        <h2>Кто лучше и по какому показателю</h2>
+        <p>Столбцы — выбранная метрика по трём кампаниям. Зелёная точка в таблице — лучшее значение. Это сопоставление, а не строгий A/B-тест.</p>
+      </div>
+    </div>
+    <div class="compare-layout">
+      <div class="card">
+        <h3 id="chartTitle">Цена подписки</h3>
+        <p class="sub" id="chartSub">расход ÷ подписки</p>
+        <div class="metric-chips" id="metricChips" role="group" aria-label="Показатель сравнения"><button type="button" data-metric="cps" aria-pressed="true">Цена подписки</button><button type="button" data-metric="ctr" aria-pressed="false">CTR</button><button type="button" data-metric="cpc" aria-pressed="false">CPC</button><button type="button" data-metric="cpm" aria-pressed="false">CPM</button><button type="button" data-metric="cr" aria-pressed="false">CR в кабинете</button><button type="button" data-metric="spend" aria-pressed="false">Расход</button><button type="button" data-metric="results" aria-pressed="false">Подписки</button><button type="button" data-metric="impressions" aria-pressed="false">Показы</button><button type="button" data-metric="clicks" aria-pressed="false">Клики</button></div>
+        <div class="bars" id="compareChart"><div class="bar-row"><div class="lbl"><i class="dot" style="background:var(--c1)"></i>Кампания 1</div><div class="track"><div class="fill" style="background: var(--c1); width: 100%;" data-w="100"></div></div><div class="val">94,08 ₽</div></div><div class="bar-row"><div class="lbl"><i class="dot" style="background:var(--c2)"></i>Кампания 2</div><div class="track"><div class="fill" style="background: var(--c2); width: 50.6147%;" data-w="50.61471572244914"></div></div><div class="val">47,62 ₽</div></div><div class="bar-row"><div class="lbl"><i class="dot" style="background:var(--life)"></i>Жизнь</div><div class="track"><div class="fill" style="background: var(--life); width: 45.9704%;" data-w="45.970353420553494"></div></div><div class="val">43,25 ₽</div></div></div>
+        <div class="bar-unit" id="chartUnit">Единица: ₽</div>
+        <div class="legend">
+          <span><i style="background:var(--c1)"></i>Кампания 1</span>
+          <span><i style="background:var(--c2)"></i>Кампания 2</span>
+          <span><i style="background:var(--life)"></i>Жизнь · ориентир</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Анатомия цены подписки</h3>
+        <p class="sub">CPS = CPC ÷ CR. Видно, что тянет цену вверх</p>
+        <div class="anatomy" id="anatomy"><div class="an-row"><div class="an-name"><i class="dot" style="background:var(--c1)"></i>Кампания 1</div><span>CPC <b>59,87 ₽</b></span><span class="eq">÷</span><span>CR <b>63,64 %</b></span><span class="eq">=</span><span>CPS <b>94,08 ₽</b></span></div><div class="an-row"><div class="an-name"><i class="dot" style="background:var(--c2)"></i>Кампания 2</div><span>CPC <b>25,64 ₽</b></span><span class="eq">÷</span><span>CR <b>53,85 %</b></span><span class="eq">=</span><span>CPS <b>47,62 ₽</b></span></div><div class="an-row"><div class="an-name"><i class="dot" style="background:var(--life)"></i>Жизнь</div><span>CPC <b>28,42 ₽</b></span><span class="eq">÷</span><span>CR <b>65,71 %</b></span><span class="eq">=</span><span>CPS <b>43,25 ₽</b></span></div></div>
+        <p class="note">CR — метрика кабинета: результаты ÷ клики. Это не сквозная конверсия сайта; она зависит от атрибуции VK.</p>
+      </div>
+    </div>
+    <div class="verdict-strip" id="verdictStrip"><b>Среди новогодних выигрывает кампания 2.</b> Клик дешевле в 2,3 раза (25,64 ₽ против 59,87 ₽), CTR выше (0,33 % против 0,17 %). CR у неё ниже (53,85 % против 63,64 %), но экономия на клике перекрывает это. «Жизнь» дешевле обеих за счёт CR 65,71 % и CPM 60,60 ₽ — но это другой период.</div>
+    <div class="table-scroll"><table id="metricsTable"><thead><tr><th>Показатель</th><th>Кампания 1</th><th>Кампания 2</th><th>Жизнь</th></tr></thead><tbody><tr><td>Расход</td><td class="">1&nbsp;317,14 ₽</td><td class="">1&nbsp;000,00 ₽</td><td class="">994,74 ₽</td></tr><tr><td>Показы</td><td class="">13&nbsp;002</td><td class="">11&nbsp;675</td><td class="">16&nbsp;414</td></tr><tr><td>Клики</td><td class="">22</td><td class="">39</td><td class="">35</td></tr><tr><td>Подписки</td><td class="">14</td><td class="">21</td><td class="">23</td></tr><tr><td>CTR</td><td class="">0,17 %</td><td class="best">0,33 %<span class="best-dot" title="Лучшее значение"></span></td><td class="">0,21 %</td></tr><tr><td>CR в кабинете</td><td class="">63,64 %</td><td class="">53,85 %</td><td class="best">65,71 %<span class="best-dot" title="Лучшее значение"></span></td></tr><tr><td>CPC</td><td class="">59,87 ₽</td><td class="best">25,64 ₽<span class="best-dot" title="Лучшее значение"></span></td><td class="">28,42 ₽</td></tr><tr><td>CPM</td><td class="">101,30 ₽</td><td class="">85,65 ₽</td><td class="best">60,60 ₽<span class="best-dot" title="Лучшее значение"></span></td></tr><tr><td>Цена подписки</td><td class="">94,08 ₽</td><td class="">47,62 ₽</td><td class="best">43,25 ₽<span class="best-dot" title="Лучшее значение"></span></td></tr></tbody></table></div>
+    <p class="table-note">Показы приведены по текстовому отчёту; видимые части скриншотов не позволяют независимо подтвердить их. Демография — отдельными XLSX из кабинета. Денежные значения — в рублях, проценты пересчитаны из сумм.</p>
+  </section>
+
+  <section class="wrap" id="demographics">
+    <div class="section-head">
+      <div>
+        <div class="kicker">03 / Демография</div>
+        <h2>Кто смотрел и кто подписался</h2>
+        <p>Выгрузка VK по возрасту и полу за 1–14 декабря. Переключатель меняет кампанию, сортировка — порядок сегментов.</p>
+      </div>
+      <div class="controls">
+        <div class="seg" id="demoSeg" role="group" aria-label="Кампания для демографии">
+          <button type="button" data-camp="c1" aria-pressed="true">Кампания 1</button>
+          <button type="button" data-camp="c2" aria-pressed="false">Кампания 2</button>
+        </div>
+        <select id="demoSort" aria-label="Сортировка сегментов">
+          <option value="results">Сначала больше подписок</option>
+          <option value="cps">Сначала дешевле подписка</option>
+          <option value="spend">Сначала больше расход</option>
+          <option value="age">По возрасту</option>
+        </select>
+      </div>
+    </div>
+    <div class="demo-grid">
+      <div class="card">
+        <h3 id="demoTitle">Кампания 1</h3>
+        <p class="sub">Что видно в сегментах</p>
+        <div class="demo-facts" id="demoFacts"><div class="fact bad"><b>Мужские сегменты: 0 подписок</b><span>129,11 ₽ расхода и 1 399 показов — ни одной подписки.</span></div><div class="fact bad"><b>18–24: 0 подписок</b><span>153,76 ₽ расхода и 1 836 показов без результата.</span></div><div class="fact good"><b>Основной результат — женщины 35–54; далее — все 45–54</b><span>9 из 14 подписок; 45–54 — 5 подписок по 79,78 ₽.</span></div><div class="fact warn"><b>Сегмент 55–64 · один результат</b><span>1 подписка по 44,27 ₽ — но это один результат, вывод ненадёжен.</span></div></div>
+        <div class="agebars" id="ageBars"><div class="age-row"><span>13-17</span><div class="t"><div class="f" data-w="40" style="width: 40%;"></div></div><b>2</b></div><div class="age-row"><span>18-24</span><div class="t"><div class="f" data-w="0" style="width: 0%;"></div></div><b>0</b></div><div class="age-row"><span>25-34</span><div class="t"><div class="f" data-w="40" style="width: 40%;"></div></div><b>2</b></div><div class="age-row"><span>35-44</span><div class="t"><div class="f" data-w="80" style="width: 80%;"></div></div><b>4</b></div><div class="age-row"><span>45-54</span><div class="t"><div class="f" data-w="100" style="width: 100%;"></div></div><b>5</b></div><div class="age-row"><span>55-64</span><div class="t"><div class="f" data-w="20" style="width: 20%;"></div></div><b>1</b></div><div class="age-row"><span>65+</span><div class="t"><div class="f" data-w="0" style="width: 0%;"></div></div><b>0</b></div></div>
+        <p class="note" id="demoNote">Сумма сегментов: 1&nbsp;317,15 ₽ и 14 подписок. Итог кабинета: 1&nbsp;317,14 ₽ и 14 — расхождение 0,01 ₽ из-за округления..</p>
+      </div>
+      <div class="card demo-table">
+        <h3>Сегменты: возраст × пол</h3>
+        <p class="sub">Серые строки — расход без подписок</p>
+        <div class="table-scroll" style="margin-top:14px;border:0;background:transparent">
+          <table id="demoTable"><thead><tr><th>Возраст</th><th>Пол</th><th>Показы</th><th>Клики</th><th>Расход</th><th>Подписки</th><th>Цена</th></tr></thead><tbody><tr class=""><td>45-54</td><td>Женщины</td><td>2&nbsp;994</td><td>7</td><td>371,01 ₽</td><td><b>5</b></td><td>74,20 ₽</td></tr><tr class=""><td>35-44</td><td>Женщины</td><td>3&nbsp;513</td><td>5</td><td>362,61 ₽</td><td><b>4</b></td><td>90,65 ₽</td></tr><tr class=""><td>25-34</td><td>Женщины</td><td>2&nbsp;121</td><td>4</td><td>185,72 ₽</td><td><b>2</b></td><td>92,86 ₽</td></tr><tr class=""><td>13-17</td><td>Женщины</td><td>1&nbsp;084</td><td>3</td><td>94,11 ₽</td><td><b>2</b></td><td>47,06 ₽</td></tr><tr class=""><td>55-64</td><td>Женщины</td><td>284</td><td>2</td><td>40,94 ₽</td><td><b>1</b></td><td>40,94 ₽</td></tr><tr class="zero"><td>18-24</td><td>Женщины</td><td>1&nbsp;606</td><td>0</td><td>133,65 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>35-44</td><td>Мужчины</td><td>331</td><td>0</td><td>32,97 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>45-54</td><td>Мужчины</td><td>286</td><td>1</td><td>27,87 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>25-34</td><td>Мужчины</td><td>250</td><td>0</td><td>23,15 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>13-17</td><td>Мужчины</td><td>274</td><td>0</td><td>21,68 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>18-24</td><td>Мужчины</td><td>230</td><td>0</td><td>20,11 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>55-64</td><td>Мужчины</td><td>28</td><td>0</td><td>3,33 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>13-17</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>18-24</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>25-34</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>35-44</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>45-54</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>55-64</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>65+</td><td>Мужчины</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>65+</td><td>Женщины</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr><tr class="zero"><td>65+</td><td>Пол не указан</td><td>0</td><td>0</td><td>0,00 ₽</td><td><b>0</b></td><td>—</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="geo">
+    <div class="section-head">
+      <div>
+        <div class="kicker">04 / География</div>
+        <h2>Города с подписками — частичные данные</h2>
+        <p>VK отдал географию не на всю кампанию: покрытие разное. Показываем только подтверждённые города и явно указываем охват.</p>
+      </div>
+    </div>
+    <div class="geo-grid" id="geoGrid"><div class="card geo-card"><h3><i class="dot" style="background:var(--c1)"></i>Кампания 1</h3><div class="coverage">Покрытие выгрузки: <b>9 из 14</b> подписок, <b>7&nbsp;350 из 13&nbsp;002</b> показов, <b>15 из 22</b> кликов.</div><div class="city-list"><div class="city"><span>Москва</span><b>2 подп.</b><small>24,68 ₽ · 49,36 ₽</small></div><div class="city"><span>Самара</span><b>1 подп.</b><small>8,19 ₽ · 8,19 ₽</small></div><div class="city"><span>Пермь</span><b>1 подп.</b><small>6,40 ₽ · 6,40 ₽</small></div><div class="city"><span>Ростов-на-Дону</span><b>1 подп.</b><small>5,25 ₽ · 5,25 ₽</small></div><div class="city"><span>Канск</span><b>1 подп.</b><small>3,98 ₽ · 3,98 ₽</small></div><div class="city"><span>Саранск</span><b>1 подп.</b><small>3,67 ₽ · 3,67 ₽</small></div><div class="city"><span>Джанкой</span><b>1 подп.</b><small>2,52 ₽ · 2,52 ₽</small></div><div class="city"><span>Кстово</span><b>1 подп.</b><small>0,69 ₽ · 0,69 ₽</small></div></div><p class="note">География VK неполная: часть показов и подписок не разложена по городам. Расход по городу — оценка «цена × подписки».</p></div><div class="card geo-card"><h3><i class="dot" style="background:var(--c2)"></i>Кампания 2</h3><div class="coverage">Покрытие выгрузки: <b>7 из 21</b> подписок, <b>6&nbsp;445 из 11&nbsp;675</b> показов, <b>19 из 39</b> кликов.</div><div class="city-list"><div class="city"><span>Санкт-Петербург</span><b>1 подп.</b><small>10,60 ₽ · 10,60 ₽</small></div><div class="city"><span>Иркутск</span><b>1 подп.</b><small>5,50 ₽ · 5,50 ₽</small></div><div class="city"><span>Магнитогорск</span><b>1 подп.</b><small>4,02 ₽ · 4,02 ₽</small></div><div class="city"><span>Курск</span><b>1 подп.</b><small>3,64 ₽ · 3,64 ₽</small></div><div class="city"><span>Петрозаводск</span><b>1 подп.</b><small>2,99 ₽ · 2,99 ₽</small></div><div class="city"><span>Севастополь</span><b>1 подп.</b><small>2,08 ₽ · 2,08 ₽</small></div><div class="city"><span>Заречный</span><b>1 подп.</b><small>0,92 ₽ · 0,92 ₽</small></div></div><p class="note">География VK неполная: часть показов и подписок не разложена по городам. Расход по городу — оценка «цена × подписки».</p></div></div>
+  </section>
+
+  <section class="wrap" id="conclusions">
+    <div class="section-head">
+      <div>
+        <div class="kicker">05 / Выводы</div>
+        <h2>Какая реклама лучше и почему</h2>
+        <p>Сначала — победители по цене подписки, затем факторы и границы уверенности.</p>
+      </div>
+    </div>
+    <div class="winner-grid" id="winners"><div class="winner best"><div class="w-k">Лучшая по цене подписки</div><div class="w-v"><span data-count="43.24956521739131" data-fmt="money">43,25 ₽</span></div><h3>Жизнь</h3><p>43,25 ₽ за подписку. Связанные показатели — <b>CR 65,71 %</b> и <b>CPM 60,60 ₽</b>: показы дешевле, а клик конвертировался лучше всех. Период 1–6 декабря, другие условия.</p></div><div class="winner best"><div class="w-k">Лучшая новогодняя</div><div class="w-v"><span data-count="47.61904761904762" data-fmt="money">47,62 ₽</span></div><h3>Кампания 2</h3><p>47,62 ₽. Связанные показатели — самый дешёвый клик <b>25,64 ₽</b> и <b>CTR 0,33 %</b>. Драйвер — сегмент 65+: 12 из 21 подписки по 26,13 ₽.</p></div><div class="winner worst"><div class="w-k">Слабее всех</div><div class="w-v"><span data-count="94.08142857142857" data-fmt="money">94,08 ₽</span></div><h3>Кампания 1</h3><p>94,08 ₽. Связанные показатели — дорогой клик <b>59,87 ₽</b>, <b>CPM 101,30 ₽</b> и низкий CTR 0,17 %. Мужчины: 0 подписок при 129,11 ₽; возраст 18–24: 0 при 153,76 ₽. Сегменты пересекаются; расходы нельзя складывать.</p></div></div>
+    <div class="concl-grid" id="conclusionsGrid"><div class="concl ok"><h3><i></i>Подтверждено VK</h3><ul><li><b>Кампания 1:</b> 1 317,14 ₽ → 14 подписок; 94,08 ₽; CTR 0,17 %; CR 63,64 %; 13 002 показа, 22 клика.</li><li><b>Кампания 2:</b> 1 000,00 ₽ → 21 подписка; 47,62 ₽; CTR 0,33 %; CR 53,85 %; 11 675 показов, 39 кликов.</li><li><b>«Жизнь» 1–6 дек:</b> 994,74 ₽ → 23 подписки; 43,25 ₽; CTR 0,21 %; CR 65,71 %; CPM 60,60 ₽.</li><li><b>Демография кампании 1:</b> 0 подписок из мужских сегментов при 129,11 ₽; 0 подписок в 18–24 при 153,76 ₽.</li><li><b>Демография кампании 2:</b> 65+ дали 12 из 21 подписки при цене 26,13 ₽; 13–24 — 0 при 115,02 ₽.</li><li><b>География частичная:</b> кампания 1 — 9 из 14 подписок, кампания 2 — 7 из 21.</li></ul></div><div class="concl hyp"><h3><i></i>Гипотезы и сигналы</h3><ul><li>Кампания 2 дешевле кампании 1 из-за <b>цены клика</b> (25,64 против 59,87 ₽) и более высокого CTR; CR при этом ниже. Это разложение подтверждено, но причинность (формат, бюджет, даты) — нет.</li><li>Качество подписчиков 65+ неизвестно. Для оценки нужны подтверждённые регистрации, действия с медалями и удержание; выводы по возрасту делать рано.</li><li>«Жизнь» дешевле обеих за счёт CR 65,71 % и CPM 60,60 ₽; другой период и аукцион — переносить цену на декабрь нельзя.</li><li>Рост CPM у новогодних (85,65–101,30 ₽) может быть сезонным; без данных аукциона это предположение.</li><li>При 14 и 21 результате статистическая значимость не доказана; один-два сегмента могут определять картину.</li></ul></div><div class="concl act"><h3><i></i>Решения</h3><ul><li>Повторять связку кампании 2: дешёвый клик и CTR там, где аудитория 55+. Но сначала добавить измерение качества подписчика.</li><li>Не масштабировать кампанию 1 в текущем виде: дорогой клик и расход на мужчин и 18–24 без подписок.</li><li>Следующий тест — A/B первого слайда при равных условиях; отдельно проверить сегмент 55+ и 65+ как самостоятельную группу.</li><li>Измерять регистрации на dily.tech по UTM, получение медали, шеринг и удержание на 7 и 30 день.</li><li>Не суммировать рекламные подписки с органическими вступлениями и не называть их чистым приростом.</li></ul></div><div class="concl miss"><h3><i></i>Чего не хватает</h3><ul><li>Дневные значения по новым кампаниям — есть только кривые в кабинете.</li><li>Разбивки по площадкам, форматам и объявлениям.</li><li>Регистрации, получение и выдача медалей, переходы с QR.</li><li>Качество подписчиков: активность, отписки, удержание.</li><li>Выручка, ROI, LTV.</li><li>Полное покрытие географии и точная причина остановки (статус обрезан).</li></ul></div></div>
+  </section>
+
+  <section class="wrap" id="test">
+    <div class="section-head">
+      <div>
+        <div class="kicker">06 / Следующий шаг</div>
+        <h2>Минимальный тест с равными условиями</h2>
+        <p>Гипотеза — про первый слайд. Всё остальное выравниваем, чтобы различие можно было отнести к креативу.</p>
+      </div>
+    </div>
+    <div class="test-grid" id="testGrid"><div class="card"><h3>A/B первого слайда</h3><p class="sub">Первый слайд может влиять на CTR и цену подписки — это гипотеза. Проверяем обложку с QR против карточки «Пусть мечты сбываются».</p><ul><li>Одна кампания, две группы объявлений A и B.</li><li>Равные условия: цель «Подписка на сообщество», гео, возраст, интересы, места размещения, ставка, срок 7 дней.</li><li>Различие только в первом слайде; остальные слайды одинаковые.</li><li>По 1 000 ₽ на группу — иллюстративный бюджет, не утверждённый владельцем.</li><li>Сегмент 55+ проверять отдельной группой с тем же креативом, чтобы отделить эффект аудитории от эффекта слайда.</li></ul></div><div class="card"><h3>Как оценивать</h3><p class="sub">Не объявлять победителя по простым числам. Сначала равные условия и один изменяемый фактор; вывод — только при достаточном числе результатов и подтверждении качества подписчиков.</p><ul><li>CTR, CPC, подписки, CPS, CR — из расширенной статистики VK.</li><li>Регистрации на dily.tech по UTM, получение медали, шеринг — если доступны.</li><li>Качество подписчиков: удержание и активность через 7 и 30 дней.</li><li>Решение по CPS и CTR; при малых числах (малом числе результатов на вариант) вывод не делать, тест продлить.</li><li>Условия сравнения зафиксировать до запуска.</li></ul></div></div>
+  </section>
+
+  <section class="wrap sources" id="sources">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Прозрачность</div>
+        <h2>Источники, формулы и ограничения</h2>
+        <p>Каждая цифра — из файла или скриншота. Раскройте разделы для деталей.</p>
+      </div>
+    </div>
+    <div class="card" id="sourcesCard"><details open=""><summary>Источники и периоды</summary><div class="details-body"><div style="overflow-x:auto"><table class="src-table"><thead><tr><th>Файл</th><th>Период на данных</th><th>Что подтверждает</th></tr></thead><tbody><tr><td>Демография — кампания 1 — 01–14.12.2026.xlsx</td><td>1–14 дек 2026</td><td>Возраст × пол: показы, клики, расход, подписки, цена; сумма сегментов 1 317,15 ₽ и 14 подписок</td></tr><tr><td>Демография — кампания 2 — 01–14.12.2026.xlsx</td><td>1–14 дек 2026</td><td>Возраст × пол: 65+ — 12 подписок по 26,13 ₽; 1 000,00 ₽ и 21 подписка в сумме</td></tr><tr><td>География — кампания 1 — 01–14.12.2026.xlsx</td><td>1–14 дек 2026</td><td>Города с подписками; покрытие 9 из 14 подписок, 7 350 из 13 002 показов; выгрузка неполная</td></tr><tr><td>География — кампания 2 — 01–14.12.2026.xlsx</td><td>1–14 дек 2026</td><td>Города с подписками; покрытие 7 из 21 подписки, 6 445 из 11 675 показов; выгрузка неполная</td></tr><tr><td>02 — кампания 1 — статистика.png</td><td>1–14 дек 2026</td><td>Расширенная статистика: 22 клика, CTR 0,17 %, 14 результатов, 94,08 ₽, расход 1 317,14 ₽, CR 63,64 %</td></tr><tr><td>03 — кампания 2 — статистика.png</td><td>1–14 дек 2026</td><td>39 кликов, CTR 0,33 %, 21 результат, 47,62 ₽, расход 1 000,00 ₽, CR 53,85 %</td></tr><tr><td>01 — список кампаний.png</td><td>13–14 дек 2026 (фильтр списка)</td><td>Статусы, бюджеты и результаты 4 и 15 — только за 13–14 дек, не полный период</td></tr><tr><td>04 — обзор кабинета.png</td><td>снимок 14.12.2026</td><td>Баланс 188,12 ₽; 0 транслируется, 2 не транслируются, 0 на модерации</td></tr><tr><td>VK_Ads_Verified_2026-12-07.md, XLSX, VK-screen-1…5, campaign-data.json</td><td>1–6 дек 2026</td><td>«Жизнь»: 994,74 ₽, 23 подписки, CPS 43,25 ₽, 16 414 показов, 35 кликов, CTR 0,21 %, CPC 28,42 ₽, CPM 60,60 ₽; дневные 5–6 дек; демография частично (пол)</td></tr><tr><td>База знаний: «Премиальные цветовые палитры», «Каталог компонентов React Bits», «Кинематографичные первые экраны»</td><td>2026</td><td>Палитра Arctic Blue для аналитики, идеи CountUp/Spotlight/появления секций; код написан заново без внешних зависимостей</td></tr><tr><td>VBBP v2.pptx, «Оформление ВК — Digital Legacy (17.10)», аватар сообщества</td><td>—</td><td>Смыслы и тон бренда, логотип из исходников; палитра дашборда — рекомендация из базы знаний, не утверждённый брендбук</td></tr></tbody></table></div></div></details><details><summary>Формулы и как считались метрики</summary><div class="details-body"><div class="formula">CTR = клики ÷ показы × 100</div><div class="formula">CR (как в кабинете) = результаты ÷ клики × 100</div><div class="formula">CPC = расход ÷ клики</div><div class="formula">CPM = расход ÷ показы × 1 000</div><div class="formula">CPS = расход ÷ результаты</div><div class="formula">CPS = CPC ÷ CR — разложение цены подписки</div><div class="formula">Доля сегмента = показатель сегмента ÷ итог кампании × 100</div><div class="formula">Итоги и проценты считаются из сумм, не усредняются; округление до копеек/сотых</div></div></details><details><summary>Расхождения и ограничения</summary><div class="details-body"><div class="check"><div><b>Разные периоды.</b> Новогодние — расширенная статистика 1–14 дек (показы 8–14 и 11–14 дек); «Жизнь» — 1–6 дек. Сравнение условное.</div><div><b>Разный фильтр в списке.</b> 13–14 дек даёт 4 и 15 результатов; 14 и 21 — за весь период. Складывать нельзя.</div><div><b>Маленькая выборка.</b> 14 и 21 результат; статистическая значимость не рассчитывалась. Сегментные выводы — сигналы, не доказательства.</div><div><b>Демография — корреляция.</b> Сегменты показывают, где были показы и подписки; они не доказывают, что возраст или пол стали причиной.</div><div><b>Суммы демографии.</b> В кампании 1 сумма сегментов 1 317,15 ₽ против 1 317,14 ₽ в итоге; 13 001 против 13 002 показов. Это округление выгрузки и одна нераспределённая строка.</div><div><b>География неполная.</b> Кампания 1 — 9 из 14 подписок, кампания 2 — 7 из 21; расход по городу оценён как «цена × подписки».</div><div><b>Статус и баланс.</b> «Достигнута дата …» обрезан; причина остановки не подтверждена. Баланс 188,12 ₽ — на снимке 14.12.2026.</div><div><b>Атрибуция.</b> CR — метрика кабинета, а не сквозная конверсия сайта; рекламные подписки — не чистый прирост сообщества.</div><div><b>Нет данных</b> о регистрациях, медалях, шеринге, удержании, выручке и ROI; нет дневных значений по новым кампаниям и разбивки по площадкам/форматам.</div><div><b>«Жизнь».</b> По полу есть показы и клики (мужчины 3 983/14, женщины 12 431/21), расход и подписки по полу отсутствуют; возраста в доступной выгрузке нет.</div></div></div></details><details><summary>Метки уверенности</summary><div class="details-body"><div class="check"><div><b>Подтверждено VK</b> — цифра из расширенной статистики, списка кампаний или XLSX-выгрузки.</div><div><b>Расчёт</b> — отношение исходных сумм: CPC, CPM, CPS, CTR, CR, доли.</div><div><b>Гипотеза</b> — интерпретация, требующая проверки на новых данных.</div><div><b>Нет данных</b> — не заполняется предположением.</div></div></div></details><details><summary>Дизайн и эффекты</summary><div class="details-body"><div class="check"><div>Палитра Arctic Blue (#0B132B, #1C2541, #3A506B, #5BC0DE, #F4D6B0, #D97706) — рекомендация для аналитических интерфейсов из «Базы знаний → Премиальные цветовые палитры»; это не утверждённый брендбук.</div><div>Крупная редакционная типографика, тёмная основа, доля акцента и мягкое освещение — по «Кинематографичным первым экранам».</div><div>CountUp, Spotlight, плавное появление секций — идеи из каталога React Bits; реализованы на чистом HTML/CSS/JS, без CDN и библиотек.</div><div>Логотип Digital Legacy взят из исходников; брендбук VBBP v2 изучен как источник смыслов и тона.</div><div>Учтён prefers-reduced-motion; все графики — собственные HTML/SVG-бары без внешних зависимостей.</div></div></div></details></div>
+  </section>
+<section class="wrap"><details class="archive"><summary>Подготовка кампании · материалы и тексты</summary><p>Архив подготовки: планы, тексты и карточки. Статусы и условия в архиве относятся к моменту подготовки и могут не отражать фактический запуск.</p><iframe title="Архив подготовки новогодней кампании" loading="lazy" src="index.html"></iframe><p><a href="index.html" target="_blank" rel="noopener">Открыть архив подготовки отдельно ↗</a></p></details></section></main>
+
+<footer>
+  <div class="wrap">
+    <span>Digital Legacy · VK Реклама · срез 14.12.2026</span>
+    <span>Не публикация, не оферта и не прогноз бюджета. Цифры VK могут меняться.</span>
+  </div>
+</footer>
+
+<script id="vk-data" type="application/json">{"schema": "digital-legacy.vk-ads-report/1.1", "meta": {"title": "Digital Legacy — VK Реклама: три кампании, три цены подписки", "account": "Евгений Николаев", "snapshot": "2026-12-14", "periodNY": "1–14 декабря 2026", "periodLife": "1–6 декабря 2026", "balance": 188.12, "balanceNote": "Баланс кабинета на снимке 14.12.2026, не текущее значение", "attributionNote": "Подписки — рекламные результаты VK, не чистый прирост сообщества."}, "campaigns": {"c1": {"key": "c1", "label": "Кампания 1", "name": "«Новый год 2027 — подписки сообщества» (1)", "id": "46292804", "goal": "Подписка на сообщество", "budget": "300 ₽ в день", "period": "1–14 дек (показы 8–14 дек)", "status": "«Достигнута дата …» — сокращённая запись в кабинете", "spend": 1317.14, "impressions": 13002, "clicks": 22, "results": 14}, "c2": {"key": "c2", "label": "Кампания 2", "name": "«Новый год 2027 — подписки сообщества» (2)", "id": "47051850", "goal": "Подписка на сообщество", "budget": "1 000 ₽ за всё время", "period": "1–14 дек (показы 11–14 дек)", "status": "«Достигнута дата …»; бюджет 1 000 ₽ за всё время израсходован", "spend": 1000.0, "impressions": 11675, "clicks": 39, "results": 21}, "life": {"key": "life", "label": "Жизнь", "name": "«Жизнь — подписчики Digital Legacy»", "id": "45376048", "goal": "Подписка на сообщество", "budget": "1 000 ₽ (лимит)", "period": "1–6 дек", "status": "Исторический ориентир; показы 5–6 дек", "spend": 994.74, "impressions": 16414, "clicks": 35, "results": 23}}, "lifeDaily": [{"d": "1 дек", "spend": 0, "results": 0, "impressions": 0, "clicks": 0}, {"d": "2 дек", "spend": 0, "results": 0, "impressions": 0, "clicks": 0}, {"d": "3 дек", "spend": 0, "results": 0, "impressions": 0, "clicks": 0}, {"d": "4 дек", "spend": 0, "results": 0, "impressions": 0, "clicks": 0}, {"d": "5 дек", "spend": 515.46, "results": 12, "impressions": 8631, "clicks": 20}, {"d": "6 дек", "spend": 479.28, "results": 11, "impressions": 7783, "clicks": 15}], "demographics": {"c1": [{"age": "13-17", "gender": "Мужчины", "results": 0, "spend": 21.68, "impressions": 274, "clicks": 0}, {"age": "13-17", "gender": "Женщины", "results": 2, "spend": 94.11, "impressions": 1084, "clicks": 3}, {"age": "13-17", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "18-24", "gender": "Мужчины", "results": 0, "spend": 20.11, "impressions": 230, "clicks": 0}, {"age": "18-24", "gender": "Женщины", "results": 0, "spend": 133.65, "impressions": 1606, "clicks": 0}, {"age": "18-24", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "25-34", "gender": "Мужчины", "results": 0, "spend": 23.15, "impressions": 250, "clicks": 0}, {"age": "25-34", "gender": "Женщины", "results": 2, "spend": 185.72, "impressions": 2121, "clicks": 4}, {"age": "25-34", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "35-44", "gender": "Мужчины", "results": 0, "spend": 32.97, "impressions": 331, "clicks": 0}, {"age": "35-44", "gender": "Женщины", "results": 4, "spend": 362.61, "impressions": 3513, "clicks": 5}, {"age": "35-44", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "45-54", "gender": "Мужчины", "results": 0, "spend": 27.87, "impressions": 286, "clicks": 1}, {"age": "45-54", "gender": "Женщины", "results": 5, "spend": 371.01, "impressions": 2994, "clicks": 7}, {"age": "45-54", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "55-64", "gender": "Мужчины", "results": 0, "spend": 3.33, "impressions": 28, "clicks": 0}, {"age": "55-64", "gender": "Женщины", "results": 1, "spend": 40.94, "impressions": 284, "clicks": 2}, {"age": "55-64", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "65+", "gender": "Мужчины", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "65+", "gender": "Женщины", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "65+", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}], "c2": [{"age": "13-17", "gender": "Мужчины", "results": 0, "spend": 7.57, "impressions": 146, "clicks": 0}, {"age": "13-17", "gender": "Женщины", "results": 0, "spend": 42.4, "impressions": 653, "clicks": 0}, {"age": "13-17", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "18-24", "gender": "Мужчины", "results": 0, "spend": 6.41, "impressions": 146, "clicks": 0}, {"age": "18-24", "gender": "Женщины", "results": 0, "spend": 58.64, "impressions": 961, "clicks": 1}, {"age": "18-24", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "25-34", "gender": "Мужчины", "results": 0, "spend": 4.49, "impressions": 112, "clicks": 1}, {"age": "25-34", "gender": "Женщины", "results": 0, "spend": 89.01, "impressions": 1226, "clicks": 1}, {"age": "25-34", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "35-44", "gender": "Мужчины", "results": 0, "spend": 7.39, "impressions": 165, "clicks": 0}, {"age": "35-44", "gender": "Женщины", "results": 2, "spend": 132.08, "impressions": 1693, "clicks": 4}, {"age": "35-44", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "45-54", "gender": "Мужчины", "results": 0, "spend": 6.25, "impressions": 167, "clicks": 0}, {"age": "45-54", "gender": "Женщины", "results": 3, "spend": 128.47, "impressions": 1484, "clicks": 4}, {"age": "45-54", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "55-64", "gender": "Мужчины", "results": 0, "spend": 10.09, "impressions": 239, "clicks": 0}, {"age": "55-64", "gender": "Женщины", "results": 4, "spend": 193.6, "impressions": 2193, "clicks": 8}, {"age": "55-64", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}, {"age": "65+", "gender": "Мужчины", "results": 1, "spend": 28.46, "impressions": 396, "clicks": 3}, {"age": "65+", "gender": "Женщины", "results": 11, "spend": 285.14, "impressions": 2093, "clicks": 17}, {"age": "65+", "gender": "Пол не указан", "results": 0, "spend": 0, "impressions": 0, "clicks": 0}]}, "demoInsights": {"c1": [{"tone": "bad", "title": "Мужские сегменты: 0 подписок", "text": "129,11 ₽ расхода и 1 399 показов — ни одной подписки."}, {"tone": "bad", "title": "18–24: 0 подписок", "text": "153,76 ₽ расхода и 1 836 показов без результата."}, {"tone": "good", "title": "Основной результат — женщины 35–54; далее — все 45–54", "text": "9 из 14 подписок; 45–54 — 5 подписок по 79,78 ₽."}, {"tone": "warn", "title": "Сегмент 55–64 · один результат", "text": "1 подписка по 44,27 ₽ — но это один результат, вывод ненадёжен."}], "c2": [{"tone": "good", "title": "65+ — главный драйвер", "text": "12 из 21 подписки при цене 26,13 ₽; это 31,4 % расхода."}, {"tone": "good", "title": "Женщины 65+", "text": "11 подписок по 25,92 ₽ — самый дешёвый крупный сегмент."}, {"tone": "bad", "title": "13–24: 0 подписок", "text": "115,02 ₽ расхода при 16 кликах."}, {"tone": "warn", "title": "Мужчины дали 1 результат", "text": "70,66 ₽; единственная подписка — 65+ по 28,46 ₽."}]}, "geo": {"c1": {"coverage": {"results": 9, "impressions": 7350, "clicks": 15}, "cities": [{"name": "Москва", "results": 2, "cps": 24.68, "impressions": 332, "clicks": 2, "spend": 49.36}, {"name": "Самара", "results": 1, "cps": 8.19, "impressions": 101, "clicks": 1, "spend": 8.19}, {"name": "Пермь", "results": 1, "cps": 6.4, "impressions": 73, "clicks": 2, "spend": 6.4}, {"name": "Ростов-на-Дону", "results": 1, "cps": 5.25, "impressions": 61, "clicks": 1, "spend": 5.25}, {"name": "Канск", "results": 1, "cps": 3.98, "impressions": 25, "clicks": 1, "spend": 3.98}, {"name": "Саранск", "results": 1, "cps": 3.67, "impressions": 45, "clicks": 1, "spend": 3.67}, {"name": "Джанкой", "results": 1, "cps": 2.52, "impressions": 10, "clicks": 1, "spend": 2.52}, {"name": "Кстово", "results": 1, "cps": 0.69, "impressions": 5, "clicks": 1, "spend": 0.69}]}, "c2": {"coverage": {"results": 7, "impressions": 6445, "clicks": 19}, "cities": [{"name": "Санкт-Петербург", "results": 1, "cps": 10.6, "impressions": 148, "clicks": 1, "spend": 10.6}, {"name": "Иркутск", "results": 1, "cps": 5.5, "impressions": 72, "clicks": 1, "spend": 5.5}, {"name": "Магнитогорск", "results": 1, "cps": 4.02, "impressions": 37, "clicks": 1, "spend": 4.02}, {"name": "Курск", "results": 1, "cps": 3.64, "impressions": 55, "clicks": 1, "spend": 3.64}, {"name": "Петрозаводск", "results": 1, "cps": 2.99, "impressions": 45, "clicks": 1, "spend": 2.99}, {"name": "Севастополь", "results": 1, "cps": 2.08, "impressions": 25, "clicks": 1, "spend": 2.08}, {"name": "Заречный", "results": 1, "cps": 0.92, "impressions": 5, "clicks": 1, "spend": 0.92}]}}, "conclusions": {"confirmed": {"title": "Подтверждено VK", "items": ["<b>Кампания 1:<\/b> 1 317,14 ₽ → 14 подписок; 94,08 ₽; CTR 0,17 %; CR 63,64 %; 13 002 показа, 22 клика.", "<b>Кампания 2:<\/b> 1 000,00 ₽ → 21 подписка; 47,62 ₽; CTR 0,33 %; CR 53,85 %; 11 675 показов, 39 кликов.", "<b>«Жизнь» 1–6 дек:<\/b> 994,74 ₽ → 23 подписки; 43,25 ₽; CTR 0,21 %; CR 65,71 %; CPM 60,60 ₽.", "<b>Демография кампании 1:<\/b> 0 подписок из мужских сегментов при 129,11 ₽; 0 подписок в 18–24 при 153,76 ₽.", "<b>Демография кампании 2:<\/b> 65+ дали 12 из 21 подписки при цене 26,13 ₽; 13–24 — 0 при 115,02 ₽.", "<b>География частичная:<\/b> кампания 1 — 9 из 14 подписок, кампания 2 — 7 из 21."]}, "hypotheses": {"title": "Гипотезы и сигналы", "items": ["Кампания 2 дешевле кампании 1 из-за <b>цены клика<\/b> (25,64 против 59,87 ₽) и более высокого CTR; CR при этом ниже. Это разложение подтверждено, но причинность (формат, бюджет, даты) — нет.", "Качество подписчиков 65+ неизвестно. Для оценки нужны подтверждённые регистрации, действия с медалями и удержание; выводы по возрасту делать рано.", "«Жизнь» дешевле обеих за счёт CR 65,71 % и CPM 60,60 ₽; другой период и аукцион — переносить цену на декабрь нельзя.", "Рост CPM у новогодних (85,65–101,30 ₽) может быть сезонным; без данных аукциона это предположение.", "При 14 и 21 результате статистическая значимость не доказана; один-два сегмента могут определять картину."]}, "actions": {"title": "Решения", "items": ["Повторять связку кампании 2: дешёвый клик и CTR там, где аудитория 55+. Но сначала добавить измерение качества подписчика.", "Не масштабировать кампанию 1 в текущем виде: дорогой клик и расход на мужчин и 18–24 без подписок.", "Следующий тест — A/B первого слайда при равных условиях; отдельно проверить сегмент 55+ и 65+ как самостоятельную группу.", "Измерять регистрации на dily.tech по UTM, получение медали, шеринг и удержание на 7 и 30 день.", "Не суммировать рекламные подписки с органическими вступлениями и не называть их чистым приростом."]}, "missing": {"title": "Чего не хватает", "items": ["Дневные значения по новым кампаниям — есть только кривые в кабинете.", "Разбивки по площадкам, форматам и объявлениям.", "Регистрации, получение и выдача медалей, переходы с QR.", "Качество подписчиков: активность, отписки, удержание.", "Выручка, ROI, LTV.", "Полное покрытие географии и точная причина остановки (статус обрезан)."]}}, "nextTest": {"title": "A/B первого слайда", "hypothesis": "Первый слайд может влиять на CTR и цену подписки — это гипотеза. Проверяем обложку с QR против карточки «Пусть мечты сбываются».", "design": ["Одна кампания, две группы объявлений A и B.", "Равные условия: цель «Подписка на сообщество», гео, возраст, интересы, места размещения, ставка, срок 7 дней.", "Различие только в первом слайде; остальные слайды одинаковые.", "По 1 000 ₽ на группу — иллюстративный бюджет, не утверждённый владельцем.", "Сегмент 55+ проверять отдельной группой с тем же креативом, чтобы отделить эффект аудитории от эффекта слайда."], "measure": ["CTR, CPC, подписки, CPS, CR — из расширенной статистики VK.", "Регистрации на dily.tech по UTM, получение медали, шеринг — если доступны.", "Качество подписчиков: удержание и активность через 7 и 30 дней.", "Решение по CPS и CTR; при малых числах (малом числе результатов на вариант) вывод не делать, тест продлить.", "Условия сравнения зафиксировать до запуска."], "decision": "Не объявлять победителя по простым числам. Сначала равные условия и один изменяемый фактор; вывод — только при достаточном числе результатов и подтверждении качества подписчиков."}, "sources": [{"file": "Демография — кампания 1 — 01–14.12.2026.xlsx", "period": "1–14 дек 2026", "what": "Возраст × пол: показы, клики, расход, подписки, цена; сумма сегментов 1 317,15 ₽ и 14 подписок"}, {"file": "Демография — кампания 2 — 01–14.12.2026.xlsx", "period": "1–14 дек 2026", "what": "Возраст × пол: 65+ — 12 подписок по 26,13 ₽; 1 000,00 ₽ и 21 подписка в сумме"}, {"file": "География — кампания 1 — 01–14.12.2026.xlsx", "period": "1–14 дек 2026", "what": "Города с подписками; покрытие 9 из 14 подписок, 7 350 из 13 002 показов; выгрузка неполная"}, {"file": "География — кампания 2 — 01–14.12.2026.xlsx", "period": "1–14 дек 2026", "what": "Города с подписками; покрытие 7 из 21 подписки, 6 445 из 11 675 показов; выгрузка неполная"}, {"file": "02 — кампания 1 — статистика.png", "period": "1–14 дек 2026", "what": "Расширенная статистика: 22 клика, CTR 0,17 %, 14 результатов, 94,08 ₽, расход 1 317,14 ₽, CR 63,64 %"}, {"file": "03 — кампания 2 — статистика.png", "period": "1–14 дек 2026", "what": "39 кликов, CTR 0,33 %, 21 результат, 47,62 ₽, расход 1 000,00 ₽, CR 53,85 %"}, {"file": "01 — список кампаний.png", "period": "13–14 дек 2026 (фильтр списка)", "what": "Статусы, бюджеты и результаты 4 и 15 — только за 13–14 дек, не полный период"}, {"file": "04 — обзор кабинета.png", "period": "снимок 14.12.2026", "what": "Баланс 188,12 ₽; 0 транслируется, 2 не транслируются, 0 на модерации"}, {"file": "VK_Ads_Verified_2026-12-07.md, XLSX, VK-screen-1…5, campaign-data.json", "period": "1–6 дек 2026", "what": "«Жизнь»: 994,74 ₽, 23 подписки, CPS 43,25 ₽, 16 414 показов, 35 кликов, CTR 0,21 %, CPC 28,42 ₽, CPM 60,60 ₽; дневные 5–6 дек; демография частично (пол)"}, {"file": "База знаний: «Премиальные цветовые палитры», «Каталог компонентов React Bits», «Кинематографичные первые экраны»", "period": "2026", "what": "Палитра Arctic Blue для аналитики, идеи CountUp/Spotlight/появления секций; код написан заново без внешних зависимостей"}, {"file": "VBBP v2.pptx, «Оформление ВК — Digital Legacy (17.10)», аватар сообщества", "period": "—", "what": "Смыслы и тон бренда, логотип из исходников; палитра дашборда — рекомендация из базы знаний, не утверждённый брендбук"}], "formulas": ["CTR = клики ÷ показы × 100", "CR (как в кабинете) = результаты ÷ клики × 100", "CPC = расход ÷ клики", "CPM = расход ÷ показы × 1 000", "CPS = расход ÷ результаты", "CPS = CPC ÷ CR — разложение цены подписки", "Доля сегмента = показатель сегмента ÷ итог кампании × 100", "Итоги и проценты считаются из сумм, не усредняются; округление до копеек/сотых"], "limitations": ["<b>Разные периоды.<\/b> Новогодние — расширенная статистика 1–14 дек (показы 8–14 и 11–14 дек); «Жизнь» — 1–6 дек. Сравнение условное.", "<b>Разный фильтр в списке.<\/b> 13–14 дек даёт 4 и 15 результатов; 14 и 21 — за весь период. Складывать нельзя.", "<b>Маленькая выборка.<\/b> 14 и 21 результат; статистическая значимость не рассчитывалась. Сегментные выводы — сигналы, не доказательства.", "<b>Демография — корреляция.<\/b> Сегменты показывают, где были показы и подписки; они не доказывают, что возраст или пол стали причиной.", "<b>Суммы демографии.<\/b> В кампании 1 сумма сегментов 1 317,15 ₽ против 1 317,14 ₽ в итоге; 13 001 против 13 002 показов. Это округление выгрузки и одна нераспределённая строка.", "<b>География неполная.<\/b> Кампания 1 — 9 из 14 подписок, кампания 2 — 7 из 21; расход по городу оценён как «цена × подписки».", "<b>Статус и баланс.<\/b> «Достигнута дата …» обрезан; причина остановки не подтверждена. Баланс 188,12 ₽ — на снимке 14.12.2026.", "<b>Атрибуция.<\/b> CR — метрика кабинета, а не сквозная конверсия сайта; рекламные подписки — не чистый прирост сообщества.", "<b>Нет данных<\/b> о регистрациях, медалях, шеринге, удержании, выручке и ROI; нет дневных значений по новым кампаниям и разбивки по площадкам/форматам.", "<b>«Жизнь».<\/b> По полу есть показы и клики (мужчины 3 983/14, женщины 12 431/21), расход и подписки по полу отсутствуют; возраста в доступной выгрузке нет."], "confidence": ["<b>Подтверждено VK<\/b> — цифра из расширенной статистики, списка кампаний или XLSX-выгрузки.", "<b>Расчёт<\/b> — отношение исходных сумм: CPC, CPM, CPS, CTR, CR, доли.", "<b>Гипотеза<\/b> — интерпретация, требующая проверки на новых данных.", "<b>Нет данных<\/b> — не заполняется предположением."], "design": ["Палитра Arctic Blue (#0B132B, #1C2541, #3A506B, #5BC0DE, #F4D6B0, #D97706) — рекомендация для аналитических интерфейсов из «Базы знаний → Премиальные цветовые палитры»; это не утверждённый брендбук.", "Крупная редакционная типографика, тёмная основа, доля акцента и мягкое освещение — по «Кинематографичным первым экранам».", "CountUp, Spotlight, плавное появление секций — идеи из каталога React Bits; реализованы на чистом HTML/CSS/JS, без CDN и библиотек.", "Логотип Digital Legacy взят из исходников; брендбук VBBP v2 изучен как источник смыслов и тона.", "Учтён prefers-reduced-motion; все графики — собственные HTML/SVG-бары без внешних зависимостей."]}</script>
+<script>
+(function(){
+  "use strict";
+  var DATA = JSON.parse(document.getElementById('vk-data').textContent);
+  var C = {};
+  function calc(c){ var o=Object.assign({},c); o.ctr=c.clicks/c.impressions*100; o.cr=c.results/c.clicks*100; o.cpc=c.spend/c.clicks; o.cpm=c.spend/c.impressions*1000; o.cps=c.spend/c.results; return o; }
+  ['c1','c2','life'].forEach(function(k){ C[k]=calc(DATA.campaigns[k]); });
+  var order=['c1','c2','life'];
+  var colors={c1:'var(--c1)',c2:'var(--c2)',life:'var(--life)'};
+  var nf2=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  var nf0=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0});
+  function money(v){return nf2.format(v)+' ₽';}
+  function int(v){return nf0.format(v);}
+  function pct(v){return nf2.format(v)+' %';}
+  function fmt(kind,v){ if(v===null||v===undefined) return '—'; return kind==='money'?money(v):kind==='int'?int(v):pct(v); }
+  var state={metric:'cps',demoCamp:'c1',demoSort:'results'};
+
+  function revealInit(){
+    var els=[].slice.call(document.querySelectorAll('[data-reveal]'));
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in');}); return; }
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  }
+  function countInit(){
+    var els=[].slice.call(document.querySelectorAll('[data-count]'));
+    if(!els.length) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+    var run=function(el){
+      var target=parseFloat(el.getAttribute('data-count')); var kind=el.getAttribute('data-fmt')||'money';
+      var start=null; var dur=900;
+      function step(ts){ if(!start) start=ts; var p=Math.min(1,(ts-start)/dur); var e=1-Math.pow(1-p,3); var v=target*e; el.textContent=fmt(kind,v); if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    };
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){entries.forEach(function(en){ if(en.isIntersecting){ run(en.target); io.unobserve(en.target);} });},{threshold:.4});
+      els.forEach(function(e){io.observe(e);});
+    } else { els.forEach(run); }
+  }
+  function spotInit(){
+    document.querySelectorAll('.spot').forEach(function(card){
+      card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(); card.style.setProperty('--mx',(e.clientX-r.left)+'px'); card.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    });
+  }
+
+  /* hero */
+  function renderHero(){
+    var cfg=[
+      ['c1','Кампания 1','дороже всех','warn'],
+      ['c2','Кампания 2','лучшая новогодняя','good'],
+      ['life','Жизнь','лучшая среди всех','good']
+    ];
+    document.getElementById('heroPrices').innerHTML=cfg.map(function(x){
+      var c=C[x[0]];
+      return '<article class="price-card" data-reveal><div class="pc-top"><i class="dot" style="background:'+colors[x[0]]+'"></i>'+x[1]+'<span class="badge '+x[3]+'">'+x[2]+'</span></div>'+
+        '<div class="pc-val"><span data-count="'+c.cps+'" data-fmt="money">'+money(c.cps)+'</span></div>'+
+        '<div class="pc-sub">цена подписки</div>'+
+        '<div class="pc-meta">'+money(c.spend)+' → '+int(c.results)+' подписок</div></article>';
+    }).join('');
+  }
+
+  /* campaign cards */
+  function renderCampaigns(){
+    var verdicts={
+      c1:'Самый дорогой клик и самая низкая конверсия в клик среди трёх. Часть бюджета ушла в сегменты без подписок: мужчины и 18–24.',
+      c2:'Самая высокая конверсия в клик среди кампаний с одинаковой целью и самый дешёвый клик. Драйвер — аудитория 65+.',
+      life:'Лучшая цена подписки за счёт высокого CR и низкой цены показов. Другой период и другой розыгрыш аукциона.'
+    };
+    document.getElementById('campGrid').innerHTML=order.map(function(k){
+      var c=C[k];
+      var name=c.name, id=c.id;
+      var budget=c.budget||'';
+      var period=c.period||'';
+      var status=c.status||'';
+      var btn='<button class="btn ghost" type="button" data-focus="'+k+'">Демография →</button>';
+      if(k==='life') btn='';
+      return '<article class="camp-card" data-reveal><div class="cc-head"><span class="tag"><i style="background:'+colors[k]+'"></i>'+c.label+'</span><h3>'+name+'</h3><div class="cc-id">ID '+id+'</div></div>'+
+        '<div class="cc-meta"><span>Цель: '+c.goal+'</span><span>Бюджет: '+budget+'</span><span>Период: '+period+'</span><span>Статус: '+status+'</span></div>'+
+        '<div class="cc-kpis">'+
+          '<div class="cc-kpi"><span>Расход</span><b>'+money(c.spend)+'</b></div>'+
+          '<div class="cc-kpi"><span>Подписки</span><b>'+int(c.results)+'</b></div>'+
+          '<div class="cc-kpi"><span>Цена</span><b>'+money(c.cps)+'</b></div>'+
+          '<div class="cc-kpi"><span>CTR</span><b>'+pct(c.ctr)+'</b></div>'+
+        '</div>'+
+        '<p class="cc-verdict">'+verdicts[k]+'</p>'+
+        '<div class="cc-actions">'+btn+'<button class="btn ghost" type="button" data-focus="compare">К сравнению ↗</button></div>'+
+      '</article>';
+    }).join('');
+    document.querySelectorAll('[data-focus]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var k=b.getAttribute('data-focus');
+        if(k==='compare'){ document.getElementById('compare').scrollIntoView({behavior:'smooth'}); return; }
+        state.demoCamp=k;
+        document.querySelectorAll('#demoSeg button').forEach(function(x){x.setAttribute('aria-pressed', x.getAttribute('data-camp')===k?'true':'false');});
+        document.getElementById('demographics').scrollIntoView({behavior:'smooth'});
+        renderDemo();
+      });
+    });
+  }
+
+  /* metric chips */
+  var metrics=[
+    ['cps','Цена подписки','расход ÷ подписки','money'],
+    ['ctr','CTR','клики ÷ показы','pct'],
+    ['cpc','CPC','расход ÷ клики','money'],
+    ['cpm','CPM','расход ÷ показы × 1 000','money'],
+    ['cr','CR в кабинете','результаты ÷ клики','pct'],
+    ['spend','Расход','сумма','money'],
+    ['results','Подписки','количество','int'],
+    ['impressions','Показы','количество','int'],
+    ['clicks','Клики','количество','int']
+  ];
+  var chips=document.getElementById('metricChips');
+  chips.innerHTML=metrics.map(function(m){return '<button type="button" data-metric="'+m[0]+'" aria-pressed="'+(m[0]==='cps')+'">'+m[1]+'</button>';}).join('');
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-metric]'); if(!b) return;
+    state.metric=b.getAttribute('data-metric');
+    chips.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
+    renderChart();
+  });
+  function renderChart(){
+    var cfg=metrics.filter(function(m){return m[0]===state.metric;})[0];
+    var vals=order.map(function(k){return C[k][cfg[0]];});
+    var max=Math.max.apply(null,vals);
+    document.getElementById('chartTitle').textContent=cfg[1];
+    document.getElementById('chartSub').textContent=cfg[2];
+    document.getElementById('chartUnit').textContent='Единица: '+(cfg[3]==='money'?'₽':cfg[3]==='pct'?'%':'шт.');
+    document.getElementById('compareChart').innerHTML=order.map(function(k){
+      var v=C[k][cfg[0]]; var w=max?Math.max(1.5,v/max*100):0;
+      return '<div class="bar-row"><div class="lbl"><i class="dot" style="background:'+colors[k]+'"></i>'+C[k].label+'</div><div class="track"><div class="fill" style="background:'+colors[k]+'" data-w="'+w+'"></div></div><div class="val">'+fmt(cfg[3],v)+'</div></div>';
+    }).join('');
+    requestAnimationFrame(function(){ document.querySelectorAll('#compareChart .fill').forEach(function(f){f.style.width=f.getAttribute('data-w')+'%';}); });
+  }
+
+  function renderAnatomy(){
+    document.getElementById('anatomy').innerHTML=order.map(function(k){
+      var c=C[k];
+      return '<div class="an-row"><div class="an-name"><i class="dot" style="background:'+colors[k]+'"></i>'+c.label+'</div><span>CPC <b>'+money(c.cpc)+'</b></span><span class="eq">÷</span><span>CR <b>'+pct(c.cr)+'</b></span><span class="eq">=</span><span>CPS <b>'+money(c.cps)+'</b></span></div>';
+    }).join('');
+  }
+
+  function renderTable(){
+    var rows=[
+      ['Расход','spend','money',null],['Показы','impressions','int',null],['Клики','clicks','int',null],['Подписки','results','int',null],
+      ['CTR','ctr','pct','max'],['CR в кабинете','cr','pct','max'],['CPC','cpc','money','min'],['CPM','cpm','money','min'],['Цена подписки','cps','money','min']
+    ];
+    var html='<thead><tr><th>Показатель</th>'+order.map(function(k){return '<th>'+C[k].label+'</th>';}).join('')+'</tr></thead><tbody>';
+    rows.forEach(function(r){
+      var vals=order.map(function(k){return C[k][r[1]];});
+      var best=-1;
+      if(r[3]==='min'){best=vals.indexOf(Math.min.apply(null,vals));}
+      else if(r[3]==='max'){best=vals.indexOf(Math.max.apply(null,vals));}
+      html+='<tr><td>'+r[0]+'</td>'+order.map(function(k,i){return '<td class="'+(i===best?'best':'')+'">'+fmt(r[2],vals[i])+(i===best?'<span class="best-dot" title="Лучшее значение"></span>':'')+'</td>';}).join('')+'</tr>';
+    });
+    document.getElementById('metricsTable').innerHTML=html+'</tbody>';
+  }
+
+  function renderVerdict(){
+    var c1=C.c1,c2=C.c2,life=C.life;
+    document.getElementById('verdictStrip').innerHTML='<b>Среди новогодних выигрывает кампания 2.</b> Клик дешевле в '+(c1.cpc/c2.cpc).toFixed(1).replace('.',',')+' раза (25,64 ₽ против 59,87 ₽), CTR выше (0,33 % против 0,17 %). CR у неё ниже (53,85 % против 63,64 %), но экономия на клике перекрывает это. «Жизнь» дешевле обеих за счёт CR 65,71 % и CPM 60,60 ₽ — но это другой период.';
+  }
+
+  /* demographics */
+  function demoRows(){
+    var map={c1:DATA.demographics.c1,c2:DATA.demographics.c2};
+    var rows=map[state.demoCamp].slice();
+    var sort=state.demoSort;
+    if(sort==='age'){ rows.sort(function(a,b){return a.age.localeCompare(b.age)||a.gender.localeCompare(b.gender);}); }
+    else if(sort==='spend'){ rows.sort(function(a,b){return b.spend-a.spend;}); }
+    else if(sort==='cps'){ rows.sort(function(a,b){ if(a.results&&b.results) return (a.spend/a.results)-(b.spend/b.results); if(a.results) return -1; if(b.results) return 1; return b.spend-a.spend;}); }
+    else { rows.sort(function(a,b){return b.results-a.results || b.spend-a.spend;}); }
+    return rows;
+  }
+  function renderDemo(){
+    var rows=demoRows();
+    var cid=state.demoCamp; var c=C[cid];
+    document.getElementById('demoTitle').textContent=c.label;
+    var totalRes=rows.reduce(function(s,x){return s+x.results;},0);
+    var totalSpend=rows.reduce(function(s,x){return s+x.spend;},0);
+    var facts=(DATA.demoInsights[cid]||[]);
+    document.getElementById('demoFacts').innerHTML=facts.map(function(f){return '<div class="fact '+f.tone+'"><b>'+f.title+'</b><span>'+f.text+'</span></div>';}).join('');
+    document.getElementById('demoNote').innerHTML='Сумма сегментов: '+money(totalSpend)+' и '+int(totalRes)+' подписок. Итог кабинета: '+money(c.spend)+' и '+int(c.results)+(cid==='c1'?' — расхождение 0,01 ₽ из-за округления.':'')+'.';
+    var table='<thead><tr><th>Возраст</th><th>Пол</th><th>Показы</th><th>Клики</th><th>Расход</th><th>Подписки</th><th>Цена</th></tr></thead><tbody>'+rows.map(function(x){
+      var cps=x.results?x.spend/x.results:null;
+      return '<tr class="'+(x.results===0?'zero':'')+'"><td>'+x.age+'</td><td>'+x.gender+'</td><td>'+int(x.impressions)+'</td><td>'+int(x.clicks)+'</td><td>'+money(x.spend)+'</td><td><b>'+int(x.results)+'</b></td><td>'+(cps?money(cps):'—')+'</td></tr>';
+    }).join('')+'</tbody>';
+    document.getElementById('demoTable').innerHTML=table;
+    // age bars
+    var ages=['13-17','18-24','25-34','35-44','45-54','55-64','65+'];
+    var byAge={}; ages.forEach(function(a){byAge[a]=0;});
+    rows.forEach(function(x){byAge[x.age]=(byAge[x.age]||0)+x.results;});
+    var max=Math.max.apply(null,ages.map(function(a){return byAge[a];}))||1;
+    document.getElementById('ageBars').innerHTML=ages.map(function(a){
+      return '<div class="age-row"><span>'+a+'</span><div class="t"><div class="f" data-w="'+(byAge[a]/max*100)+'"></div></div><b>'+byAge[a]+'</b></div>';
+    }).join('');
+    requestAnimationFrame(function(){ document.querySelectorAll('#ageBars .f').forEach(function(f){f.style.width=f.getAttribute('data-w')+'%';}); });
+  }
+  var demoSeg=document.getElementById('demoSeg');
+  demoSeg.addEventListener('click',function(e){ var b=e.target.closest('button[data-camp]'); if(!b) return; state.demoCamp=b.getAttribute('data-camp'); demoSeg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); renderDemo(); });
+  document.getElementById('demoSort').addEventListener('change',function(e){ state.demoSort=e.target.value; renderDemo(); });
+
+  /* geography */
+  function renderGeo(){
+    document.getElementById('geoGrid').innerHTML=order.filter(function(k){return k!=='life';}).map(function(k){
+      var g=DATA.geo[k]; var c=C[k];
+      return '<div class="card geo-card"><h3><i class="dot" style="background:'+colors[k]+'"></i>'+c.label+'</h3>'+
+        '<div class="coverage">Покрытие выгрузки: <b>'+g.coverage.results+' из '+c.results+'</b> подписок, <b>'+int(g.coverage.impressions)+' из '+int(c.impressions)+'</b> показов, <b>'+g.coverage.clicks+' из '+int(c.clicks)+'</b> кликов.</div>'+
+        '<div class="city-list">'+g.cities.map(function(x){return '<div class="city"><span>'+x.name+'</span><b>'+x.results+' подп.</b><small>'+money(x.cps)+' · '+money(x.spend)+'</small></div>';}).join('')+'</div>'+
+        '<p class="note">География VK неполная: часть показов и подписок не разложена по городам. Расход по городу — оценка «цена × подписки».</p></div>';
+    }).join('');
+  }
+
+  /* winners + conclusions */
+  function renderWinners(){
+    var items=[
+      {tone:'best',k:'Лучшая по цене подписки',v:C.life.cps,name:'Жизнь',text:'43,25 ₽ за подписку. Связанные показатели — <b>CR 65,71 %</b> и <b>CPM 60,60 ₽</b>: показы дешевле, а клик конвертировался лучше всех. Период 1–6 декабря, другие условия.'},
+      {tone:'best',k:'Лучшая новогодняя',v:C.c2.cps,name:'Кампания 2',text:'47,62 ₽. Связанные показатели — самый дешёвый клик <b>25,64 ₽</b> и <b>CTR 0,33 %</b>. Драйвер — сегмент 65+: 12 из 21 подписки по 26,13 ₽.'},
+      {tone:'worst',k:'Слабее всех',v:C.c1.cps,name:'Кампания 1',text:'94,08 ₽. Связанные показатели — дорогой клик <b>59,87 ₽</b>, <b>CPM 101,30 ₽</b> и низкий CTR 0,17 %. Мужчины: 0 подписок при 129,11 ₽; возраст 18–24: 0 при 153,76 ₽. Сегменты пересекаются; расходы нельзя складывать.'}
+    ];
+    document.getElementById('winners').innerHTML=items.map(function(x){
+      return '<div class="winner '+x.tone+'"><div class="w-k">'+x.k+'</div><div class="w-v"><span data-count="'+x.v+'" data-fmt="money">'+money(x.v)+'</span></div><h3>'+x.name+'</h3><p>'+x.text+'</p></div>';
+    }).join('');
+  }
+  function renderConclusions(){
+    var map=DATA.conclusions;
+    var blocks=[['ok',map.confirmed],['hyp',map.hypotheses],['act',map.actions],['miss',map.missing]];
+    document.getElementById('conclusionsGrid').innerHTML=blocks.map(function(b){
+      return '<div class="concl '+b[0]+'"><h3><i></i>'+b[1].title+'</h3><ul>'+b[1].items.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></div>';
+    }).join('');
+  }
+  function renderTest(){
+    var t=DATA.nextTest;
+    document.getElementById('testGrid').innerHTML='<div class="card"><h3>'+t.title+'</h3><p class="sub">'+t.hypothesis+'</p><ul>'+t.design.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'+
+      '<div class="card"><h3>Как оценивать</h3><p class="sub">'+t.decision+'</p><ul>'+t.measure.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+  }
+  function renderSources(){
+    var s=DATA.sources;
+    var html='<details open><summary>Источники и периоды</summary><div class="details-body"><div style="overflow-x:auto"><table class="src-table"><thead><tr><th>Файл</th><th>Период на данных</th><th>Что подтверждает</th></tr></thead><tbody>'+s.map(function(x){return '<tr><td>'+x.file+'</td><td>'+x.period+'</td><td>'+x.what+'</td></tr>';}).join('')+'</tbody></table></div></div></details>'+
+      '<details><summary>Формулы и как считались метрики</summary><div class="details-body">'+DATA.formulas.map(function(f){return '<div class="formula">'+f+'</div>';}).join('')+'</div></details>'+
+      '<details><summary>Расхождения и ограничения</summary><div class="details-body"><div class="check">'+DATA.limitations.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div></div></details>'+
+      '<details><summary>Метки уверенности</summary><div class="details-body"><div class="check">'+DATA.confidence.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div></div></details>'+
+      '<details><summary>Дизайн и эффекты</summary><div class="details-body"><div class="check">'+DATA.design.map(function(x){return '<div>'+x+'</div>';}).join('')+'</div></div></details>';
+    document.getElementById('sourcesCard').innerHTML=html;
+  }
+
+  /* nav scrollspy + progress */
+  function initScroll(){
+    var links=[].slice.call(document.querySelectorAll('.nav a'));
+    var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id='#'+en.target.id;
+          links.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('href')===id?'true':'false'); });
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px',threshold:0});
+    secs.forEach(function(s){io.observe(s);});
+    var bar=document.getElementById('progress');
+    function upd(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')'; }
+    window.addEventListener('scroll',upd,{passive:true}); upd();
+  }
+  function initPrint(){
+    document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+    window.addEventListener('beforeprint',function(){ document.querySelectorAll('details').forEach(function(d){ if(!d.open){d.dataset.wasOpen='0'; d.open=true;} }); document.querySelectorAll('[data-count]').forEach(function(el){ var k=el.getAttribute('data-fmt')||'money'; el.textContent=fmt(k,parseFloat(el.getAttribute('data-count'))); }); });
+    window.addEventListener('afterprint',function(){ document.querySelectorAll('details[data-was-open="0"]').forEach(function(d){d.open=false; d.removeAttribute('data-was-open');}); });
+  }
+
+  document.documentElement.classList.add('js');
+  renderHero(); renderCampaigns(); renderChart(); renderAnatomy(); renderTable(); renderVerdict();
+  renderDemo(); renderGeo(); renderWinners(); renderConclusions(); renderTest(); renderSources();
+  revealInit(); countInit(); spotInit(); initScroll(); initPrint();
+})();
+</script>
+
+
+</body></html>
