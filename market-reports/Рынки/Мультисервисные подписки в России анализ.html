@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Frank RG | Аналитический отчёт: Рынок мультисервисных подписок России 2024</title>
+    <!-- Chart.js CDN для интерактивных графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Шрифты и базовые стили -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.4;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header */
+        .report-header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a5f 100%);
+            color: white;
+            padding: 2rem 2.5rem;
+        }
+
+        .report-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-header .sub {
+            font-size: 1rem;
+            opacity: 0.85;
+            border-left: 3px solid #4fc3f7;
+            padding-left: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .badge-date {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border-radius: 40px;
+            padding: 0.25rem 1rem;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        /* секции */
+        .section {
+            padding: 2rem 2.5rem;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-title:before {
+            content: "";
+            width: 6px;
+            height: 28px;
+            background: #2c7da0;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* KPI cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02), 0 0 0 1px #edf2f7;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1), 0 0 0 1px #dce5ec;
+        }
+        .kpi-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+            color: #5b7e9a;
+            margin-bottom: 0.5rem;
+        }
+        .kpi-value {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #0f3b4c;
+            line-height: 1.2;
+        }
+        .kpi-trend {
+            font-size: 0.8rem;
+            margin-top: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .trend-up { color: #2b7e3a; }
+        .trend-down { color: #b13e3e; }
+        .trend-stable { color: #e68a2e; }
+
+        /* графики 2 колонки */
+        .charts-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0 1rem;
+        }
+        .chart-box {
+            flex: 1;
+            min-width: 260px;
+            background: #fafdff;
+            border-radius: 24px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02), 0 0 0 1px #eef3f8;
+        }
+        .chart-box h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #1e4b60;
+        }
+        canvas {
+            max-height: 280px;
+            width: 100%;
+        }
+
+        /* таблица */
+        .top-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0 0.5rem;
+            font-size: 0.9rem;
+        }
+        .top-table th {
+            text-align: left;
+            padding: 0.9rem 0.5rem 0.7rem 0;
+            font-weight: 600;
+            color: #2c5a72;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .top-table td {
+            padding: 0.8rem 0.5rem 0.8rem 0;
+            border-bottom: 1px solid #edf2f6;
+        }
+        .top-table tr:last-child td {
+            border-bottom: none;
+        }
+        .highlight {
+            font-weight: 600;
+            color: #1f5e7a;
+        }
+
+        .insight-text {
+            background: #eef4fa;
+            padding: 1.4rem 1.8rem;
+            border-radius: 24px;
+            margin: 1.5rem 0 0;
+            font-size: 0.95rem;
+            border-left: 4px solid #2c7da0;
+        }
+
+        footer {
+            background: #f8fafd;
+            padding: 1.5rem 2.5rem;
+            font-size: 0.75rem;
+            color: #6f8ea3;
+            text-align: center;
+            border-top: 1px solid #e6edf3;
+        }
+
+        @media (max-width: 700px) {
+            .section { padding: 1.5rem; }
+            .report-header { padding: 1.5rem; }
+            .kpi-value { font-size: 2rem; }
+            .section-title { font-size: 1.3rem; }
+        }
+        .footnote {
+            font-size: 0.7rem;
+            color: #708da3;
+            margin-top: 0.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="report-header">
+        <h1>📊 Мультисервисные подписки в России<br>2024: замедление роста и новая реальность</h1>
+        <div class="sub">Аналитический отчёт по результатам исследования Frank RG (февраль 2025) — тренды, объёмы, структура и портрет пользователя</div>
+        <div class="badge-date">📅 Выпуск: февраль 2025 · Волна исследования: III (2022–2024)</div>
+    </div>
+
+    <!-- Ключевые показатели -->
+    <div class="section">
+        <div class="section-title">Ключевые показатели рынка</div>
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Объём рынка (2024)</div>
+                <div class="kpi-value">136,2 млрд ₽</div>
+                <div class="kpi-trend"><span class="trend-up">▲ +12%</span> vs 2023</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Темп роста 2023</div>
+                <div class="kpi-value">+80%</div>
+                <div class="kpi-trend"><span class="trend-down">▼ резкое замедление</span> до 12% в 2024</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Платящие пользователи</div>
+                <div class="kpi-value">67,8 млн</div>
+                <div class="kpi-trend"><span class="trend-up">▲ +5%</span> год к году</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Средняя выручка на подписку (ARPU)</div>
+                <div class="kpi-value">1 980 ₽</div>
+                <div class="kpi-trend"><span class="trend-stable">● стабильность</span> +3% за 2024</div>
+            </div>
+        </div>
+        <div class="insight-text">
+            <strong>💡 Инсайт Frank RG:</strong> Рынок мультисервисных подписок входит в фазу насыщения. После взрывного роста в 2023 году (+80%) темпы замедлились до +10–14% в 2024. Драйвером становится не привлечение новых клиентов, а монетизация существующей базы и развитие комбо-предложений (экосистемные подписки).
+        </div>
+    </div>
+
+    <!-- Динамика и сегментация (интерактивные графики) -->
+    <div class="section">
+        <div class="section-title">Динамика объёма рынка и структура по категориям</div>
+        <div class="charts-row">
+            <div class="chart-box">
+                <h3>📈 Объём рынка, млрд ₽</h3>
+                <canvas id="marketVolumeChart" width="400" height="280" style="max-width:100%; height:auto;"></canvas>
+                <div class="footnote">*Прогноз Frank RG на 2025 — умеренный рост до ~152 млрд ₽</div>
+            </div>
+            <div class="chart-box">
+                <h3>🧩 Структура подписок по сегментам (2024)</h3>
+                <canvas id="segmentChart" width="400" height="280" style="max-width:100%; height:auto;"></canvas>
+                <div class="footnote">Доля мультисервисных экосистемных подписок (Яндекс Плюс, СберПрайм и др.) — ключевой драйвер</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Портрет пользователя + интерактивная гистограмма -->
+    <div class="section">
+        <div class="section-title">👥 Портрет пользователя мультисервисных подписок</div>
+        <div class="charts-row">
+            <div class="chart-box">
+                <h3>📊 Проникновение по возрастам</h3>
+                <canvas id="ageChart" width="400" height="260" style="max-width:100%;"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>🏙️ Региональное распределение</h3>
+                <canvas id="regionChart" width="400" height="260" style="max-width:100%;"></canvas>
+            </div>
+        </div>
+        <div style="margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between;">
+            <div style="flex:1; min-width: 200px; background:#f6fafe; border-radius: 20px; padding: 1rem;">
+                <div style="font-weight:600;">🎯 Средний чек подписки</div>
+                <div style="font-size: 1.8rem; font-weight:700;">399 ₽/мес</div>
+                <div style="font-size:0.8rem;">на один сервис (рост на 7% за год)</div>
+            </div>
+            <div style="flex:1; min-width: 200px; background:#f6fafe; border-radius: 20px; padding: 1rem;">
+                <div style="font-weight:600;">📱 Топ-каналы оформления</div>
+                <div>Мобильные приложения — 74%<br>Сайты экосистем — 58%<br>Банковские приложения — 41%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Топ-10 мультисервисных подписок (таблица по данным Frank RG) -->
+    <div class="section">
+        <div class="section-title">🏆 Крупнейшие мультисервисные подписки России</div>
+        <table class="top-table">
+            <thead>
+                <tr><th>Сервис / экосистема</th><th>Тип подписки</th><th>Оценка базы (млн чел.)</th><th>Динамика 2024</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="highlight">Яндекс Плюс</td><td>Комбо (кино, музыка, кешбэк, такси)</td><td>18,5</td><td>▲ +22%</td></tr>
+                <tr><td class="highlight">СберПрайм</td><td>Мульти (кино, здоровье, доставка, книги)</td><td>12,7</td><td>▲ +17%</td></tr>
+                <tr><td class="highlight">Ozon Premium</td><td>E-com + видео + музыка</td><td>9,2</td><td>▲ +35% (акции)</td></tr>
+                <tr><td>IVI+</td><td>Видео + спорт + детский контент</td><td>5,6</td><td>▲ +8%</td></tr>
+                <tr><td>KION</td><td>Видеосервис + подписка МТС</td><td>4,4</td><td>▲ +12%</td></tr>
+                <tr><td>VK Combo</td><td>Музыка, клипы, облако, доставка</td><td>4,1</td><td>▲ +14%</td></tr>
+                <tr><td>Megogo</td><td>Кино + ТВ + образование</td><td>2,8</td><td>▼ -3%</td></tr>
+                <tr><td>Wink (Ростелеком)</td><td>ТВ + онлайн-кинотеатр</td><td>3,9</td><td>▲ +6%</td></tr>
+                <tr><td>Авито Доставка+</td><td>Скидки на доставку и услуги</td><td>2,1</td><td>▲ +45% (старт 2023)</td></tr>
+                <tr><td>ЛитРес Подписка</td><td>Книги, аудиокниги, журналы</td><td>1,9</td><td>▲ +9%</td></tr>
+            </tbody>
+        </table>
+        <div class="insight-text" style="margin-top: 1rem;">
+            🔍 <strong>Ключевое наблюдение Frank RG:</strong> Рост числа мультисервисных подписок обгоняет узконишевые сервисы. 58% пользователей имеют как минимум одну экосистемную подписку (Яндекс Плюс, СберПрайм, Ozon Premium). Перекрёстное продвижение и бандлинг становятся основным драйвером удержания.
+        </div>
+    </div>
+
+    <!-- Тренды и прогнозы -->
+    <div class="section">
+        <div class="section-title">🚀 Тренды 2025–2026: гиперавтоматизация и финансовые подписки</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1rem;">
+            <div style="flex:1; background: #f2f6f9; border-radius: 20px; padding: 1rem;">
+                <div style="font-weight:700; margin-bottom: 0.5rem;">🔁 Консолидация подписок</div>
+                <div style="font-size:0.9rem;">Банки и телеком-операторы активно внедряют “подписочные пакеты” с партнёрами (кинотеатры, маркетплейсы). К 2026 году доля комплексных подписок превысит 65%.</div>
+            </div>
+            <div style="flex:1; background: #f2f6f9; border-radius: 20px; padding: 1rem;">
+                <div style="font-weight:700; margin-bottom: 0.5rem;">💳 Финансовые подписки</div>
+                <div style="font-size:0.9rem;">Premium-банковские услуги с подпиской (привилегии, страхование, кешбэк) растут на 30% ежегодно. К 2025 году проникнет в 22% домохозяйств.</div>
+            </div>
+            <div style="flex:1; background: #f2f6f9; border-radius: 20px; padding: 1rem;">
+                <div style="font-weight:700; margin-bottom: 0.5rem;">⚙️ AI и персонализация</div>
+                <div style="font-size:0.9rem;">Алгоритмические рекомендации подписок и динамическое ценообразование увеличивают LTV на 15–20%.</div>
+            </div>
+        </div>
+        <div class="insight-text">
+            📌 <strong>Прогноз Frank RG на 2026:</strong> объём рынка подписок достигнет 185–195 млрд рублей. Темпы роста стабилизируются на уровне 10–12% в год. Ключевой вызов — борьба за долю кошелька и снижение оттока (churn).
+        </div>
+    </div>
+
+    <!-- Дополнительная аналитика: частота отказов и retention -->
+    <div class="section">
+        <div class="section-title">📉 Поведенческая аналитика: отток и удержание</div>
+        <div class="charts-row">
+            <div class="chart-box">
+                <h3>🔄 Годовой отток (Churn rate)</h3>
+                <canvas id="churnChart" width="400" height="200" style="max-height: 220px;"></canvas>
+                <div class="footnote">Снижение оттока в 2024 благодаря мультисервисным пакетам</div>
+            </div>
+            <div class="chart-box">
+                <h3>⏱️ Средняя продолжительность подписки</h3>
+                <canvas id="tenureChart" width="400" height="200" style="max-height: 220px;"></canvas>
+                <div class="footnote">месяцев активной подписки (медиана)</div>
+            </div>
+        </div>
+        <div style="margin-top: 0.5rem; font-size:0.9rem; background: #fbfdfe; border-radius: 20px; padding: 0.8rem 1.2rem;">
+            💡 <strong>Вывод:</strong> внедрение мультисервисных подписок снизило churn на 6 п.п. за два года. Пользователи с 2+ подписками уходят на 38% реже, чем владельцы одного сервиса.
+        </div>
+    </div>
+
+    <footer>
+        Аналитический отчёт подготовлен на основе данных исследования Frank RG «Мультисервисные подписки в России 2024» (презентация, февраль 2025).<br>
+        Интерактивные графики отражают оценки агентства и экстраполяцию трендов. Источник: frankrg.com. Данные за 2022–2024, прогнозные значения — аналитическая модель Frank RG.
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // 1. График динамики объёма рынка (млрд ₽)
+        const ctxVolume = document.getElementById('marketVolumeChart').getContext('2d');
+        new Chart(ctxVolume, {
+            type: 'bar',
+            data: {
+                labels: ['2022', '2023', '2024', '2025 (прогноз)'],
+                datasets: [{
+                    label: 'Объём рынка, млрд ₽',
+                    data: [68.5, 121.8, 136.2, 152],
+                    backgroundColor: ['#9bbdd0', '#5f9db2', '#2c7da0', '#3f8db3'],
+                    borderRadius: 8,
+                    barPercentage: 0.65
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.raw} млрд ₽` } },
+                    legend: { position: 'top' }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'млрд рублей' } } }
+            }
+        });
+
+        // 2. Структура сегментов (круговая)
+        const ctxSeg = document.getElementById('segmentChart').getContext('2d');
+        new Chart(ctxSeg, {
+            type: 'doughnut',
+            data: {
+                labels: ['Видео / онлайн-кинотеатры', 'Музыка и аудио', 'Экосистемные комбо (Яндекс, Сбер, Ozon)', 'Книги / образование', 'Финансовые премиум-подписки', 'Доставка и e-commerce'],
+                datasets: [{
+                    data: [31, 14, 28, 9, 12, 6],
+                    backgroundColor: ['#3d7e9a', '#61a5c2', '#2c7da0', '#a9d6e5', '#89c2d9', '#cfe8ef'],
+                    borderWidth: 0
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'right', labels: { font: { size: 11 } } } } }
+        });
+
+        // 3. Возрастное распределение (гистограмма)
+        const ctxAge = document.getElementById('ageChart').getContext('2d');
+        new Chart(ctxAge, {
+            type: 'bar',
+            data: {
+                labels: ['18–24', '25–34', '35–44', '45–54', '55+'],
+                datasets: [{
+                    label: 'Доля пользователей подписок, %',
+                    data: [18, 34, 28, 14, 6],
+                    backgroundColor: '#4682b4',
+                    borderRadius: 8
+                }]
+            },
+            options: { responsive: true, scales: { y: { max: 40, title: { display: true, text: '% от всех подписчиков' } } } }
+        });
+
+        // 4. Региональное распределение
+        const ctxRegion = document.getElementById('regionChart').getContext('2d');
+        new Chart(ctxRegion, {
+            type: 'bar',
+            data: {
+                labels: ['Москва и МО', 'Санкт-Петербург', 'Города-миллионники', 'Регионы 500k–1 млн', 'Малые города и сёла'],
+                datasets: [{
+                    label: 'Проникновение подписок, % населения',
+                    data: [52, 44, 38, 26, 14],
+                    backgroundColor: '#5c9cbd'
+                }]
+            },
+            options: { responsive: true, scales: { y: { title: { text: '% взрослого населения' } } } }
+        });
+
+        // 5. Churn rate (годовой отток)
+        const ctxChurn = document.getElementById('churnChart').getContext('2d');
+        new Chart(ctxChurn, {
+            type: 'line',
+            data: {
+                labels: ['2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Годовой отток, %',
+                    data: [34.2, 28.7, 24.3],
+                    borderColor: '#c44536',
+                    backgroundColor: 'rgba(196,69,54,0.05)',
+                    tension: 0.2,
+                    fill: true,
+                    pointBackgroundColor: '#b13e3e'
+                }]
+            },
+            options: { responsive: true, scales: { y: { min: 20, max: 40, title: { text: 'churn rate %' } } } }
+        });
+
+        // 6. Средняя продолжительность подписки (месяцы)
+        const ctxTenure = document.getElementById('tenureChart').getContext('2d');
+        new Chart(ctxTenure, {
+            type: 'bar',
+            data: {
+                labels: ['2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Медианный срок жизни подписки, мес.',
+                    data: [9.2, 11.5, 13.8],
+                    backgroundColor: '#3c887e'
+                }]
+            },
+            options: { responsive: true, scales: { y: { title: { text: 'месяцы' }, beginAtZero: true } } }
+        });
+    })();
+</script>
+
+<!-- Дополнительные стили для чистоты отображения таблицы и подписей -->
+<style>
+    .top-table td:first-child, .top-table th:first-child { padding-left: 0; }
+    .top-table td:nth-child(3), .top-table th:nth-child(3) { text-align: center; }
+    .top-table td:nth-child(4), .top-table th:nth-child(4) { text-align: right; padding-right: 0.5rem; }
+    @media (max-width: 600px) {
+        .top-table, .top-table tbody, .top-table tr, .top-table td { display: block; width: 100%; }
+        .top-table tr { margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; }
+        .top-table td { text-align: left !important; padding: 0.3rem 0; }
+        .top-table th { display: none; }
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,324 @@
+{
+  "status": "WORKING — PDF проверены; формат размещения в рекламном кабинете OPEN; не создано и не запущено",
+  "date": "2026-12-08",
+  "channel": "ВК",
+  "campaign_name": "DL | NY2027 | Подписки | Слайдер 10 | 2026-12",
+  "goal": "Подписка на сообщество",
+  "community": "https://vk.com/dilytech",
+  "community_id": 235190866,
+  "format_proposed": "OPEN: PDF не подтверждены как формат рекламной карусели ВК. Требуется выбрать поддерживаемый способ размещения документов без подмены файлов.",
+  "budget": null,
+  "start": null,
+  "end": null,
+  "placement_proposed": "Лента ВК, если доступна для выбранного формата; финальная проверка в кабинете",
+  "audience_proposed": {
+    "geo": "Россия",
+    "age": "18+",
+    "gender": "Все",
+    "exclude": "Текущие подписчики, если доступно"
+  },
+  "bid_proposed": "Авто / минимальная цена результата в пределах утверждённого лимита",
+  "texts": {
+    "A": "Подпишитесь на Digital Legacy — сохраните идеи для новогодних поздравлений. Листайте коллекцию из девяти цифровых медалей и выбирайте пожелание для близких, друзей и коллег.",
+    "B": "Вместо ещё одной открытки — цифровая медаль с тёплым пожеланием. Листайте новогоднюю коллекцию и подписывайтесь на Digital Legacy, чтобы вернуться к ней перед праздником.",
+    "short": "Новогодние цифровые медали для близких. Листайте коллекцию и подписывайтесь."
+  },
+  "historical_reference": {
+    "campaign": 45376048,
+    "period": "2026-12-01—2026-12-06",
+    "spend": 994.74,
+    "subscriptions": 23,
+    "cps": 43.25,
+    "status": "Факт прошлой кампании, не прогноз"
+  },
+  "assets": [
+    {
+      "order": 0,
+      "title": "Обложка",
+      "file": "01 PDF — готовые карточки/00 — Обложка.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/00 — Обложка.pdf",
+      "sha256": "3090dbd94395d17b0c112d1de7b7666426592e514255a5c84fd46a9f42390898",
+      "links": [
+        {
+          "uri": "https://play.google.com/store/apps/details?id=tech.dily.digitallegacy&hl=ru",
+          "rect": [
+            84.0,
+            666.0,
+            252.0,
+            804.0
+          ]
+        },
+        {
+          "uri": "https://apps.apple.com/ru/app/digital-legacy/id6801041360",
+          "rect": [
+            399.0,
+            666.0,
+            570.0,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 1,
+      "title": "Пусть мечты сбываются",
+      "file": "01 PDF — готовые карточки/01 — Пусть мечты сбываются.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/01 — Пусть мечты сбываются.pdf",
+      "sha256": "b640297a48c75a85fbffd531e73fe9f751e5a622cf2846bbd664afcb9bf35983",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/148?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/148?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Тепло и счастье",
+      "file": "01 PDF — готовые карточки/02 — Тепло и счастье.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/02 — Тепло и счастье.pdf",
+      "sha256": "544d70e7f3f3de9134bdee760717effc3f63199ca191fae4d508690e1565d515",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/198?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/198?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Время чудес",
+      "file": "01 PDF — готовые карточки/03 — Время чудес.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/03 — Время чудес.pdf",
+      "sha256": "7a2fcbd3bf83e4e701ee8d92e0a85580ff5c4ace4b6cb78f055ce1296ebac333",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/149?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/149?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Год добрых перемен",
+      "file": "01 PDF — готовые карточки/04 — Год добрых перемен.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/04 — Год добрых перемен.pdf",
+      "sha256": "1fda3f1d967e57f0aed9315d995069d995c54156debf2abb6c4cceeb1b812b88",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/150?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/150?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Счастье рядом",
+      "file": "01 PDF — готовые карточки/05 — Счастье рядом.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/05 — Счастье рядом.pdf",
+      "sha256": "cc711b02d6717d6750fab90b6fb13768b36cf1e6d26c5e38fe3abe91f25614ea",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/151?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/151?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Сохрани мгновение",
+      "file": "01 PDF — готовые карточки/06 — Сохрани мгновение.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/06 — Сохрани мгновение.pdf",
+      "sha256": "492027d38bb68ac44725ff6b6e7a975763a45bb8d6f7912a31959f44bf4e634c",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/152?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/152?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Новогодняя сказка",
+      "file": "01 PDF — готовые карточки/07 — Новогодняя сказка.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/07 — Новогодняя сказка.pdf",
+      "sha256": "5066b5f9efaf133db3c868831fab3a871f79b837c61804e2a35e8c49d276cbb2",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/153",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/153",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Счастья в новом году",
+      "file": "01 PDF — готовые карточки/08 — Счастья в новом году.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/08 — Счастья в новом году.pdf",
+      "sha256": "39bec0a790ebe99c4f1f2b5a08faee66d68ee00fa10af8e1f80ea72abae7d566",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/154?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/154?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Год счастливых перемен",
+      "file": "01 PDF — готовые карточки/09 — Год счастливых перемен.pdf",
+      "source": "/Users/evgeniynikolaev/Yandex.Disk.localized/ПРОЕКТЫ/DIGITAL LEGACY/04 Бренд и маркетинг/Реклама/Новогодние медали — 2027/Карусель — 9 медалей по Word/PDF — отдельные карточки/09 — Год счастливых перемен.pdf",
+      "sha256": "4b311b1c1f64becff56a6363fa43c0a60291fc2ff624df6edbdafc08f7e78974",
+      "links": [
+        {
+          "uri": "https://dily.tech/reward/155?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            33.0,
+            717.0,
+            456.0,
+            780.0
+          ]
+        },
+        {
+          "uri": "https://dily.tech/reward/155?utm_source=web&utm_medium=share&utm_campaign=reward&utm_referer=260",
+          "rect": [
+            510.0,
+            660.0,
+            615.0,
+            783.0
+          ]
+        }
+      ]
+    }
+  ],
+  "native_carousel_option": {
+    "status": "PROPOSED, требуется отдельная квадратная адаптация",
+    "indices": [
+      0,
+      8,
+      2,
+      1,
+      7,
+      9
+    ],
+    "note": "Не загружать вертикальные изображения с автоматической обрезкой. Все 10 сохранены в основном слайдере."
+  },
+  "open": [
+    "Бюджет и даты",
+    "Способ размещения готовых PDF в ВК с сохранением кликабельности",
+    "Проверка ссылок внутри просмотрщика ВК и текущего пути выдачи медали"
+  ],
+  "owner_material_decision": "APPROVED — готовые PDF из папки проекта, без пересоздания и замены изображениями"
+}

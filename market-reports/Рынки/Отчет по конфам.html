@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Digital Legacy · рынок конференций, премий и выставок России</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #eef3fc;
+            line-height: 1.5;
+            padding: 1rem 0.75rem;
+        }
+        body.modal-open::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 998;
+        }
+        .slide {
+            max-width: 1280px;
+            margin: 0 auto 1rem auto;
+            background: rgba(18, 25, 44, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(72, 140, 255, 0.25);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: 0 20px 40px -15px #000;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #b0ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+        }
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #98b9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            border-bottom: 3px solid #2b6ef0;
+            padding-bottom: 0.2rem;
+            margin-bottom: 1rem;
+        }
+        .chip {
+            background: rgba(43, 110, 240, 0.3);
+            border: 1px solid #2b6ef0;
+            color: #bbd6ff;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-tile {
+            background: rgba(8, 15, 32, 0.7);
+            border-radius: 20px;
+            padding: 0.8rem 0.5rem;
+            border: 1px solid #2c3b65;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .stat-tile:active {
+            background: #1f2c4a;
+            border-color: #2b6ef0;
+        }
+        .stat-tile .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #fff, #b0ccff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .stat-tile .label {
+            font-size: 0.65rem;
+            color: #8ba0cc;
+            text-transform: uppercase;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-radius: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.75rem;
+            background: rgba(0, 5, 20, 0.7);
+            min-width: 550px;
+        }
+        th, td {
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid #253459;
+            text-align: left;
+            color: #d6e2ff;
+        }
+        th {
+            background: #10203f;
+            color: white;
+            font-weight: 600;
+        }
+        .company-link {
+            color: #ffde7a;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #ffde7a;
+            cursor: pointer;
+        }
+        .rank-chart {
+            margin: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 10, 30, 0.5);
+            border-radius: 40px;
+            padding: 0.4rem 0.7rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+        .rank-item:active {
+            background: #1f2c4a;
+            border-color: #2b6ef0;
+        }
+        .rank-num {
+            font-weight: 700;
+            color: #ffde7a;
+            min-width: 1.5rem;
+            font-size: 0.8rem;
+        }
+        .rank-name {
+            font-weight: 600;
+            font-size: 0.8rem;
+            min-width: 5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rank-bar-container {
+            flex: 1;
+            height: 16px;
+            background: #1f2a44;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .rank-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2b6ef0, #90b8ff);
+            border-radius: 20px;
+            width: 0%;
+        }
+        .rank-value {
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: #b0ccff;
+            min-width: 4rem;
+            text-align: right;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.8rem;
+            border-radius: 30px;
+            align-items: center;
+        }
+        .filter-input {
+            background: #1f2a44;
+            border: 1px solid #3b4a6b;
+            border-radius: 40px;
+            padding: 0.4rem 0.8rem;
+            color: white;
+            font-size: 0.8rem;
+            flex: 1 1 140px;
+        }
+        .filter-button {
+            background: #2b6ef0;
+            border: none;
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .source-link {
+            color: #ffde7a;
+            text-decoration: none;
+            border-bottom: 1px dashed #ffde7a;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #131f3a;
+            border-radius: 28px;
+            border: 2px solid #2b6ef0;
+            box-shadow: 0 40px 60px #000;
+            z-index: 1000;
+            width: 90%;
+            max-width: 380px;
+            padding: 1.2rem;
+            color: white;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal.active { display: block; animation: fadeIn 0.2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        .modal-header h3 {
+            font-size: 1.2rem;
+            background: linear-gradient(135deg,#fff, #9bbaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #b0c7f0;
+            font-size: 1.8rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 0.3rem;
+        }
+        .modal-content p {
+            margin: 0.6rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+        }
+        .modal-content i {
+            width: 22px;
+            color: #2b6ef0;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+        .glass-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2b6ef0, #b3d0ff, #2b6ef0, transparent);
+            margin: 1rem 0;
+        }
+        .source-credits {
+            text-align: center;
+            color: #4f6990;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+        }
+        [data-modal-id], [data-company-id] { cursor: pointer; }
+        @media (max-width: 480px) {
+            body { padding: 0.5rem; }
+            .slide { padding: 1rem; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.2rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .rank-name { min-width: 3.5rem; font-size: 0.7rem; }
+            .rank-value { font-size: 0.65rem; min-width: 3rem; }
+            .filter-input { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Модальные окна для пояснений -->
+<div id="modal-market2025" class="modal">
+    <div class="modal-header"><h3>Рынок 2025</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content"><p><i class="fas fa-chart-line"></i> Прогноз объёма рынка event-организаторов в 2025 году — <strong>90,7 млрд ₽</strong> (+8% к 2024). Источник: ВНИЦ R&C / MICE Excellence.</p></div>
+</div>
+<div id="modal-top7" class="modal">
+    <div class="modal-header"><h3>Топ-7 по выручке</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content"><p><i class="fas fa-crown"></i> Суммарная выручка 7 крупнейших компаний превышает <strong>55 млрд ₽</strong> (Росконгресс, ЭКСПОЦЕНТР, ITE, РК‑Управление событиями, ЭкспоФорум, Павильон Групп, РБК).</p></div>
+</div>
+<div id="modal-leaderid-stats" class="modal">
+    <div class="modal-header"><h3>Leader-ID</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content"><p><i class="fas fa-calendar-alt"></i> Платформа Leader-ID объединяет <strong>286 000+ мероприятий</strong> по всей России, ежедневно проводятся десятки событий.</p></div>
+</div>
+
+<script>
+    function closeAllModals() {
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        document.body.classList.remove('modal-open');
+    }
+    function openModal(id) {
+        closeAllModals();
+        const modal = document.getElementById(id);
+        if (modal) { modal.classList.add('active'); document.body.classList.add('modal-open'); }
+    }
+    window.addEventListener('click', e => { if (e.target.classList.contains('modal')) closeAllModals(); });
+    document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-modal-id]');
+        if (trigger) { e.preventDefault(); openModal(trigger.getAttribute('data-modal-id')); }
+    });
+</script>
+
+<!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
+<div class="slide">
+    <div>
+        <span class="chip">Рынок конференций, премий и выставок</span>
+        <span class="chip">2024–2025</span>
+        <h1>Digital Legacy</h1>
+        <p style="font-size:0.9rem; color:#a3b9e0;">Аналитика посещаемости, рейтинг организаторов, ключевые метрики</p>
+    </div>
+    <div class="glass-divider"></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <span><i class="fas fa-chart-line" style="color:#2b6ef0;"></i> 2025: 90,7 млрд ₽</span>
+        <span><i class="fas fa-trophy" style="color:#fbbf24;"></i> Топ‑5 >30 млрд ₽</span>
+        <span><i class="fas fa-users" style="color:#22c55e;"></i> 180 млрд ₽ (инхаус)</span>
+    </div>
+</div>
+
+<!-- Ключевые метрики -->
+<div class="slide">
+    <h2><i class="fas fa-chart-line"></i> Ключевые метрики</h2>
+    <div class="stats-grid">
+        <div class="stat-tile" data-modal-id="modal-market2025"><span class="value">90,7 млрд ₽</span><div class="label">рынок 2025</div></div>
+        <div class="stat-tile" data-modal-id="modal-top7"><span class="value">55+ млрд ₽</span><div class="label">выборка топ‑7</div></div>
+        <div class="stat-tile" data-modal-id="modal-leaderid-stats"><span class="value">286 тыс.</span><div class="label">мероприятий Leader-ID</div></div>
+    </div>
+</div>
+
+<!-- Посещаемость крупнейших событий -->
+<div class="slide">
+    <h2><i class="fas fa-users"></i> Посещаемость крупнейших событий (2024–2025)</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Название</th><th>Тип</th><th>2024</th><th>2025</th><th>Источник</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Выставка-форум «РОССИЯ» (ВДНХ)</td><td>Выставка</td><td>18+ млн</td><td>—</td><td><a class="source-link" href="#" target="_blank">web:423</a></td></tr>
+                <tr><td>CTT Expo (стройтехника)</td><td>Выставка</td><td>66 015</td><td>75 569</td><td><a class="source-link" href="https://ctt-expo.ru/statistics-2025" target="_blank">ctt-expo.ru</a></td></tr>
+                <tr><td>ПМЭФ (СПб)</td><td>Форум</td><td>21 800</td><td>24 200</td><td><a class="source-link" href="https://www.spb.vedomosti.ru/society/news/2025/06/24/1119634-bolee-24-200-chelovek-iz-144-stran-i-territorii-posetili-pmef-2025" target="_blank">Ведомости</a></td></tr>
+                <tr><td>Росстройнедвижимость</td><td>Выставка</td><td>~50 000</td><td>50k+</td><td><a class="source-link" href="#" target="_blank">web:413</a></td></tr>
+                <tr><td>Tech Week</td><td>Конференция</td><td>—</td><td>26 000</td><td><a class="source-link" href="https://techweek.moscow" target="_blank">techweek.moscow</a></td></tr>
+                <tr><td>РИФ (Рунет-ID)</td><td>Конференция</td><td>5 000</td><td>3 500</td><td><a class="source-link" href="#" target="_blank">web:421</a></td></tr>
+                <tr><td>Продэкспо</td><td>Выставка</td><td>—</td><td>69 349</td><td><a class="source-link" href="https://www.prod-expo.ru/ru/exhibition/results/" target="_blank">prod-expo.ru</a></td></tr>
+                <tr><td>TransRussia</td><td>Выставка</td><td>—</td><td>30 429</td><td><a class="source-link" href="https://transrussia.ru/ru/media/news/2025/may/21/itogi-transrussia-2025/" target="_blank">transrussia.ru</a></td></tr>
+                <tr><td>ИНОПРОМ</td><td>Выставка</td><td>40k+</td><td>40k+</td><td><a class="source-link" href="#" target="_blank">web:409</a></td></tr>
+                <tr><td>ММСО.EXPO</td><td>Конференция</td><td>—</td><td>20k+</td><td><a class="source-link" href="#" target="_blank">web:417</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="stats-grid" style="margin-top: 0.5rem;">
+        <div class="stat-tile"><span class="value">20+ млн</span><div class="label">общая посещаемость (оценка)</div></div>
+        <div class="stat-tile"><span class="value">540+</span><div class="label">выставок и конференций в год</div></div>
+        <div class="stat-tile"><span class="value">76%</span><div class="label">доля Москвы</div></div>
+    </div>
+</div>
+
+<!-- Фильтры для таблицы организаторов -->
+<div class="slide">
+    <h2><i class="fas fa-filter"></i> Фильтры таблицы организаторов</h2>
+    <div class="filters">
+        <input type="text" id="searchInput" class="filter-input" placeholder="Поиск по названию...">
+        <div style="display: flex; gap: 0.3rem; align-items: center;">
+            <span class="filter-label" style="font-size:0.7rem;">Выручка (млн):</span>
+            <input type="number" id="minRevenue" class="filter-input" placeholder="от" style="width: 80px;">
+            <span>—</span>
+            <input type="number" id="maxRevenue" class="filter-input" placeholder="до" style="width: 80px;">
+        </div>
+        <button class="filter-button" id="resetFilters">Сбросить</button>
+    </div>
+</div>
+
+<!-- Рейтинг организаторов (диаграмма) -->
+<div class="slide">
+    <h2><i class="fas fa-ranking-star"></i> Рейтинг организаторов по выручке 2024 (млн ₽)</h2>
+    <div class="rank-chart" id="rankChart"></div>
+    <p style="font-size:0.7rem; color:#819dcc;">* Показаны первые 25 компаний. Клик по строке – детали.</p>
+</div>
+
+<!-- Полная таблица организаторов -->
+<div class="slide">
+    <h2><i class="fas fa-table"></i> Все организаторы (актуально на 2026)</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Ранг</th><th>Компания</th><th>Выручка 2024 (млн ₽)</th><th>Мероприятий/год</th><th>Сайт</th></tr></thead>
+            <tbody id="companyTableBody"></tbody>
+        </table>
+    </div>
+    <p style="font-size:0.7rem; color:#819dcc;">* Клик по названию — детальная карточка.</p>
+</div>
+
+<div class="source-credits">
+    <i class="fas fa-database"></i> Данные из файлов «Конференции-3.xlsx», открытых источников (Expomap, WTC Moscow, официальная статистика выставок).
+</div>
+
+<script>
+    // БАЗА ДАННЫХ КОМПАНИЙ (сокращённый, но достаточный список для демонстрации)
+    const companies = [
+        { id: 'roscongress', name: 'ФОНД "РОСКОНГРЕСС"', revenue: 20667, events: 'крупнейшие форумы', site: 'https://roscongress.org', contact: 'info@roscongress.org' },
+        { id: 'expocentr', name: 'АО "ЭКСПОЦЕНТР"', revenue: 14170, events: '23 выставки', site: 'https://expocentr.ru', contact: 'centr@expocentr.ru' },
+        { id: 'ite', name: 'ITE Group (ООО "АйТиИ Экспо")', revenue: 8240, events: '>30 мероприятий', site: 'https://ite.group', contact: 'info@ite.group' },
+        { id: 'rk-em', name: 'АО "РК-УПРАВЛЕНИЕ СОБЫТИЯМИ"', revenue: 5970, events: 'форумы, конференции', site: 'https://rk-em.com', contact: 'office@rk-em.com' },
+        { id: 'expoforum', name: 'ООО "ЭКСПОФОРУМ-ИНТЕРНЭШНЛ"', revenue: 4450, events: 'оператор Экспофорума', site: 'https://expoforum.ru', contact: 'info@expoforum.ru' },
+        { id: 'pavilion', name: 'ООО "Павильон Групп"', revenue: 3960, events: 'выставки, форумы', site: 'https://pavilionstudio.ru', contact: 'office@pavilionstudio.ru' },
+        { id: 'rbc', name: 'АО "РОСБИЗНЕСКОНСАЛТИНГ"', revenue: 3830, events: 'конференции, премии', site: 'https://rbc.ru', contact: 'letters@rbc.ru' },
+        { id: 'telematika', name: 'ООО "ТЕЛЕМАТИКА"', revenue: 4290, events: 'trans.ai', site: 'https://ai.telematika.com', contact: 'conf@telematika.com' },
+        { id: 'mvk', name: 'ООО "МВК"', revenue: 1608, events: 'более 50 мероприятий', site: 'https://mvk.ru', contact: 'info@mvk.ru' },
+        { id: 'eventum', name: 'ООО «Евентум. Конференции и семинары»', revenue: 953, events: '>50 мероприятий', site: 'https://eventum-premo.ru', contact: 'go@eventum-premo.ru' },
+        { id: 'maximice', name: 'ООО "МАКСИМАЙС"', revenue: 1977, events: 'ивент-агентство ТОП‑3', site: 'https://maximice.ru', contact: 'info@maximice.ru' },
+        { id: 'sigma', name: 'ООО "СИГМА ЭКСПО ГРУП"', revenue: 1920, events: 'крупные выставки', site: 'https://sigma-expo.ru', contact: 'info@sigma-expo.ru' },
+        { id: 'expofusion', name: 'ООО "ЭКСПО ФЬЮЖН"', revenue: 1760, events: 'выставки', site: 'https://expo-fusion.ru', contact: 'info@expo-fusion.ru' },
+        { id: 'proconf', name: 'ООО "ПРОКОНФ"', revenue: 319.8, events: '~8 мероприятий', site: 'https://proconf.ru', contact: 'office@proconf.ru' },
+        { id: 'lbs', name: 'ООО «ЛБС Международные конференции»', revenue: 46.6, events: '4+ премий', site: 'https://hrsummit.ru', contact: 'info@hrsummit.ru' },
+        { id: 'people', name: 'ООО "ЛЮДИ И КОММУНИКАЦИИ"', revenue: 35.1, events: 'премии HR IMPACT', site: 'https://pcg-event.com', contact: 'impact@pcg-event.com' },
+        { id: 'leaderid', name: 'АНО "ПЛАТФОРМА НТИ" (Leader-ID)', revenue: null, events: '286 000+ мероприятий', site: 'https://leader-id.ru', contact: 'support@leader-id.ru' }
+    ];
+
+    companies.sort((a,b) => (b.revenue || 0) - (a.revenue || 0));
+    let currentFilter = { search: '', minRevenue: '', maxRevenue: '' };
+    function filterCompanies() {
+        return companies.filter(c => {
+            const nameMatch = c.name.toLowerCase().includes(currentFilter.search.toLowerCase());
+            const rev = c.revenue || 0;
+            const min = currentFilter.minRevenue === '' ? 0 : parseFloat(currentFilter.minRevenue);
+            const max = currentFilter.maxRevenue === '' ? Infinity : parseFloat(currentFilter.maxRevenue);
+            return nameMatch && rev >= min && rev <= max;
+        });
+    }
+
+    function openCompanyModal(id) {
+        const company = companies.find(c => c.id === id);
+        if (!company) return;
+        const modal = document.getElementById('companyModal') || createCompanyModal();
+        document.getElementById('companyModalTitle').innerHTML = company.name;
+        let html = `<p><i class="fas fa-ruble-sign"></i> Выручка: ${company.revenue ? company.revenue.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' млн ₽' : 'н/д'}</p>`;
+        if (company.contact) html += `<p><i class="fas fa-envelope"></i> Контакт: ${company.contact}</p>`;
+        if (company.site) html += `<p><i class="fas fa-globe"></i> <a class="source-link" href="${company.site}" target="_blank">${company.site}</a></p>`;
+        html += `<div style="margin-top:0.8rem; border-top:1px solid #2b6ef0; padding-top:0.6rem;"><strong>📅 Мероприятия:</strong> ${company.events || 'Нет данных'}</div>`;
+        document.getElementById('companyModalContent').innerHTML = html;
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+
+    function createCompanyModal() {
+        const div = document.createElement('div');
+        div.id = 'companyModal';
+        div.className = 'modal';
+        div.innerHTML = `<div class="modal-header"><h3 id="companyModalTitle"></h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content" id="companyModalContent"></div>`;
+        document.body.appendChild(div);
+        return div;
+    }
+
+    function updateDisplay() {
+        const filtered = filterCompanies();
+        const maxRevenue = filtered.length > 0 ? (filtered[0].revenue || 20667) : 20667;
+        const rankHtml = filtered.slice(0, 25).map((c, idx) => {
+            const percent = c.revenue ? (c.revenue / maxRevenue * 100).toFixed(1) : 0;
+            return `<div class="rank-item" data-company-id="${c.id}"><span class="rank-num">${idx+1}</span><span class="rank-name">${c.name.substring(0,18)}</span><div class="rank-bar-container"><div class="rank-bar" style="width:${percent}%"></div></div><span class="rank-value">${c.revenue ? c.revenue.toFixed(1) + ' млн' : 'н/д'}</span></div>`;
+        }).join('');
+        document.getElementById('rankChart').innerHTML = rankHtml;
+
+        const tableBody = document.getElementById('companyTableBody');
+        tableBody.innerHTML = filtered.map((c, idx) => {
+            const rank = idx + 1;
+            const revenueStr = c.revenue ? c.revenue.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' млн' : '—';
+            const siteLink = c.site ? `<a class="source-link" href="${c.site}" target="_blank">сайт</a>` : '—';
+            return `<tr><td class="rank-cell">${rank}</td><td><span class="company-link" data-company-id="${c.id}">${c.name}</span></td><td>${revenueStr}</td><td>${c.events || '—'}</td><td>${siteLink}</td></tr>`;
+        }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Инициализация фильтров
+        const searchInput = document.getElementById('searchInput');
+        const minRevenueInput = document.getElementById('minRevenue');
+        const maxRevenueInput = document.getElementById('maxRevenue');
+        const resetBtn = document.getElementById('resetFilters');
+
+        if (searchInput) searchInput.addEventListener('input', e => { currentFilter.search = e.target.value; updateDisplay(); });
+        if (minRevenueInput) minRevenueInput.addEventListener('input', e => { currentFilter.minRevenue = e.target.value; updateDisplay(); });
+        if (maxRevenueInput) maxRevenueInput.addEventListener('input', e => { currentFilter.maxRevenue = e.target.value; updateDisplay(); });
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            if (minRevenueInput) minRevenueInput.value = '';
+            if (maxRevenueInput) maxRevenueInput.value = '';
+            currentFilter = { search: '', minRevenue: '', maxRevenue: '' };
+            updateDisplay();
+        });
+        // Обработчики кликов для модалок компаний
+        document.body.addEventListener('click', e => {
+            const trigger = e.target.closest('[data-company-id]');
+            if (trigger) { e.preventDefault(); openCompanyModal(trigger.getAttribute('data-company-id')); }
+        });
+        // Первичный рендер
+        updateDisplay();
+        if (!document.getElementById('companyModal')) createCompanyModal();
+    });
+</script>
+</body>
+</html>

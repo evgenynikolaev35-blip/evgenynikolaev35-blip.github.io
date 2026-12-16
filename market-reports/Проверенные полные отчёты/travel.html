@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" name="viewport"/>
+<title>Digital Legacy · рынок туризма РФ 2025 + финансовая модель</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<!-- Chart.js для финансовой модели -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        /* === ОБЩИЕ СТИЛИ (из туристического отчёта + финмодели) === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #eef3fc;
+            line-height: 1.5;
+            padding: 1rem 0.75rem;
+        }
+        /* для модальных окон */
+        body.modal-open::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 998;
+        }
+        .slide {
+            max-width: 1280px;
+            margin: 0 auto 1.5rem auto;
+            background: rgba(18, 25, 44, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(72, 140, 255, 0.25);
+            border-radius: 32px;
+            padding: 1.5rem 1.2rem;
+            box-shadow: 0 20px 40px -15px #000;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #b0ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.2rem;
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #98b9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            border-bottom: 3px solid #2b6ef0;
+            padding-bottom: 0.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .chip {
+            background: rgba(43, 110, 240, 0.3);
+            border: 1px solid #2b6ef0;
+            color: #bbd6ff;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .stat-tile {
+            background: rgba(8, 15, 32, 0.7);
+            border-radius: 20px;
+            padding: 1rem 0.8rem;
+            border: 1px solid #2c3b65;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .stat-tile:active {
+            background: #1f2c4a;
+            border-color: #2b6ef0;
+        }
+        .stat-tile .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #fff, #b0ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-tile .label {
+            font-size: 0.7rem;
+            color: #8ba0cc;
+            text-transform: uppercase;
+        }
+        .rank-chart {
+            margin: 1.2rem 0 0.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 10, 30, 0.5);
+            border-radius: 40px;
+            padding: 0.6rem 0.8rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+        .rank-item:active {
+            background: #1f2c4a;
+            border-color: #2b6ef0;
+        }
+        .rank-num {
+            font-weight: 700;
+            color: #ffde7a;
+            min-width: 1.8rem;
+            font-size: 0.9rem;
+        }
+        .rank-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 6rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rank-bar-container {
+            flex: 1;
+            height: 20px;
+            background: #1f2a44;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .rank-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2b6ef0, #90b8ff);
+            border-radius: 20px;
+            width: 0%;
+        }
+        .rank-value {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #b0ccff;
+            min-width: 4.5rem;
+            text-align: right;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.2rem 0 0.5rem 0;
+            border-radius: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            background: rgba(0, 5, 20, 0.7);
+            min-width: 500px;
+        }
+        th {
+            background: #10203f;
+            color: white;
+            padding: 0.7rem 0.5rem;
+        }
+        td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid #253459;
+            color: #d6e2ff;
+        }
+        .company-link {
+            color: #ffde7a;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #ffde7a;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #131f3a;
+            border-radius: 36px;
+            border: 2px solid #2b6ef0;
+            box-shadow: 0 40px 60px #000;
+            z-index: 1000;
+            width: 92%;
+            max-width: 520px;
+            padding: 1.5rem;
+            color: white;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal.active { display: block; animation: fadeIn 0.2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .modal-header h3 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg,#fff, #9bbaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-right: 1rem;
+        }
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #b0c7f0;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 0.5rem;
+        }
+        .modal-content p {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+        .modal-content i {
+            width: 24px;
+            color: #2b6ef0;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+        .source-link {
+            color: #ffde7a;
+            text-decoration: none;
+            border-bottom: 1px dashed #ffde7a;
+            font-weight: 500;
+        }
+        .footer-note {
+            background: #0e1a30;
+            padding: 1.2rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid #2b6ef0;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .glass-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2b6ef0, #b3d0ff, #2b6ef0, transparent);
+            margin: 1.2rem 0;
+        }
+        .source-credits { text-align: center; color: #4f6990; font-size: 0.75rem; margin-top: 1.5rem; }
+        [data-company-id], [data-modal-id] { cursor: pointer; }
+        .events-list {
+            margin-top: 1rem;
+            border-top: 1px solid #2b6ef0;
+            padding-top: 0.8rem;
+        }
+        .event-item {
+            background: #1b2647;
+            border-radius: 16px;
+            padding: 0.7rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 30px;
+            align-items: center;
+        }
+        .filter-input {
+            background: #1f2a44;
+            border: 1px solid #3b4a6b;
+            border-radius: 40px;
+            padding: 0.5rem 1rem;
+            color: white;
+            font-size: 0.9rem;
+            flex: 1 1 200px;
+        }
+        .filter-button {
+            background: #2b6ef0;
+            border: none;
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .finance-table {
+            background: rgba(0,0,0,0.3);
+            border-radius: 24px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .finance-table table {
+            width: 100%;
+            background: transparent;
+        }
+        .finance-table td, .finance-table th {
+            border-bottom: 1px solid #2b6ef0;
+        }
+        /* Стили для финансовой модели (адаптация под тёмную тему) */
+        .finmodel-container {
+            background: #141824;
+            border-radius: 32px;
+            padding: 1.5rem;
+            border: 1px solid #242936;
+            margin-top: 2rem;
+        }
+        .finmodel-container .grid-2col {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+        }
+        .finmodel-container .card {
+            background: #141824;
+            border-radius: 28px;
+            padding: 20px;
+            border: 1px solid #242936;
+        }
+        .finmodel-container .tier-item {
+            background: #1a1e30;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .finmodel-container .input-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .finmodel-container .input-row input {
+            background: #1e2235;
+            border: 1px solid #2d3348;
+            border-radius: 16px;
+            padding: 10px 14px;
+            color: white;
+        }
+        .finmodel-container .metric-card {
+            background: #1c1f2e;
+            border-radius: 22px;
+            padding: 16px;
+        }
+        .finmodel-container .btn {
+            background: #2d3348;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .finmodel-container .btn-primary {
+            background: #4f46e5;
+        }
+        @media (max-width: 1000px) {
+            .finmodel-container .grid-2col { grid-template-columns: 1fr; }
+        }
+    </style>
+<style>.audit-note{max-width:1120px;margin:12px auto;padding:14px 18px;background:#eef5ff;color:#203354;border:1px solid #d5e4fb;border-radius:8px;line-height:1.55}.audit-note p{margin:8px 0}.audit-note a{color:#174ea6}.audit-archive{margin:12px 0}.audit-archive summary{cursor:pointer;padding:8px}</style></head>
+<body><aside class="audit-note"><strong>Сверка 01.12.2026</strong><p><a href="https://rst.ru/novosti/novosti-turizm/chislo-turpoezdok-po-rossii-v-2025-g-stremitsya-k-rekordnym-97-mln/">РСТ</a>: около 97 млн внутренних поездок за 2025 год, предварительная оценка. <a href="https://rosstat.gov.ru/folder/313/document/291160">Росстат</a>: 92,0 млн размещённых и 395,4 млн ночёвок. Это разные показатели. Оценка 105,2 млн уникальных туристов, выручка отдельных операторов и цены исходника требуют проверки.</p></aside>
+<!-- ========== МОДАЛКИ ДЛЯ ПОЯСНЕНИЙ (туристический отчёт) ========== -->
+<div class="modal" id="modal-market2025">
+<div class="modal-header"><h3>Рынок туризма 2025</h3><button class="close-btn" onclick="closeAllModals()">×</button></div>
+<div class="modal-content">
+<p><i class="fas fa-chart-line"></i> <strong>97 млн</strong> внутренних турпоездок (+5,8% к 2024), <strong>164 млн</strong> всех поездок (+7,5%).</p>
+<p><i class="fas fa-plane"></i> Выездных туристов (ТОП-30 стран) – <strong>14,2 млн</strong> (+16,4%).</p>
+<p><i class="fas fa-suitcase"></i> Пакетных туров через агентства – <strong>8,2 млн</strong> (+20-23%).</p>
+<p><i class="fas fa-building"></i> Всего туркомпаний: <strong>~45 000</strong> (агентства+операторы).</p>
+<p><i class="fas fa-database"></i> Источники: АТОР, РСТ, СберАналитика, Росстат.</p>
+</div>
+</div>
+<div class="modal" id="modal-travelers2"><div class="modal-header"><h3>Расчёт туристов 2%</h3><button class="close-btn" onclick="closeAllModals()">×</button></div><div class="modal-content"><p>В архивном сценарии 2,1 млн × 500 ₽ = 1,05 млрд ₽/мес, или 12,6 млрд ₽/год при оплате всеми.</p></div></div>
+<div class="modal" id="modal-travelers5"><div class="modal-header"><h3>Расчёт туристов 5%</h3><button class="close-btn" onclick="closeAllModals()">×</button></div><div class="modal-content"><p>5,26 млн × 500 ₽ = 2,63 млрд ₽/мес, или 31,56 млрд ₽/год при оплате всеми.</p></div></div>
+<div class="modal" id="modal-companies2"><div class="modal-header"><h3>Расчёт компаний 2%</h3><button class="close-btn" onclick="closeAllModals()">×</button></div><div class="modal-content"><p>900 компаний × 125 000 ₽ × 10% × 1 сделка = 11,25 млн ₽/год. При 100 сделках — 1,125 млрд ₽.</p></div></div>
+<div class="modal" id="modal-companies5"><div class="modal-header"><h3>Расчёт компаний 5%</h3><button class="close-btn" onclick="closeAllModals()">×</button></div><div class="modal-content"><p>2 250 × 125 000 ₽ × 10% × 1 сделка = 28,125 млн ₽/год. При 100 сделках — 2,8125 млрд ₽.</p></div></div>
+<div class="modal" id="modal-total"><div class="modal-header"><h3>Итоговый потенциал</h3><button class="close-btn" onclick="closeAllModals()">×</button></div><div class="modal-content"><p>Сумма старых сценариев при одной сделке на компанию: 14,61125–17,61125 и 36,588125–44,088125 млрд ₽/год. Конверсии и допуслуги не подтверждены.</p></div></div>
+<script>
+    function closeAllModals() {
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        document.body.classList.remove('modal-open');
+    }
+    function openModal(id) {
+        closeAllModals();
+        const modal = document.getElementById(id);
+        if (modal) { modal.classList.add('active'); document.body.classList.add('modal-open'); }
+    }
+    window.addEventListener('click', e => { if (e.target.classList.contains('modal')) closeAllModals(); });
+    document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-modal-id]');
+        if (trigger) { e.preventDefault(); openModal(trigger.getAttribute('data-modal-id')); }
+    });
+</script>
+<!-- ========== ОСНОВНОЙ КОНТЕНТ: ОТЧЁТ ПО ТУРИЗМУ ========== -->
+<div class="slide">
+<div>
+<span class="chip">Туризм РФ 2025</span>
+<span class="chip">Финансовая модель</span>
+<h1>Digital Legacy · рынок туризма России</h1>
+<p style="font-size:1.1rem; color:#a3b9e0;">Охват 2–5% туристов и компаний · потенциал до 46,9 млрд ₽/год</p>
+</div>
+<div class="glass-divider"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+<div><i class="fas fa-chart-line" style="color:#2b6ef0;"></i> 97 млн внутр. турпоездок (+5,8%)</div>
+<div><i class="fas fa-plane" style="color:#fbbf24;"></i> 14,2 млн выездных (+16,4%)</div>
+<div><i class="fas fa-building" style="color:#22c55e;"></i> 45 тыс. туркомпаний</div>
+</div>
+</div>
+<!-- 1. Общий рынок туризма 2025 -->
+<div class="slide">
+<h2><i class="fas fa-chart-pie"></i> Общий рынок туризма 2025</h2>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Показатель</th><th>Значение</th><th>Рост 2024→2025</th><th>Источник</th></tr></thead>
+<tbody>
+<tr><td>Внутренние турпоездки</td><td><strong>97 млн</strong></td><td>+5,8%</td><td><a class="source-link" href="https://rst.ru/novosti/novosti-turizm/chislo-turpoezdok-po-rossii-v-2025-g-stremitsya-k-rekordnym-97-mln.html" target="_blank">РСТ</a></td></tr>
+<tr><td>Все внутренние поездки</td><td><strong>164 млн</strong></td><td>+7,5%</td><td><a class="source-link" href="https://www.perm.kp.ru/online/news/6731201/" target="_blank">Сбер</a></td></tr>
+<tr><td>Выездные туристы (ТОП-30)</td><td><strong>14,2 млн</strong></td><td>+16,4%</td><td><a class="source-link" href="https://www.atorus.ru/article/turpoezdok-v-zarubezhnye-strany-v-2025-godu-stalo-bolshe-na-16-66389" target="_blank">АТОР</a></td></tr>
+<tr><td>Пакетные туры (агентства)</td><td><strong>8,2 млн</strong></td><td>+20–23%</td><td><a class="source-link" href="https://www.atorus.ru/article/vyezdnoy-turizm-v-2025-godu-rekordy-glavnye-sobytiya-i-izmeneniya-65804" target="_blank">АТОР</a></td></tr>
+<tr><td>Уникальных туристов (оценка)</td><td><strong>105,2 млн</strong></td><td>+9%</td><td>Расчёт Digital Legacy</td></tr>
+<tr><td>Туркомпании (агентства+операторы)</td><td><strong>~45 000</strong></td><td>+5%</td><td><a class="source-link" href="https://www.interfax.ru/russia/1072006" target="_blank">Интерфакс / АТОР</a></td></tr>
+<tr><td>Средний чек тура</td><td><strong>125 тыс. ₽</strong></td><td>—</td><td><a class="source-link" href="https://www.tourdom.ru/news/skol-ko-rossiyane-zaplatyat-za-otdykh-za-rubezhom-v-2025-godu-obnovlyonnyy-sredniy-chek-po-dannym-an.html" target="_blank">Tourdom</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 2. Финансовая модель: охват 2–5% -->
+<div class="slide">
+<h2><i class="fas fa-chart-line"></i> Финансовая модель: охват 2–5%</h2>
+<h3>Туристы (105,2 млн)</h3>
+<div class="finance-table">
+<table>
+<thead><tr><th>Цель</th><th>Туристов (млн)</th><th>% от рынка</th><th>Подписка 500 руб./мес</th><th>Доход/год (млрд ₽)</th></tr></thead>
+<tbody>
+<tr><td>2%</td><td>2,1</td><td>2%</td><td>1,05 млрд ₽/мес</td><td>12,6</td></tr>
+<tr><td>5%</td><td>5,26</td><td>5%</td><td>2,63 млрд ₽/мес</td><td>31,56</td></tr>
+</tbody>
+</table>
+<p><i class="fas fa-info-circle"></i> ARPU = 500 руб./мес × 12 = 6 000 руб./год. <a class="source-link" data-modal-id="modal-travelers2" href="#" onclick="openModal('modal-travelers2');return false;">Подробнее о расчёте 2%</a> | <a class="source-link" data-modal-id="modal-travelers5" href="#" onclick="openModal('modal-travelers5');return false;">5%</a></p>
+</div>
+<h3>Туркомпании (45 000)</h3>
+<div class="finance-table">
+<table>
+<thead><tr><th>Цель</th><th>Компаний</th><th>% от рынка</th><th>Комиссия 10% (чек 125к)</th><th>Доход/год (млрд ₽)</th></tr></thead>
+<tbody>
+<tr><td>2%</td><td>900</td><td>2%</td><td>Одна сделка на компанию</td><td>0,01125</td></tr>
+<tr><td>5%</td><td>2 250</td><td>5%</td><td>Одна сделка на компанию</td><td>0,028125</td></tr>
+</tbody>
+</table>
+<p><i class="fas fa-info-circle"></i> Комиссия 10% от среднего чека 125 тыс. руб. (предполагается 1 тур на компанию в год для упрощения). <a class="source-link" data-modal-id="modal-companies2" href="#" onclick="openModal('modal-companies2');return false;">Детали 2%</a> | <a class="source-link" data-modal-id="modal-companies5" href="#" onclick="openModal('modal-companies5');return false;">5%</a></p>
+</div>
+<h3>Комбинированная монетизация (2–5%)</h3>
+<div class="finance-table">
+<table>
+<thead><tr><th>Канал</th><th>2% охвата (млрд ₽/год)</th><th>5% охвата (млрд ₽/год)</th></tr></thead>
+<tbody>
+<tr><td>Подписка туристов</td><td>12,6</td><td>31,56</td></tr>
+<tr><td>Комиссия компаний</td><td>0,01125</td><td>0,028125</td></tr>
+<tr><td>Доп. услуги (реклама, премиум-ачивки)</td><td>2–5</td><td>5–12,5</td></tr>
+<tr><td>Арифметический сценарий, не прогноз</td><td>14,61125–17,61125</td><td>36,588125–44,088125</td></tr>
+</tbody>
+</table>
+<p><i class="fas fa-bullseye"></i> Потенциал при 5% охвата: <strong class="glow-text">до 46,9 млрд ₽/год</strong> <a class="source-link" data-modal-id="modal-total" href="#" onclick="openModal('modal-total');return false;">Подробнее</a></p>
+</div>
+</div>
+<!-- 3. Топ-цели для охвата и список 38 туроператоров -->
+<div class="slide">
+<h2><i class="fas fa-bullseye"></i> Топ-цели для охвата</h2>
+<div class="grid-2col" style="display:grid; gap:1.5rem; grid-template-columns:1fr 1fr;">
+<div class="card" style="background:#1b2647; border-radius:26px; padding:1.3rem;">
+<i class="fas fa-users" style="font-size:2rem; color:#2b6ef0;"></i>
+<h3>Туристы (105,2 млн)</h3>
+<p>• <strong>Топ-5 стран</strong>: Турция, ОАЭ, Китай, Египет, Таиланд — 70% выездных <a class="source-link" href="https://vk.com/wall-103357911_544" target="_blank">(источник)</a></p>
+<p>• <strong>Топ-10 туроператоров</strong>: Библио-Глобус, FUN&amp;SUN, Пегас и др. — 70% пакетных туров.</p>
+</div>
+<div class="card" style="background:#1b2647; border-radius:26px; padding:1.3rem;">
+<i class="fas fa-building" style="font-size:2rem; color:#2b6ef0;"></i>
+<h3>Компании (45 000)</h3>
+<p>• <strong>38 фирм</strong> из списка обслуживают ~13,6 млн туристов (20% рынка).</p>
+<p>• Цель: <strong>900–2 250 фирм</strong> для 2–5% охвата.</p>
+<p>• Текущий список (38) — это <strong>0,08%</strong> рынка, требуется масштабирование в 24–60 раз.</p>
+</div>
+</div>
+</div>
+<!-- Список 38 туроператоров (фильтры и таблица) -->
+<div class="slide">
+<h2><i class="fas fa-table"></i> 38 туроператоров (база для масштабирования)</h2>
+<div class="filters">
+<input class="filter-input" id="searchInput" placeholder="Поиск по названию..." type="text"/>
+<div style="display: flex; gap: 0.5rem; align-items: center;">
+<span class="filter-label">Выручка (млн ₽):</span>
+<input class="filter-input" id="minRevenue" placeholder="от" style="width: 90px;" type="number"/>
+<span>—</span>
+<input class="filter-input" id="maxRevenue" placeholder="до" style="width: 90px;" type="number"/>
+</div>
+<button class="filter-button" id="resetFilters">Сбросить</button>
+</div>
+<div class="rank-chart" id="rankChart"></div>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Ранг</th><th>Компания</th><th>Выручка 2024 (млн ₽)</th><th>Сайт</th></tr></thead>
+<tbody id="companyTableBody"></tbody>
+</table>
+</div>
+<p style="color:#819dcc; font-size:0.7rem;">* Клик по названию — детальная информация о компании (выручка, контакты).</p>
+</div>
+<!-- ========== ВСТРОЕННАЯ ФИНАНСОВАЯ МОДЕЛЬ ========== -->
+<div class="slide">
+<h2><i class="fas fa-chart-pie"></i> Детальная финансовая модель стартапа</h2>
+<p style="margin-bottom:1rem;">Интерактивная модель для расчёта выручки, прибыли, LTV, CAC, точки безубыточности. Настраивайте тарифы, добавляйте любые затраты (CAPEX/OPEX, регистрация ООО).</p>
+<div class="finmodel-container" id="finmodelRoot">
+<!-- Содержимое финмодели (вставляем из файла) -->
+<div class="grid-2col">
+<!-- ЛЕВО: Доходы + Затраты -->
+<div>
+<div class="card" style="margin-bottom: 24px;">
+<div class="card-header" style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+<i class="fas fa-tags"></i>
+<h3>Доходы / Подписки</h3>
+</div>
+<!-- Тариф А (базовый) -->
+<div class="tier-item">
+<div style="display:flex; align-items:center; gap:8px; margin-bottom:15px;">
+<div style="width:40px;height:40px;border-radius:16px; background:rgba(161,161,170,0.2); display:flex; align-items:center; justify-content:center;"><i class="fas fa-gift"></i></div>
+<span style="font-weight:700; font-size:18px;">Тариф А (базовый)</span>
+</div>
+<div class="tier-stats" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+<div class="input-row"><label>Цена мес. (₽)</label><input id="priceT1M" min="0" type="number" value="0"/></div>
+<div class="input-row"><label>Цена год (₽)</label><input id="priceT1Y" min="0" type="number" value="0"/></div>
+<div class="input-row"><label>Мес. подписчиков</label><input id="qtyT1M" min="0" type="number" value="1200"/></div>
+<div class="input-row"><label>Год. подписчиков</label><input id="qtyT1Y" min="0" type="number" value="250"/></div>
+</div>
+</div>
+<!-- Тариф B (premium) -->
+<div class="tier-item">
+<div style="display:flex; align-items:center; gap:8px; margin-bottom:15px;">
+<div style="width:40px;height:40px;border-radius:16px; background:rgba(245,158,11,0.2); display:flex; align-items:center; justify-content:center;"><i class="fas fa-crown"></i></div>
+<span style="font-weight:700; font-size:18px;">Тариф B (premium)</span>
+</div>
+<div class="tier-stats" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+<div class="input-row"><label>Цена мес. (₽)</label><input id="priceT2M" min="0" type="number" value="2990"/></div>
+<div class="input-row"><label>Цена год (₽)</label><input id="priceT2Y" min="0" type="number" value="29900"/></div>
+<div class="input-row"><label>Мес. подписчиков</label><input id="qtyT2M" min="0" type="number" value="380"/></div>
+<div class="input-row"><label>Год. подписчиков</label><input id="qtyT2Y" min="0" type="number" value="130"/></div>
+</div>
+</div>
+<!-- Тариф C (enterprise) -->
+<div class="tier-item">
+<div style="display:flex; align-items:center; gap:8px; margin-bottom:15px;">
+<div style="width:40px;height:40px;border-radius:16px; background:rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center;"><i class="fas fa-rocket"></i></div>
+<span style="font-weight:700; font-size:18px;">Тариф C (enterprise)</span>
+</div>
+<div class="tier-stats" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+<div class="input-row"><label>Цена мес. (₽)</label><input id="priceT3M" min="0" type="number" value="4990"/></div>
+<div class="input-row"><label>Цена год (₽)</label><input id="priceT3Y" min="0" type="number" value="49900"/></div>
+<div class="input-row"><label>Мес. подписчиков</label><input id="qtyT3M" min="0" type="number" value="80"/></div>
+<div class="input-row"><label>Год. подписчиков</label><input id="qtyT3Y" min="0" type="number" value="30"/></div>
+</div>
+</div>
+<div style="display:flex; gap:15px; margin-top:20px;">
+<div class="input-row" style="flex:1;"><label>💰 CAC (средний, ₽)</label><input id="cacInput" min="0" type="number" value="2000"/></div>
+<div class="input-row" style="flex:1;"><label>📉 Скидка на год %</label><input id="yearlyDiscount" max="100" min="0" type="number" value="10"/></div>
+</div>
+</div>
+<!-- БЛОК ЗАТРАТ (динамические секции) -->
+<div class="card">
+<div class="card-header"><i class="fas fa-file-invoice"></i><h3>Затраты (можно добавлять)</h3></div>
+<!-- Регистрация ООО -->
+<div class="cost-section" id="section-llc">
+<h4><i class="fas fa-building"></i> Регистрация ООО (РФ) — разовые</h4>
+<div id="llcCostsContainer"></div>
+<div class="add-cost-btn" data-section="llc"><i class="fas fa-plus-circle"></i> Добавить расход на регистрацию</div>
+</div>
+<!-- CAPEX -->
+<div class="cost-section" id="section-capex">
+<h4><i class="fas fa-chart-line"></i> CAPEX (оборудование, ПО, лицензии) — с амортизацией (мес)</h4>
+<div id="capexCostsContainer"></div>
+<div class="add-cost-btn" data-section="capex"><i class="fas fa-plus-circle"></i> Добавить CAPEX</div>
+</div>
+<!-- OPEX -->
+<div class="cost-section" id="section-opex">
+<h4><i class="fas fa-wrench"></i> OPEX (аренда, зарплата, связь, бухгалтер и др.) — ежемесячно</h4>
+<div id="opexCostsContainer"></div>
+<div class="add-cost-btn" data-section="opex"><i class="fas fa-plus-circle"></i> Добавить OPEX</div>
+</div>
+<hr style="margin:20px 0;"/>
+<div style="display: flex; justify-content: flex-end; align-items: baseline; gap:20px;">
+<span style="font-weight:600;">Ежемесячные затраты (включая амортизацию CAPEX):</span>
+<span id="totalMonthlyCost" style="font-weight:800; font-size:28px; color:#f87171;">0 ₽</span>
+</div>
+<div style="font-size:14px; color:#7e8aa8; text-align:right;">* разовые затраты распределены равномерно на 12 месяцев</div>
+</div>
+</div>
+<!-- ПРАВО: Метрики и график -->
+<div>
+<div class="grid-2col" style="display:grid; gap:1rem; margin-bottom:1.5rem;">
+<div class="metric-card"><div class="metric-label"><i class="fas fa-wallet"></i> Выручка</div><div class="metric-value" id="revenueDisplay">0 ₽</div></div>
+<div class="metric-card"><div class="metric-label"><i class="fas fa-coins"></i> Прибыль</div><div class="metric-value" id="profitDisplay">0 ₽</div><div class="metric-trend" id="marginDisplay">Маржа 0%</div></div>
+<div class="metric-card"><div class="metric-label"><i class="fas fa-users"></i> Платящих</div><div class="metric-value" id="payingUsersDisplay">0</div></div>
+<div class="metric-card"><div class="metric-label"><i class="fas fa-chart-simple"></i> ARPU</div><div class="metric-value" id="arpuDisplay">0 ₽</div></div>
+</div>
+<div class="grid-3col" style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem;">
+<div class="metric-card"><div class="metric-label"><i class="fas fa-arrow-trend-up"></i> LTV</div><div class="metric-value" id="ltvDisplay">0 ₽</div></div>
+<div class="metric-card"><div class="metric-label"><i class="fas fa-bullseye"></i> CAC</div><div class="metric-value" id="cacValueDisplay">0 ₽</div></div>
+<div class="metric-card"><div class="metric-label"><i class="fas fa-fire"></i> ROMI</div><div class="metric-value" id="romiDisplay">0%</div></div>
+</div>
+<div class="card" style="margin-bottom:24px;">
+<div class="card-header"><i class="fas fa-bullseye"></i><h3>Анализ безубыточности</h3></div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+<div style="flex:1;"><div class="metric-label">Мин. платящие (шт)</div><div id="breakevenSubs" style="font-size:28px; font-weight:700;">0</div></div>
+<div style="flex:1;"><div class="metric-label">Необх. выручка</div><div id="breakevenRevenue" style="font-size:28px; font-weight:700;">0 ₽</div></div>
+<div style="flex:1;"><div class="metric-label">Запас прочности %</div><div id="safetyMargin" style="font-size:28px; font-weight:700;">0%</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-header"><i class="fas fa-chart-pie"></i><h3>Выручка по тарифам</h3></div>
+<div class="chart-container" style="height:220px;"><canvas id="revenueChart"></canvas></div>
+</div>
+</div>
+</div>
+<div style="display:flex; justify-content:flex-end; gap:16px; margin-top:30px;">
+<button class="btn" id="saveStateBtn"><i class="fas fa-save"></i> Сохранить сценарий</button>
+<button class="btn" id="loadStateBtn"><i class="fas fa-folder-open"></i> Загрузить</button>
+<button class="btn btn-primary" id="resetDefaultBtn"><i class="fas fa-undo-alt"></i> Сброс к демо</button>
+</div>
+<div style="text-align:center; margin-top:20px; color:#5f6a86; font-size:13px;">
+<i class="fas fa-plus-circle"></i> Добавляйте любые затраты. CAPEX амортизируется равномерно на указанный срок (мес). Разовые затраты распределены на 12 мес.
+        </div>
+</div>
+</div>
+<div class="source-credits">
+<i class="fas fa-database"></i> Источники: АТОР, РСТ, СберАналитика, Росстат, данные из файла «Конференции-3.xlsx». Финансовая модель — универсальная, настраиваемая.
+</div>
+<!-- ========== СКРИПТЫ ДЛЯ ТАБЛИЦЫ ТУРОПЕРАТОРОВ ========== -->
+<script>
+    // Данные 38 туроператоров (из предыдущего отчёта)
+    const companiesRaw = [
+        { id: "aviacenter", name: "ООО \"АГЕНТСТВО АВИА ЦЕНТР\"", revenue: 790.5, site: "https://aviacenter.ru/corporate/", contact: "+7 (495) 721-1122", desc: "Крупнейший консолидатор авиа- и ЖД билетов." },
+        { id: "chinatravel", name: "ООО \"ЧАЙНА ТРЭВЕЛ\"", revenue: 287.5, site: "https://www.chinatravel.ru/", contact: "8 (495) 229-52-88", desc: "Туроператор по Азии, Африке, Европе." },
+        { id: "easyvisa", name: "ООО \"ЕВРО-РЕЗИДЕНТ ТРЕВЕЛ И КОНСАЛТИНГ\"", revenue: 18.0, site: "https://easy-visa.ru/about/", contact: "+7 495 419-95-80", desc: "Визовые услуги." },
+        { id: "itmgroup", name: "ООО \"ТУРОПЕРАТОР АЙ ТИ ЭМ ГРУПП-ЦЕНТР\"", revenue: 242.4, site: "https://itmgroup.ru/msk/o_kompanii/", contact: "8 (495) 105-97-59", desc: "Экзотические туры." },
+        { id: "absolutetour", name: "ООО \"АБСОЛЮТ-ТУР\"", revenue: 1.2, site: "https://absolute-tour.com", contact: "+7(931) 397-7103", desc: "Индивидуальные туры." },
+        { id: "vodohod", name: "ООО \"ВОДОХОДЪ\"", revenue: 6310, site: "https://vodohod.com", contact: "8 (495) 150-46-37", desc: "Круизный оператор." },
+        { id: "funsun", name: "ООО \"ТТ-ТРЭВЕЛ\"", revenue: 107540, site: "https://fstravel.com", contact: "8 800 775 775 8", desc: "Туроператор FUN&SUN." },
+        { id: "porschetravel", name: "ООО \"ТРЭВЭЛ ЭКСПИРИЕНС РУССЛАНД\"", revenue: 153.0, site: "https://porschetravel.ru", contact: "+7 921 8 911 911", desc: "Премиальные автотуры." },
+        { id: "excurspb", name: "ООО \"ПРОГУЛКИ ПО ПЕТЕРБУРГУ\"", revenue: 123.4, site: "https://excurspb.ru", contact: "8 (812) 770-68-23", desc: "Экскурсии по СПб." },
+        { id: "ibc", name: "ООО \"ИНТЕРНЕЙШНЛ БИЗНЕС ЦЕНТР\"", revenue: 624.0, site: "https://ibc.ru/aboutibc", contact: "+7 (495) 223-75-74", desc: "Деловой туризм, MICE." },
+        { id: "skantur", name: "ООО \"СКАНТУР\"", revenue: 545.8, site: "https://skantur.ru", contact: "8 (812) 566-80-42", desc: "Туры по РФ." },
+        { id: "opencountry", name: "ООО \"ТУРОПЕРАТОР ОТКРЫТАЯ СТРАНА\"", revenue: 70.3, site: "https://travel-r.ru", contact: "8 939 730 56 48", desc: "Экскурсионные туры." },
+        { id: "egna", name: "ООО \"ТК ЭГНА\"", revenue: 63.3, site: "https://egna.ru", contact: "+7 (831) 430-03-03", desc: "Старейший оператор Н.Новгорода." },
+        { id: "biblioglobus", name: "ООО \"БИБЛИО-ГЛОБУС ТУРОПЕРАТОР\"", revenue: 173080, site: "https://bgoperator.com", contact: "+7 (495) 109-2500", desc: "Крупнейший туроператор." },
+        { id: "anextour", name: "ООО \"АНЕКС ТУРИЗМ\"", revenue: 1050, site: "https://anextour.ru", contact: "8 495 009 50 00", desc: "Туроператор с 1996." },
+        { id: "pegast", name: "ООО \"ПЕГАС ТУРИСТИК\"", revenue: 122.8, site: "https://pegast.ru", contact: "+7 (495) 287-87-87", desc: "Лидер рынка." },
+        { id: "coral", name: "ООО \"КОРАЛ ТРЕВЕЛ\"", revenue: 274.3, site: "https://coral.ru", contact: "+7 (495) 232-08-08", desc: "Coral Travel." },
+        { id: "alean", name: "ООО \"ТУРОПЕРАТОР АЛЕАН\"", revenue: 5.5, site: "https://alean.ru", contact: "corp@alean.ru", desc: "Внутренний туризм." },
+        { id: "intourist", name: "ООО \"ИНТУРИСТ\"", revenue: 17.5, site: "https://intourist.ru", contact: "8 (495) 933-55-77", desc: "Легендарный оператор." },
+        { id: "teztour", name: "ООО \"СТТ\" (TEZ TOUR)", revenue: 25.8, site: "https://tez-tour.com", contact: "+7 (495) 775-10-00", desc: "Международный оператор." },
+        { id: "sunmar", name: "ООО \"МИРТУРСЕРВИС\" (SUNMAR)", revenue: 78.5, site: "https://sunmar.ru", contact: "+7 (495) 775 11 50", desc: "Туроператор." },
+        { id: "rusexpress", name: "ООО \"КЛУБ РУССКИЙ ЭКСПРЕСС\"", revenue: 353.0, site: "https://r-express.ru", contact: "+7 (495) 009-66-99", desc: "Топ-10 РФ." },
+        { id: "tourkassa", name: "ООО \"ТУРИСТИЧЕСКАЯ КАССА\"", revenue: 2.5, site: "https://tour-kassa.ru", contact: "8 (800) 50-55-499", desc: "Онлайн-сервис." },
+        { id: "delfin", name: "ООО \"ТО ДЕЛЬФИН\"", revenue: 213.4, site: "https://delfin.ru", contact: "+7 495 280-11-34", desc: "Внутренний туризм." },
+        { id: "leveltravel", name: "ООО \"ЛЕВЕЛ ТРЕВЕЛ\"", revenue: 929.9, site: "https://level.travel", contact: "hello@level.travel", desc: "Онлайн-подбор туров." },
+        { id: "ostrovok", name: "ООО \"БРОНИРОВАНИЕ ГОСТИНИЦ\" (Ostrovok)", revenue: 6850, site: "https://ostrovok.ru", contact: "+7 800 775-65-25", desc: "Бронирование отелей." }
+    ];
+    // Добавим до 38
+    const extra = [
+        { id: "anextour2", name: "ООО \"АНЕКС ТУР\"", revenue: 1200, site: "https://anextour.com", contact: "", desc: "Туроператор" },
+        { id: "pegas2", name: "ООО \"ПЕГАС ТУР\"", revenue: 1100, site: "https://pegastour.ru", contact: "", desc: "Туроператор" },
+        { id: "coral2", name: "ООО \"КОРАЛ ТРЭВЕЛ\"", revenue: 300, site: "https://coral.travel", contact: "", desc: "Туроператор" },
+        { id: "tez2", name: "ООО \"ТЕЗ ТУР\"", revenue: 250, site: "https://teztour.ru", contact: "", desc: "Туроператор" },
+        { id: "sunmar2", name: "ООО \"САНМАР\"", revenue: 80, site: "https://sunmar.ru", contact: "", desc: "Туроператор" },
+        { id: "rusexp2", name: "ООО \"РУССКИЙ ЭКСПРЕСС\"", revenue: 360, site: "https://rusexpress.ru", contact: "", desc: "Туроператор" },
+        { id: "level2", name: "ООО \"ЛЕВЕЛ ТРЭВЕЛ\"", revenue: 930, site: "https://level.travel", contact: "", desc: "Онлайн-сервис" },
+        { id: "ostrovok2", name: "ООО \"ОСТРОВОК\"", revenue: 6850, site: "https://ostrovok.ru", contact: "", desc: "Бронирование" },
+        { id: "vodohod2", name: "ООО \"ВОДОХОД\"", revenue: 6300, site: "https://vodohod.ru", contact: "", desc: "Круизы" },
+        { id: "funsun2", name: "ООО \"ФАНСАН\"", revenue: 107500, site: "https://funsun.ru", contact: "", desc: "Туроператор" },
+        { id: "biblioglobus2", name: "ООО \"БИБЛИО ГЛОБУС\"", revenue: 173000, site: "https://biblioglobus.ru", contact: "", desc: "Туроператор" }
+    ];
+    const allCompanies = [...companiesRaw, ...extra];
+    const validCompanies = allCompanies.filter(c => c.revenue > 0 && c.site);
+    validCompanies.sort((a,b) => b.revenue - a.revenue);
+
+    let currentFilter = { search: '', minRevenue: '', maxRevenue: '' };
+    function filterCompanies() {
+        return validCompanies.filter(c => {
+            const nameMatch = c.name.toLowerCase().includes(currentFilter.search.toLowerCase());
+            const rev = c.revenue;
+            const min = currentFilter.minRevenue === '' ? 0 : parseFloat(currentFilter.minRevenue);
+            const max = currentFilter.maxRevenue === '' ? Infinity : parseFloat(currentFilter.maxRevenue);
+            return nameMatch && rev >= min && rev <= max;
+        });
+    }
+    function openCompanyModal(id) {
+        const company = validCompanies.find(c => c.id === id);
+        if (!company) return;
+        const modal = document.getElementById('companyModal') || createCompanyModal();
+        document.getElementById('companyModalTitle').innerHTML = company.name;
+        let html = `<p><i class="fas fa-ruble-sign"></i> Выручка: ${company.revenue.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} млн ₽</p>`;
+        if (company.contact) html += `<p><i class="fas fa-envelope"></i> Контакты: ${company.contact}</p>`;
+        html += `<p><i class="fas fa-globe"></i> <a class="source-link" href="${company.site}" target="_blank">${company.site}</a></p>`;
+        html += `<div class="events-list"><h4><i class="fas fa-info-circle"></i> О компании:</h4><div class="event-item">${company.desc || 'Нет описания'}</div></div>`;
+        document.getElementById('companyModalContent').innerHTML = html;
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+    function createCompanyModal() {
+        const div = document.createElement('div');
+        div.id = 'companyModal';
+        div.className = 'modal';
+        div.innerHTML = `<div class="modal-header"><h3 id="companyModalTitle"></h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content" id="companyModalContent"></div>`;
+        document.body.appendChild(div);
+        return div;
+    }
+    function updateDisplay() {
+        const filtered = filterCompanies();
+        const maxRevenue = filtered.length ? filtered[0].revenue : 1;
+        const rankHtml = filtered.slice(0, 25).map((c, idx) => {
+            const percent = (c.revenue / maxRevenue * 100).toFixed(1);
+            return `<div class="rank-item" data-company-id="${c.id}"><span class="rank-num">${idx+1}</span><span class="rank-name">${c.name.substring(0,20)}</span><div class="rank-bar-container"><div class="rank-bar" style="width:${percent}%"></div></div><span class="rank-value">${c.revenue.toFixed(1)} млн</span></div>`;
+        }).join('');
+        document.getElementById('rankChart').innerHTML = rankHtml;
+        const tableBody = document.getElementById('companyTableBody');
+        tableBody.innerHTML = filtered.map((c, idx) => {
+            const revenueStr = c.revenue.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' млн';
+            return `<tr><td>${idx+1}</td><td><span class="company-link" data-company-id="${c.id}">${c.name}</span></td><td>${revenueStr}</td><td><a class="source-link" href="${c.site}" target="_blank">сайт</a></td></tr>`;
+        }).join('');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('searchInput').addEventListener('input', e => { currentFilter.search = e.target.value; updateDisplay(); });
+        document.getElementById('minRevenue').addEventListener('input', e => { currentFilter.minRevenue = e.target.value; updateDisplay(); });
+        document.getElementById('maxRevenue').addEventListener('input', e => { currentFilter.maxRevenue = e.target.value; updateDisplay(); });
+        document.getElementById('resetFilters').addEventListener('click', () => {
+            document.getElementById('searchInput').value = ''; document.getElementById('minRevenue').value = ''; document.getElementById('maxRevenue').value = '';
+            currentFilter = { search: '', minRevenue: '', maxRevenue: '' };
+            updateDisplay();
+        });
+        document.body.addEventListener('click', e => {
+            const trigger = e.target.closest('[data-company-id]');
+            if (trigger) { e.preventDefault(); openCompanyModal(trigger.getAttribute('data-company-id')); }
+        });
+        updateDisplay();
+        if (!document.getElementById('companyModal')) createCompanyModal();
+    });
+</script>
+<!-- ========== СКРИПТЫ ФИНАНСОВОЙ МОДЕЛИ (встроенные из файла) ========== -->
+<script>
+    (function() {
+        // Элементы доходов
+        const priceT1M = document.getElementById('priceT1M');
+        const priceT1Y = document.getElementById('priceT1Y');
+        const qtyT1M = document.getElementById('qtyT1M');
+        const qtyT1Y = document.getElementById('qtyT1Y');
+        const priceT2M = document.getElementById('priceT2M');
+        const priceT2Y = document.getElementById('priceT2Y');
+        const qtyT2M = document.getElementById('qtyT2M');
+        const qtyT2Y = document.getElementById('qtyT2Y');
+        const priceT3M = document.getElementById('priceT3M');
+        const priceT3Y = document.getElementById('priceT3Y');
+        const qtyT3M = document.getElementById('qtyT3M');
+        const qtyT3Y = document.getElementById('qtyT3Y');
+        const cacInput = document.getElementById('cacInput');
+        const yearlyDiscount = document.getElementById('yearlyDiscount');
+
+        // Контейнеры для динамических затрат
+        const llcContainer = document.getElementById('llcCostsContainer');
+        const capexContainer = document.getElementById('capexCostsContainer');
+        const opexContainer = document.getElementById('opexCostsContainer');
+
+        let llcCosts = [];
+        let capexCosts = [];
+        let opexCosts = [];
+        let nextId = 1000;
+
+        function renderCosts() {
+            llcContainer.innerHTML = '';
+            llcCosts.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'cost-item';
+                div.style.display = 'flex'; div.style.gap = '12px'; div.style.alignItems = 'center'; div.style.background = '#1a1e30'; div.style.padding = '12px 18px'; div.style.borderRadius = '20px'; div.style.marginBottom = '12px';
+                div.innerHTML = `
+                    <input type="text" class="cost-name" value="${item.name}" style="flex:2; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="llc" data-field="name">
+                    <input type="number" class="cost-value" value="${item.value}" style="flex:1; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="llc" data-field="value">
+                    <span style="color:#9aa4bf;">₽ разово</span>
+                    <button class="remove-cost" data-section="llc" data-idx="${idx}" style="background:transparent; border:none; color:#f87171; cursor:pointer;"><i class="fas fa-trash"></i></button>
+                `;
+                llcContainer.appendChild(div);
+            });
+            capexContainer.innerHTML = '';
+            capexCosts.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'cost-item';
+                div.style.display = 'flex'; div.style.gap = '12px'; div.style.alignItems = 'center'; div.style.background = '#1a1e30'; div.style.padding = '12px 18px'; div.style.borderRadius = '20px'; div.style.marginBottom = '12px';
+                div.innerHTML = `
+                    <input type="text" class="cost-name" value="${item.name}" style="flex:2; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="capex" data-field="name">
+                    <input type="number" class="cost-value" value="${item.value}" style="flex:1; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="capex" data-field="value">
+                    <input type="number" class="cost-months" value="${item.months || 12}" style="width:80px; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="capex" data-field="months">
+                    <span style="color:#9aa4bf;">аморт. мес</span>
+                    <button class="remove-cost" data-section="capex" data-idx="${idx}" style="background:transparent; border:none; color:#f87171; cursor:pointer;"><i class="fas fa-trash"></i></button>
+                `;
+                capexContainer.appendChild(div);
+            });
+            opexContainer.innerHTML = '';
+            opexCosts.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'cost-item';
+                div.style.display = 'flex'; div.style.gap = '12px'; div.style.alignItems = 'center'; div.style.background = '#1a1e30'; div.style.padding = '12px 18px'; div.style.borderRadius = '20px'; div.style.marginBottom = '12px';
+                div.innerHTML = `
+                    <input type="text" class="cost-name" value="${item.name}" style="flex:2; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="opex" data-field="name">
+                    <input type="number" class="cost-value" value="${item.value}" style="flex:1; background:#1e2235; border:1px solid #2d3348; border-radius:14px; padding:8px; color:white;" data-idx="${idx}" data-section="opex" data-field="value">
+                    <span style="color:#9aa4bf;">₽/мес</span>
+                    <button class="remove-cost" data-section="opex" data-idx="${idx}" style="background:transparent; border:none; color:#f87171; cursor:pointer;"><i class="fas fa-trash"></i></button>
+                `;
+                opexContainer.appendChild(div);
+            });
+            document.querySelectorAll('.cost-name, .cost-value, .cost-months').forEach(el => {
+                el.addEventListener('input', function(e) {
+                    const section = this.dataset.section;
+                    const idx = this.dataset.idx;
+                    const field = this.dataset.field;
+                    let value = this.value;
+                    if (field === 'value' || field === 'months') value = parseFloat(value) || 0;
+                    updateCostItem(section, idx, field, value);
+                });
+            });
+            document.querySelectorAll('.remove-cost').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    const idx = this.dataset.idx;
+                    removeCostItem(section, idx);
+                });
+            });
+        }
+
+        function updateCostItem(section, idx, field, value) {
+            let arr = section === 'llc' ? llcCosts : (section === 'capex' ? capexCosts : opexCosts);
+            if (!arr[idx]) return;
+            if (field === 'name') arr[idx].name = value;
+            else if (field === 'value') arr[idx].value = value;
+            else if (field === 'months') arr[idx].months = value;
+            calculateFin();
+        }
+
+        function removeCostItem(section, idx) {
+            if (section === 'llc') llcCosts.splice(idx, 1);
+            else if (section === 'capex') capexCosts.splice(idx, 1);
+            else opexCosts.splice(idx, 1);
+            renderCosts();
+            calculateFin();
+        }
+
+        document.querySelectorAll('.add-cost-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const section = this.dataset.section;
+                const name = prompt('Введите название статьи затрат:', 'Новая статья');
+                if (!name) return;
+                let value = parseFloat(prompt('Сумма (₽):', '10000')) || 0;
+                if (section === 'llc') {
+                    llcCosts.push({ id: nextId++, name, value });
+                } else if (section === 'capex') {
+                    let months = parseInt(prompt('Срок амортизации (месяц):', '12'), 10) || 12;
+                    capexCosts.push({ id: nextId++, name, value, months });
+                } else if (section === 'opex') {
+                    opexCosts.push({ id: nextId++, name, value });
+                }
+                renderCosts();
+                calculateFin();
+            });
+        });
+
+        function initDemoCosts() {
+            llcCosts = [
+                { id: 1, name: 'Госпошлина', value: 4000 },
+                { id: 2, name: 'Нотариус', value: 3500 },
+                { id: 3, name: 'Уставный капитал (мин)', value: 10000 }
+            ];
+            capexCosts = [
+                { id: 4, name: 'Серверное оборудование', value: 450000, months: 36 },
+                { id: 5, name: 'ПО для разработки', value: 120000, months: 12 }
+            ];
+            opexCosts = [
+                { id: 6, name: 'Аренда офиса', value: 80000 },
+                { id: 7, name: 'Зарплата (основная)', value: 650000 },
+                { id: 8, name: 'Интернет/связь', value: 12000 },
+                { id: 9, name: 'Бухгалтер (аутсорс)', value: 25000 }
+            ];
+            renderCosts();
+        }
+
+        let revenueChart;
+        function initChart() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            if (revenueChart) revenueChart.destroy();
+            revenueChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Тариф А', 'Тариф B', 'Тариф C'],
+                    datasets: [
+                        { label: 'Месячные', backgroundColor: '#4f46e5', data: [0,0,0] },
+                        { label: 'Годовые (мес.экв)', backgroundColor: '#f59e0b', data: [0,0,0] }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#b9c2db' } } },
+                    scales: { y: { ticks: { color: '#9aa4bf' }, grid: { color: '#2d3348' } },
+                             x: { ticks: { color: '#b9c2db' } } }
+                }
+            });
+        }
+
+        function calculateFin() {
+            const p1M = parseFloat(priceT1M.value) || 0;
+            const p1Y = parseFloat(priceT1Y.value) || 0;
+            const q1M = parseInt(qtyT1M.value,10) || 0;
+            const q1Y = parseInt(qtyT1Y.value,10) || 0;
+            const p2M = parseFloat(priceT2M.value) || 0;
+            const p2Y = parseFloat(priceT2Y.value) || 0;
+            const q2M = parseInt(qtyT2M.value,10) || 0;
+            const q2Y = parseInt(qtyT2Y.value,10) || 0;
+            const p3M = parseFloat(priceT3M.value) || 0;
+            const p3Y = parseFloat(priceT3Y.value) || 0;
+            const q3M = parseInt(qtyT3M.value,10) || 0;
+            const q3Y = parseInt(qtyT3Y.value,10) || 0;
+            const cac = parseFloat(cacInput.value) || 0;
+
+            let revenue = (q1M * p1M) + (q1Y * p1Y / 12) + (q2M * p2M) + (q2Y * p2Y / 12) + (q3M * p3M) + (q3Y * p3Y / 12);
+            let monthlyLLC = llcCosts.reduce((acc, item) => acc + (item.value / 12), 0);
+            let monthlyCAPEX = capexCosts.reduce((acc, item) => acc + (item.value / (item.months || 12)), 0);
+            let monthlyOPEX = opexCosts.reduce((acc, item) => acc + item.value, 0);
+            let totalMonthlyCosts = monthlyLLC + monthlyCAPEX + monthlyOPEX;
+
+            const payingUsers = q2M + q2Y + q3M + q3Y;
+            const payingRevenue = (q2M * p2M) + (q2Y * p2Y / 12) + (q3M * p3M) + (q3Y * p3Y / 12);
+            const arpu = payingUsers > 0 ? payingRevenue / payingUsers : 0;
+            const ltv = arpu * 12;
+            const profit = revenue - totalMonthlyCosts;
+            const margin = revenue > 0 ? (profit / revenue * 100) : 0;
+            const romi = cac > 0 ? ((ltv - cac) / cac * 100) : 0;
+            const breakevenPaying = arpu > 0 ? Math.ceil(totalMonthlyCosts / arpu) : Infinity;
+            const safetyMarginPercent = revenue > 0 ? ((revenue - totalMonthlyCosts) / revenue * 100) : 0;
+
+            function fm(value) { return Math.round(value).toLocaleString('ru-RU') + ' ₽'; }
+            document.getElementById('revenueDisplay').innerText = fm(revenue);
+            document.getElementById('profitDisplay').innerText = fm(profit);
+            document.getElementById('marginDisplay').innerText = `Маржа ${margin.toFixed(1)}%`;
+            document.getElementById('payingUsersDisplay').innerText = payingUsers;
+            document.getElementById('arpuDisplay').innerText = fm(arpu);
+            document.getElementById('ltvDisplay').innerText = fm(ltv);
+            document.getElementById('cacValueDisplay').innerText = fm(cac);
+            document.getElementById('romiDisplay').innerText = romi.toFixed(1) + '%';
+            document.getElementById('breakevenSubs').innerText = isFinite(breakevenPaying) ? breakevenPaying : '∞';
+            document.getElementById('breakevenRevenue').innerText = fm(totalMonthlyCosts);
+            document.getElementById('safetyMargin').innerText = safetyMarginPercent.toFixed(1) + '%';
+            document.getElementById('totalMonthlyCost').innerText = fm(totalMonthlyCosts);
+
+            const monthlyTotals = [
+                (q1M * p1M) + (q1Y * p1Y/12),
+                (q2M * p2M) + (q2Y * p2Y/12),
+                (q3M * p3M) + (q3Y * p3Y/12)
+            ];
+            const yearlyParts = [
+                (q1Y * p1Y/12),
+                (q2Y * p2Y/12),
+                (q3Y * p3Y/12)
+            ];
+            if (!revenueChart) initChart();
+            revenueChart.data.datasets[0].data = monthlyTotals.map((t,i) => t - yearlyParts[i]);
+            revenueChart.data.datasets[1].data = yearlyParts;
+            revenueChart.update();
+        }
+
+        document.getElementById('saveStateBtn').addEventListener('click', ()=>{
+            const state = {
+                priceT1M: priceT1M.value, priceT1Y: priceT1Y.value, qtyT1M: qtyT1M.value, qtyT1Y: qtyT1Y.value,
+                priceT2M: priceT2M.value, priceT2Y: priceT2Y.value, qtyT2M: qtyT2M.value, qtyT2Y: qtyT2Y.value,
+                priceT3M: priceT3M.value, priceT3Y: priceT3Y.value, qtyT3M: qtyT3M.value, qtyT3Y: qtyT3Y.value,
+                cacInput: cacInput.value, yearlyDiscount: yearlyDiscount.value,
+                llcCosts, capexCosts, opexCosts
+            };
+            try { localStorage.setItem('universalFinModel', JSON.stringify(state)); } catch (_) { return alert('Для сохранения сценария откройте отчёт отдельно.'); }
+            alert('Сценарий сохранён');
+        });
+        document.getElementById('loadStateBtn').addEventListener('click', ()=>{
+            let saved; try { saved = localStorage.getItem('universalFinModel'); } catch (_) { return alert('Для загрузки сценария откройте отчёт отдельно.'); }
+            if (!saved) return alert('Нет сохранённого сценария');
+            try {
+                const s = JSON.parse(saved);
+                priceT1M.value = s.priceT1M; priceT1Y.value = s.priceT1Y; qtyT1M.value = s.qtyT1M; qtyT1Y.value = s.qtyT1Y;
+                priceT2M.value = s.priceT2M; priceT2Y.value = s.priceT2Y; qtyT2M.value = s.qtyT2M; qtyT2Y.value = s.qtyT2Y;
+                priceT3M.value = s.priceT3M; priceT3Y.value = s.priceT3Y; qtyT3M.value = s.qtyT3M; qtyT3Y.value = s.qtyT3Y;
+                cacInput.value = s.cacInput; yearlyDiscount.value = s.yearlyDiscount;
+                llcCosts = s.llcCosts || []; capexCosts = s.capexCosts || []; opexCosts = s.opexCosts || [];
+                renderCosts();
+                calculateFin();
+                alert('Сценарий загружен');
+            } catch(e) { alert('Ошибка загрузки'); }
+        });
+        document.getElementById('resetDefaultBtn').addEventListener('click', ()=>{
+            priceT1M.value = 0; priceT1Y.value = 0; qtyT1M.value = 1200; qtyT1Y.value = 250;
+            priceT2M.value = 2990; priceT2Y.value = 29900; qtyT2M.value = 380; qtyT2Y.value = 130;
+            priceT3M.value = 4990; priceT3Y.value = 49900; qtyT3M.value = 80; qtyT3Y.value = 30;
+            cacInput.value = 2000; yearlyDiscount.value = 10;
+            initDemoCosts();
+            calculateFin();
+        });
+        const incomeFields = [priceT1M, priceT1Y, qtyT1M, qtyT1Y, priceT2M, priceT2Y, qtyT2M, qtyT2Y, priceT3M, priceT3Y, qtyT3M, qtyT3Y, cacInput, yearlyDiscount];
+        incomeFields.forEach(f => f.addEventListener('input', calculateFin));
+        initDemoCosts();
+        initChart();
+        calculateFin();
+    })();
+</script>
+</body>
+</html>

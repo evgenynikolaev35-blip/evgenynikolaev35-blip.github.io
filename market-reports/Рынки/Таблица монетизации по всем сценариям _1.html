@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Digital Legacy – таблица монетизации по сценариям</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #eef3fc;
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #8ab3ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            color: #a0afcf;
+            font-size: 1rem;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 28px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(18, 25, 44, 0.9);
+            border-radius: 28px;
+            overflow: hidden;
+            font-size: 0.85rem;
+        }
+        th {
+            background: #10203f;
+            padding: 1rem 0.8rem;
+            text-align: left;
+            font-weight: 600;
+            color: #ffde7a;
+        }
+        td {
+            padding: 0.9rem 0.8rem;
+            border-bottom: 1px solid #253459;
+            vertical-align: top;
+        }
+        .badge {
+            background: #4f46e5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .money {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+        .footer-note {
+            margin-top: 2rem;
+            background: #1b2647;
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 700px) {
+            h1 { font-size: 1.8rem; }
+            th, td { padding: 0.6rem; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>💰 Таблица монетизации по всем сценариям</h1>
+        <p class="sub">Digital Legacy – модели дохода для организаторов, участников, спонсоров и партнёров</p>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Сценарий</th>
+                    <th>Целевая аудитория</th>
+                    <th>Модель дохода</th>
+                    <th>Ориентировочная цена</th>
+                    <th>Пример дохода с одного мероприятия</th>
+                    <th>Частота платежа</th>
+                    <th>Маржинальность (оценка)</th>
+                    <th>KPI успеха</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 1. Подписка организатора -->
+                <tr>
+                    <td>1</td>
+                    <td><strong>Подписка организатора</strong></td>
+                    <td>Организаторы выставок, конференций, премий</td>
+                    <td>Фиксированный платёж за использование платформы (QR-коды, аналитика, ачивки)</td>
+                    <td><span class="money">15 000 – 150 000 ₽</span> (зависит от масштаба события)</td>
+                    <td>Средняя выставка (5000 участников) → <span class="money">50 000 ₽</span></td>
+                    <td>За мероприятие / ежемесячно (для постоянных клиентов)</td>
+                    <td>85–90%</td>
+                    <td>Количество платных событий, LTV организатора, NPS</td>
+                </tr>
+                <!-- 2. Премиум-ачивки для участников -->
+                <tr>
+                    <td>2</td>
+                    <td><strong>Премиум-ачивки для участников</strong></td>
+                    <td>Посетители выставок / конференций</td>
+                    <td>Разовая покупка эксклюзивной ачивки или ежемесячная подписка на премиум-доступ</td>
+                    <td><span class="money">99 – 199 ₽</span> за ачивку<br><span class="money">199 ₽/мес</span> подписка</td>
+                    <td>10 000 участников × 3% конверсии × 150 ₽ = <span class="money">45 000 ₽</span></td>
+                    <td>Разово / ежемесячно</td>
+                    <td>70–80%</td>
+                    <td>Конверсия (%), ARPU, количество проданных ачивок</td>
+                </tr>
+                <!-- 3. Спонсорские ачивки -->
+                <tr>
+                    <td>3</td>
+                    <td><strong>Спонсорские (брендированные) ачивки</strong></td>
+                    <td>Экспоненты, спонсоры, рекламодатели</td>
+                    <td>Плата за создание уникальной ачивки с логотипом компании, которую получают участники после сканирования QR на стенде</td>
+                    <td><span class="money">15 000 – 50 000 ₽</span> за одну ачивку</td>
+                    <td>Крупная выставка (CTT Expo): 20 спонсоров × 20 000 ₽ = <span class="money">400 000 ₽</span></td>
+                    <td>Разово за ачивку / пакет на серию мероприятий</td>
+                    <td>90–95%</td>
+                    <td>Количество проданных ачивок, доход на одного спонсора</td>
+                </tr>
+                <!-- 4. White Label (полное брендирование) -->
+                <tr>
+                    <td>4</td>
+                    <td><strong>White Label</strong></td>
+                    <td>Крупные выставочные операторы, холдинги, организаторы серий событий</td>
+                    <td>Годовая лицензия на полностью брендированную платформу (свой домен, дизайн, логотип)</td>
+                    <td><span class="money">500 000 – 2 000 000 ₽/год</span></td>
+                    <td>Один оператор с 5 выставками в год → <span class="money">1 000 000 ₽/год</span></td>
+                    <td>Ежегодно</td>
+                    <td>80–85%</td>
+                    <td>Количество White Label-клиентов, renewal rate</td>
+                </tr>
+                <!-- 5. Аналитика и отчёты -->
+                <tr>
+                    <td>5</td>
+                    <td><strong>Аналитика и расширенные отчёты</strong></td>
+                    <td>Организаторы (доп. опция к подписке)</td>
+                    <td>Платные отчёты: вовлечённость, прогноз повторных продаж, heatmap активности, сегментация участников</td>
+                    <td><span class="money">5 000 – 20 000 ₽</span> за отчёт / <span class="money">2 000 ₽/мес</span> подписка</td>
+                    <td>10 организаторов × 10 000 ₽ = <span class="money">100 000 ₽</span></td>
+                    <td>Разово / ежемесячно</td>
+                    <td>70%</td>
+                    <td>Количество заказанных отчётов, доход на одного организатора</td>
+                </tr>
+                <!-- 6. Интеграция с билетными системами -->
+                <tr>
+                    <td>6</td>
+                    <td><strong>Интеграция с билетными системами</strong></td>
+                    <td>Посетители, покупающие билеты через TimePad, Eventbrite, Leader-ID</td>
+                    <td>Доплата к стоимости билета (опция «Ачивки») – платформа получает 70% от доплаты</td>
+                    <td><span class="money">50 – 100 ₽</span> с билета (платформа получает 70%)</td>
+                    <td>50 000 билетов × 10% конверсии × 70 ₽ × 0,7 = <span class="money">245 000 ₽</span></td>
+                    <td>За каждый билет с опцией</td>
+                    <td>60–70% (после комиссии партнёру)</td>
+                    <td>Конверсия в опцию, количество билетов с опцией</td>
+                </tr>
+                <!-- 7. SDK для мобильных приложений -->
+                <tr>
+                    <td>7</td>
+                    <td><strong>SDK для мобильных приложений</strong></td>
+                    <td>Крупные организаторы, у которых есть собственное приложение</td>
+                    <td>Лицензия на встраивание SDK ачивок в существующее приложение организатора</td>
+                    <td><span class="money">200 000 – 500 000 ₽</span> за мероприятие</td>
+                    <td>20 крупных событий × 300 000 ₽ = <span class="money">6 000 000 ₽</span></td>
+                    <td>Разово за интеграцию / годовая поддержка</td>
+                    <td>75–85%</td>
+                    <td>Количество интегрированных приложений, активность пользователей SDK</td>
+                </tr>
+                <!-- 8. Геймификация отзывов и UGC -->
+                <tr>
+                    <td>8</td>
+                    <td><strong>Геймификация отзывов и UGC</strong></td>
+                    <td>Организаторы (как доп. модуль)</td>
+                    <td>Ачивки за написание отзывов, загрузку фото, отметки в соцсетях – стимулирует рост UGC. Доп. плата за расширенную модерацию и аналитику отзывов.</td>
+                    <td><span class="money">10 000 – 30 000 ₽</span> за событие</td>
+                    <td>50 событий × 15 000 ₽ = <span class="money">750 000 ₽</span></td>
+                    <td>Разово</td>
+                    <td>80%</td>
+                    <td>Рост количества отзывов (%), NPS организатора</td>
+                </tr>
+                <!-- 9. Реферальная программа (партнёрская) -->
+                <tr>
+                    <td>9</td>
+                    <td><strong>Реферальная программа для агентов</strong></td>
+                    <td>Посредники, ивент-агентства, консультанты</td>
+                    <td>Комиссия за приведённого организатора (фикс или % от его платежей)</td>
+                    <td><span class="money">10–20%</span> от первого платежа / <span class="money">5–10%</span> рекуррентной комиссии</td>
+                    <td>10 агентов × 2 приведённых организатора × 50 000 ₽ × 15% = <span class="money">150 000 ₽</span></td>
+                    <td>Разово / ежемесячно</td>
+                    <td>90% (нет затрат на привлечение)</td>
+                    <td>Количество активных агентов, приведённый доход</td>
+                </tr>
+                <!-- 10. Премиум-подписка для участников (годовая) -->
+                <tr>
+                    <td>10</td>
+                    <td><strong>Годовая премиум-подписка для участников</strong></td>
+                    <td>Активные участники, посещающие несколько мероприятий в год</td>
+                    <td>Единый аккаунт с доступом к премиум-ачивкам на всех мероприятиях, участвующих в партнёрстве с DL</td>
+                    <td><span class="money">990 – 1 990 ₽/год</span></td>
+                    <td>5 000 подписчиков × 1 500 ₽ = <span class="money">7 500 000 ₽</span></td>
+                    <td>Ежегодно</td>
+                    <td>85%</td>
+                    <td>Количество годовых подписок, retention, ARPU</td>
+                </tr>
+                <!-- 11. Корпоративные ачивки (для внутрикорпоративных мероприятий) -->
+                <tr>
+                    <td>11</td>
+                    <td><strong>Корпоративные ачивки (B2B для компаний)</strong></td>
+                    <td>Крупные компании, проводящие свои внутренние конференции, тимбилдинги, корпоративы</td>
+                    <td>Лицензия на использование платформы для внутренних мероприятий (White Label для одного заказчика)</td>
+                    <td><span class="money">100 000 – 500 000 ₽</span> за событие</td>
+                    <td>10 корпоративных событий × 200 000 ₽ = <span class="money">2 000 000 ₽</span></td>
+                    <td>Разово / годовая подписка</td>
+                    <td>80%</td>
+                    <td>Количество корпоративных заказчиков, повторные заказы</td>
+                </tr>
+                <!-- 12. API-доступ (self-service) -->
+                <tr>
+                    <td>12</td>
+                    <td><strong>API-доступ для разработчиков</strong></td>
+                    <td>ИТ-компании, интеграторы, платформы, желающие встроить ачивки в свои продукты</td>
+                    <td>Ежемесячная подписка на API (по количеству запросов / активных пользователей)</td>
+                    <td><span class="money">5 000 – 50 000 ₽/мес</span> (в зависимости от лимитов)</td>
+                    <td>10 партнёров × 20 000 ₽/мес × 12 = <span class="money">2 400 000 ₽/год</span></td>
+                    <td>Ежемесячно</td>
+                    <td>90%</td>
+                    <td>Количество API-партнёров, объём запросов, uptime</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="footer-note">
+        <i class="fas fa-chart-line"></i> <strong>Общий потенциал (консервативная оценка на первый год):</strong> при работе с 50 средними выставками и 3–5 крупными клиентами можно достичь выручки <span class="money">15–25 млн ₽</span>.<br>
+        <strong>При масштабировании (5% охвата рынка):</strong> выручка может составить <span class="money">300+ млн ₽/год</span> без учёта реферальной программы и API-доступа.
+    </div>
+</div>
+</body>
+</html>

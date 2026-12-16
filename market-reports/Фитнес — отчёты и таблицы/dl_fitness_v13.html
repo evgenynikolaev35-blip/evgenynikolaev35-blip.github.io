@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Legacy — Фитнес-рынок России v13 (актуализирован июль 2026)</title>
+<style>
+:root{
+  --bg:#06080f;--c:#101828;--b:#1e2d45;--t:#e8edf8;--m:#6b7fa0;--sb:#9aabc5;
+  --bl:#3b9eff;--cy:#1de9d0;--gd:#f5c842;--gn:#2dd98a;--rd:#ff5a6e;--or:#ff8c2a;--vl:#9b72ff;
+  --ig:#e1306c;--fb:#1877f2;--yt:#ff4444;--tt:#ff2d55;--vk:#2787f5;--vkv:#00b0f4;--rt:#f7971e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.6}
+a{color:var(--bl);text-decoration:none}a:hover{text-decoration:underline}
+h2{font-size:16px;font-weight:800;color:#fff;margin-bottom:5px}
+h3{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+
+/* NAV */
+header{position:sticky;top:0;z-index:100;background:rgba(6,8,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:0 18px}
+.ni{max-width:1800px;margin:0 auto;display:flex;align-items:center;gap:5px;padding:9px 0;overflow-x:auto;scrollbar-width:none}
+.ni::-webkit-scrollbar{display:none}
+.logo{font-size:14px;font-weight:800;white-space:nowrap;margin-right:6px;padding-right:12px;border-right:1px solid var(--b);flex-shrink:0}
+.nb{background:none;border:1px solid transparent;color:var(--m);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s}
+.nb:hover{color:var(--t);border-color:var(--b)}.nb.active{background:var(--c);border-color:var(--b);color:#fff}
+main{max-width:1800px;margin:0 auto;padding:18px 18px 80px}
+.pg{display:none}.pg.active{display:block}
+
+/* GRID */
+.g{display:grid;gap:13px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.g6{grid-template-columns:repeat(6,1fr)}.ga{grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}
+
+/* CARDS */
+.card{background:var(--c);border:1px solid var(--b);border-radius:13px;padding:16px}
+.csm{padding:11px 14px}
+.kv{font-size:24px;font-weight:900;color:#fff;line-height:1.1;margin:6px 0 3px}
+.kl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--m)}
+.kn{font-size:12px;color:var(--sb);margin-top:3px}
+.ks{display:inline-block;margin-top:7px;font-size:10px;padding:3px 8px;border-radius:20px;
+    border:1px solid rgba(245,200,66,.3);background:rgba(245,200,66,.08);color:var(--gd);cursor:pointer}
+
+/* ALERT BOXES */
+.al{border-radius:11px;padding:13px 17px;font-size:13px;line-height:1.6;margin-bottom:13px}
+.al-b{background:rgba(59,158,255,.08);border:1px solid rgba(59,158,255,.25);color:#a8d4ff}
+.al-g{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.3);color:#ffe07a}
+.al-gr{background:rgba(45,217,138,.08);border:1px solid rgba(45,217,138,.25);color:#7af7c2}
+.al-r{background:rgba(255,90,110,.08);border:1px solid rgba(255,90,110,.25);color:#ffb0b8}
+
+/* MODAL INSET BOXES */
+.mb-g{border-left:3px solid var(--gd);padding:10px 13px;background:rgba(245,200,66,.06);border-radius:0 8px 8px 0;font-size:13px;line-height:1.6;margin:9px 0}
+.sb-g{border-left:3px solid var(--cy);padding:10px 13px;background:rgba(29,233,208,.06);border-radius:0 8px 8px 0;font-size:13px;line-height:1.6;margin:9px 0}
+.wb-g{border-left:3px solid var(--or);padding:10px 13px;background:rgba(255,140,42,.06);border-radius:0 8px 8px 0;font-size:13px;line-height:1.6;margin:9px 0}
+
+/* FORMULA */
+.fm{background:#070d1a;border:1px solid var(--b);border-radius:9px;padding:12px 14px;font-family:monospace;font-size:12px;color:#a8d4ff;line-height:1.8;margin:9px 0}
+.fm b,.fm strong{color:var(--gd)}
+
+/* BARS */
+.brw{display:grid;grid-template-columns:185px 1fr 90px;align-items:center;gap:8px;padding:5px 7px;border-radius:7px;cursor:pointer;transition:.1s}
+.brw:hover{background:rgba(59,158,255,.06)}
+.brl{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brt{height:21px;background:rgba(255,255,255,.04);border-radius:5px;overflow:hidden;border:1px solid var(--b)}
+.brf{height:100%;border-radius:5px}
+.brv{font-size:12px;font-weight:700;text-align:right}
+
+/* TABLE */
+.tw{overflow:auto;border:1px solid var(--b);border-radius:11px;max-height:680px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+.tbl th{position:sticky;top:0;z-index:4;background:#0d1626;color:var(--sb);text-align:left;padding:9px 11px;border-bottom:1px solid var(--b);font-size:10px;white-space:nowrap}
+.tbl td{padding:9px 11px;border-bottom:1px solid rgba(30,45,69,.5);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(59,158,255,.04)}
+.tt2{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0;background:var(--bg)}
+input.si,select.sl{background:var(--c);border:1px solid var(--b);border-radius:7px;color:var(--t);padding:7px 10px;font-size:12px;outline:none}
+input.si{min-width:200px;flex:1}input.si::placeholder{color:var(--m)}select.sl{min-width:125px}
+
+/* STEPS */
+.stp{display:grid;grid-template-columns:50px 1fr auto;gap:13px;align-items:start;padding:13px;
+     border:1px solid var(--b);border-radius:11px;background:rgba(16,24,40,.6);margin-bottom:9px;cursor:pointer;transition:.14s}
+.stp:hover{border-color:var(--bl);background:rgba(59,158,255,.05)}
+.stn{font-size:28px;font-weight:900;color:var(--gd);line-height:1}
+.stt{font-size:14px;font-weight:700;color:#fff;margin-bottom:3px}
+.std{font-size:12px;color:var(--sb);line-height:1.5}
+
+/* BADGES */
+.bdg{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.bg{border:1px solid rgba(45,217,138,.3);background:rgba(45,217,138,.08);color:var(--gn)}
+.bb{border:1px solid rgba(59,158,255,.3);background:rgba(59,158,255,.08);color:var(--bl)}
+.bo{border:1px solid rgba(245,200,66,.3);background:rgba(245,200,66,.08);color:var(--gd)}
+.tag{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;
+     background:rgba(255,255,255,.06);color:var(--sb);border:1px solid var(--b);margin:1px}
+
+/* PLATFORM PILLS */
+.plt{display:inline-block;padding:2px 5px;border-radius:4px;font-size:10px;font-weight:700;margin:1px}
+.plt.ig{background:rgba(225,48,108,.15);color:var(--ig);border:1px solid rgba(225,48,108,.3)}
+.plt.fb{background:rgba(24,119,242,.15);color:var(--fb);border:1px solid rgba(24,119,242,.3)}
+.plt.yt{background:rgba(255,68,68,.15);color:var(--yt);border:1px solid rgba(255,68,68,.3)}
+.plt.tt{background:rgba(255,45,85,.15);color:var(--tt);border:1px solid rgba(255,45,85,.3)}
+.plt.vk{background:rgba(39,135,245,.15);color:var(--vk);border:1px solid rgba(39,135,245,.3)}
+.plt.vkv{background:rgba(0,176,244,.15);color:var(--vkv);border:1px solid rgba(0,176,244,.3)}
+.plt.rt{background:rgba(247,151,30,.15);color:var(--rt);border:1px solid rgba(247,151,30,.3)}
+
+/* MINI BAR */
+.mbar{height:4px;border-radius:2px;margin-top:4px;background:rgba(255,255,255,.06)}
+.mbarf{height:100%;border-radius:2px;background:var(--bl)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);
+       display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#0d1626;border:1px solid var(--b);border-radius:16px;
+      width:min(760px,96vw);max-height:90vh;overflow:auto;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+.mhd{display:flex;justify-content:space-between;align-items:flex-start;
+     padding:18px 22px;border-bottom:1px solid var(--b);position:sticky;top:0;background:#0d1626;z-index:5}
+.mtl{font-size:17px;font-weight:800;color:#fff}
+.msb{font-size:12px;color:var(--m);margin-top:3px}
+.mbd{padding:18px 22px}
+.cbtn{background:var(--c);border:1px solid var(--b);color:var(--m);
+      padding:7px 11px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:700;flex-shrink:0;margin-left:10px}
+.cbtn:hover{color:#fff}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:11px 0}
+.src-link{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--cy);
+          padding:3px 8px;border:1px solid rgba(29,233,208,.2);border-radius:20px;text-decoration:none;margin:2px}
+
+/* CHART */
+.chart-bar{cursor:pointer;transition:opacity .12s}.chart-bar:hover{opacity:.82}
+.chart-dot{cursor:pointer}
+
+/* PLATFORM BEST HIGHLIGHT */
+.best-plat{border:2px solid var(--gd);border-radius:12px;padding:14px 18px;
+           background:rgba(245,200,66,.05);margin:12px 0}
+.mt{margin-top:13px}.mb{margin-bottom:13px}
+
+@media(max-width:960px){
+  .g2,.g3,.g4,.g6,.ga{grid-template-columns:1fr!important}
+  .brw{grid-template-columns:1fr 1fr;gap:5px}
+  .brl{white-space:normal}
+  .mg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="ni">
+  <div class="logo">🏅 Digital Legacy <span style="font-size:10px;color:var(--gd)">v13 · июль 2026</span></div>
+  <button class="nb active" data-p="overview">📊 Рынок</button>
+  <button class="nb" data-p="reach">🎯 Охват и воронка</button>
+  <button class="nb" data-p="platforms">📡 По платформам</button>
+  <button class="nb" data-p="orgs">🏢 Организации</button>
+  <button class="nb" data-p="influencers">👥 Топ-50</button>
+  <button class="nb" data-p="playbook">🚀 План действий</button>
+  <button class="nb" data-p="methods">🔬 Методология</button>
+ </div>
+</header>
+<main>
+
+<!-- ═══ PAGE: РЫНОК ═══ -->
+<div class="pg active" id="pg-overview">
+<div class="al al-b mb" style="border-color:rgba(45,217,138,.4);background:rgba(45,217,138,.06);color:#7af7c2">
+🆕 <b>Обновлено июль 2026:</b> добавлены данные FitnessData H1 2026 (рост +11,6%, май +16%, июнь +12%), Forbes о DDX Fitness (168 клубов, 1,1 млн клиентов, выручка 26 млрд ₽), расходы по возрасту (26–35 лет = 4 200 ₽/мес), обновлённый топ YouTube (Верьёмина 4,46 млн), рост TikTok +23%, новый партнёр Lady Stretch/LaFit (120+/85+ студий).
+</div>
+<div class="al al-g mb"><b>🎯 Контекст для Digital Legacy:</b> 7,6 млн россиян регулярно платят за фитнес (НФС, дек.2025). Маржинальность клубов падает с 7% до 5%. 🆕 Фактический рост H1 2026: +11,6% (vs прогноз +15%) — они ищут инструменты удержания без CAPEX. DL: <b>12 наград бесплатно</b>, с 13-й — <b>299 ₽/мес</b>. Кликайте на KPI-карточки, столбцы графика и строки диаграмм.</div>
+<div class="g g6 mb" id="kpiRow"></div>
+<div class="g g3 mb">
+ <div class="card">
+  <h2>Динамика рынка 2018–2026, млрд ₽</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">Столбцы — объём (FitnessData). Линия — % роста. 2026 — прогноз +15%. Кликайте на столбцы и точки. Источник: <a href="https://cre.ru/analytics/101041" target="_blank">Коммерсантъ 13.01.2026</a></div>
+  <div style="width:100%;overflow:hidden"><svg id="svgM" viewBox="0 0 520 205" width="100%" style="display:block"></svg></div>
+  <div style="font-size:11px;color:var(--m);margin-top:6px;display:flex;gap:16px"><span style="color:var(--bl)">■ Объём, млрд ₽</span><span style="color:var(--or)">— % роста</span></div>
+ </div>
+ <div class="card">
+  <h2>Проблемы клубов 2025</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">% операторов. Источник: <a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">НФС дек.2025</a>. <b>Кликайте для деталей и ценности DL.</b></div>
+  <div id="bProb"></div>
+ </div>
+ <div class="card">
+  <h2>Перспективные тренды</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">% операторов. Источник: <a href="https://fitnessdata.ru" target="_blank">FitnessData «Итоги 2025»</a>. <b>Кликайте для сценариев DL.</b></div>
+  <div id="bTrend"></div>
+ </div>
+</div>
+<div class="g g3">
+ <div class="al al-gr" style="border-radius:12px"><b>✅ Возможности для DL</b><br><br>
+  • <b>7,6 млн клиентов</b> уже платят за спорт. 🆕 Рост H1 2026: +11,6%<br>
+  • 🆕 <b>72% студий</b> — дефицит тренеров (янв-май 2026). Ср. зарплата: 65 000 ₽/мес<br>
+  • Рост подписочной модели DDX/Spirit — <b>культура ежемес. платежей</b><br>
+  • <b>82% клубов</b> автоматизированы → инфраструктура для интеграции<br>
+  • Доля клиентов 18–34 выросла с 23,7% до <b>32,5%</b></div>
+ <div class="al al-r" style="border-radius:12px"><b>⚠️ Риски</b><br><br>
+  • Маржа 7%→5% — freemium без затрат клуба обязателен<br>
+  • <b>20%+</b> новых студий закрылись в 2025<br>
+  • <b>48%</b> клубов — снижение платёжеспособности<br>
+  • Instagram/Facebook ограничены в РФ<br>
+  • <b>52,4%</b> клубов в конкурентном давлении</div>
+ <div class="al al-b" style="border-radius:12px"><b>💡 Позиционирование DL</b><br><br>
+  <span style="color:var(--rd)">НЕ</span> «платформа наград»<br>
+  <span style="color:var(--gn);font-weight:700">А</span> «<b>инструмент снижения оттока клиентов</b>»<br><br>
+  Для клуба: клиент с наградами → <b>меньше CAC</b><br>
+  Для тренера: ученики подтверждают прогресс → <b>больше клиентов</b><br>
+  Для клиента: история достижений → <b>ценность навсегда</b><br><br>
+  299 ₽/мес = <b>7% от среднего чека клуба</b></div>
+</div>
+</div>
+
+<!-- ═══ PAGE: ОХВАТ И ВОРОНКА ═══ -->
+<div class="pg" id="pg-reach">
+<div class="al al-g mb"><b>⚠️ Главная методологическая проблема:</b> суммировать подписчиков по платформам = двойной счёт. Один человек подписан на YouTube + Instagram + VK одновременно. Правильно: рассчитывать потенциал DL <b>по каждой платформе отдельно</b>.</div>
+<div class="g g2 mb">
+ <div class="card"><h2>Воронка: от рынка до оплаты DL</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">Модельные шаги. Реальные цифры — только из пилота. Кликайте.</div>
+  <div id="bFunnel"></div>
+  <div class="wb-g" style="margin-top:10px;font-size:12px">Все % модельные. Типичные значения для freemium B2C в нише wellness. Требуют верификации в пилоте с UTM-метками.</div>
+ </div>
+ <div class="card"><h2>Приоритетные сегменты</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">Откуда брать первых платных пользователей DL. Кликайте.</div>
+  <div id="bSegs"></div>
+  <div class="al al-b mt"><b>Совет:</b> начинать с крупных сетей (DDX, Spirit) — там уже есть приложение, CRM и культура ежемесячной оплаты.</div>
+ </div>
+</div>
+<div class="card mb"><h2>Сценарии выручки DL от базы 7,6 млн клиентов</h2>
+ <div style="font-size:11px;color:var(--m);margin-bottom:10px">Источник базы: <a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">НФС декабрь 2025 (ФАКТ)</a>. Кликайте для деталей.</div>
+ <div class="g g3">
+  <div class="card csm" style="border-color:rgba(59,158,255,.3);cursor:pointer" data-scen="2"><div class="kl">Консервативный</div><div class="kv" style="color:var(--bl)">545 млн ₽/год</div><div class="kn">7 600 000 × 2% = 152 000 × 299 ₽ × 12</div><div class="ks">↗ как достичь</div></div>
+  <div class="card csm" style="border-color:rgba(245,200,66,.3);cursor:pointer" data-scen="3"><div class="kl">Рабочий</div><div class="kv" style="color:var(--gd)">818 млн ₽/год</div><div class="kn">7 600 000 × 3% = 228 000 × 299 ₽ × 12</div><div class="ks">↗ как достичь</div></div>
+  <div class="card csm" style="border-color:rgba(45,217,138,.3);cursor:pointer" data-scen="5"><div class="kl">Целевой</div><div class="kv" style="color:var(--gn)">1,36 млрд ₽/год</div><div class="kn">7 600 000 × 5% = 380 000 × 299 ₽ × 12</div><div class="ks">↗ как достичь</div></div>
+ </div>
+</div>
+<div class="g g2">
+ <div class="card"><h2>Воронка 1 инфлюенсера → платные DL</h2>
+  <div class="fm"><b>Пример: Игорь Войтенко, YouTube 1 340 000 подписч.</b>
+Охват видео (12%): 160 800 контактов
+Переходы на DL (8%): 12 864 чел.
+Регистрации (35%): 4 502 чел.
+Получили 12 наград (30%): 1 351 чел.
+Оплатили 299 ₽/мес (20%): <b>270 платных</b>
+Доход: 270 × 299 = <b>80 730 ₽/мес</b>
+С 50 блогерами: <b>~4,0 млн ₽/мес</b></div>
+ </div>
+ <div class="card"><h2>Почему нельзя суммировать платформы</h2>
+  <div class="wb-g"><b>Неверно:</b> YouTube 44,6 + Instagram 29 + VK 12 = 85,6 млн → один человек посчитан 3 раза!</div>
+  <div class="sb-g"><b>Верно:</b> считать потенциал DL по каждой платформе отдельно. Лучший: YouTube → 606 тыс. платных / 2,17 млрд ₽/год. Остальные = <b>ретаргетинг</b>.</div>
+  <div class="mb-g"><b>Мультиплатформенность:</b> не расширение аудитории, а увеличение касаний с одной аудиторией. Работает как ретаргетинг → растёт конверсия, а не охват.</div>
+ </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: ПО ПЛАТФОРМАМ ═══ -->
+<div class="pg" id="pg-platforms">
+<div class="al al-g mb"><b>🔑 Каждая строка — независимый сценарий для DL.</b> YouTube → 606 тыс. платных ИЛИ Instagram → 360 тыс. — это не складывается. Выбирайте основную платформу, остальные — ретаргетинг.</div>
+<div class="best-plat mb"><div style="font-size:12px;color:var(--gd);font-weight:700;margin-bottom:6px">🏆 ЛУЧШИЙ СЦЕНАРИЙ ДЛЯ DL</div>
+ <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+  <div><div style="font-size:10px;color:var(--m)">Платформа</div><b style="font-size:18px">YouTube</b> <span class="plt yt">YT</span></div>
+  <div><div style="font-size:10px;color:var(--m)">Уник. охват (дедупл.)</div><b style="font-size:18px;color:var(--bl)">30,3 млн</b></div>
+  <div><div style="font-size:10px;color:var(--m)">Потенц. платных DL (2%)</div><b style="font-size:18px;color:var(--gn)">606 000</b></div>
+  <div><div style="font-size:10px;color:var(--m)">Год. выручка DL</div><b style="font-size:18px;color:var(--gd)">2 170 млн ₽</b></div>
+  <div style="font-size:12px;color:var(--sb)">44,6 млн × 0,68 дедупл. = 30,3 млн уник.<br>Но: замедлен в РФ → VK без VPN надёжнее для пилота</div>
+ </div>
+</div>
+<div class="g ga mb" id="platCards"></div>
+<div class="card mb"><h2>Сравнение платформ: расчёт потенциала DL по каждой отдельно</h2>
+ <div style="font-size:11px;color:var(--m);margin-bottom:8px">⚠️ Строки — независимые сценарии. Суммировать «Потенц. платных DL» нельзя.</div>
+ <div class="tw"><table class="tbl"><thead><tr>
+  <th>Платформа</th><th>Доступ РФ</th><th>Gross подписч.</th><th>Дедупл.</th><th>Уник. охват</th>
+  <th>Reach Rate</th><th>ER фитнес</th><th>Потенц. DL (2%)</th><th>Год. выручка</th><th>Источник</th>
+ </tr></thead><tbody id="platTb"></tbody><tfoot id="platFt"></tfoot></table></div>
+</div>
+<div class="g g2">
+ <div class="card"><h2>Потенциал платных DL (2%) по платформам</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">Независимые сценарии — берётся максимальный, не суммируется.</div>
+  <div id="bPlatDL"></div>
+ </div>
+ <div class="card"><h2>Методика расчёта</h2>
+  <div class="fm"><b>Шаг 1: Gross подписчики</b>
+Сумма подписч. топ-50 блогеров платформы
+⚠️ Включает дубли (1 чел. = N блогеров)
+
+<b>Шаг 2: Дедупликация внутри платформы</b>
+Уник. охват = Gross × коэф.:
+  YouTube × 0,68  Instagram × 0,62
+  VK × 0,65       TikTok × 0,55
+  Facebook × 0,60 VK Видео × 0,70
+  Рутуб × 0,72
+
+<b>Шаг 3: Потенциал DL (2%)</b>
+Потенц. платных = Уник. охват × 2%
+
+<b>Шаг 4: Годовая выручка</b>
+Платных × 299 ₽ × 12 мес.
+
+<b>⚠️ Платформы НЕ складываются!</b></div>
+ </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: ОРГАНИЗАЦИИ ═══ -->
+<div class="pg" id="pg-orgs">
+<div class="al al-b mb"><b>Как читать:</b> <span style="color:var(--gn)">● ФАКТ</span> = официальные источники. <span style="color:var(--bl)">● ОЦЕНКА</span> = расчёт по числу клубов. Клик → карточка с источником.</div>
+<div class="card mb"><h2>Организации фитнес-рынка</h2>
+ <div class="tt2"><input class="si" id="orgS" placeholder="Поиск…"><select class="sl" id="orgT"><option value="">Все типы</option></select></div>
+ <div class="tw"><table class="tbl" id="orgTbl"><thead><tr><th>#</th><th>Организация</th><th>Тип</th><th>Клубов</th><th>Клиентов</th><th>Данные</th><th>Источник</th><th>Ценность для DL</th><th>Сайт</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="g g3">
+ <div class="card"><h2>По клиентской базе</h2><div id="bOC"></div></div>
+ <div class="card"><h2>Цифровая готовность к DL</h2><div id="bOD"></div></div>
+ <div class="card"><h2>Методика клиентов</h2>
+  <div class="fm"><b>ФАКТ:</b> офиц. данные, рейтинги АКРА.
+Пример: DDX 800 тыс. (АКРА BBB+, 2026)
+
+<b>ОЦЕНКА:</b> нет публичных данных →
+Клубов × ср. ёмкость формата:
+  Рекуррентный: 3 000–8 000 чел/клуб
+  Полноформатный: 1 500–3 000
+  Студия: 200–500
+
+⚠️ Верифицировать в переговорах!</div>
+ </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: ТОП-50 ═══ -->
+<div class="pg" id="pg-influencers">
+<div class="al al-g mb"><b>⚠️ Дедупликация:</b> подписчики одного человека на YouTube + Instagram + VK — это <b>один и тот же человек</b>. Охват/пост рассчитывается только по главной платформе. Суммировать = ошибка.</div>
+<div class="card mb"><h2>Топ-50 фитнес-инфлюенсеров: 7 платформ</h2>
+ <div class="tt2"><input class="si" id="bS" placeholder="Поиск…"><select class="sl" id="bP"><option value="">Все платформы</option></select><select class="sl" id="bC"><option value="">Все категории</option></select></div>
+ <div class="tw"><table class="tbl" id="bTbl"><thead><tr><th>#</th><th>Инфлюенсер</th><th>Платформы</th><th>Гл. платф.</th><th>Охват/пост</th><th>ER%</th><th>Вовлечений</th><th>Все аккаунты ↗</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="g g2">
+ <div class="card"><h2>Топ-20 по подписчикам</h2><div id="bT20"></div></div>
+ <div class="card"><h2>Gross подписчиков по платформам</h2>
+  <div style="font-size:11px;color:var(--m);margin-bottom:8px">⚠️ Gross — один человек = несколько строк. Не уникальный охват!</div>
+  <div id="bPS"></div>
+  <div class="wb-g mt"><b>Пример дублей:</b> Верьёмина — YouTube 4,5 млн + Instagram 0,8 млн + VK Видео 0,035 млн = 5,3 млн строк. Реальная уникальная аудитория ≈ 4,5–5 млн.</div>
+ </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: ПЛАН ДЕЙСТВИЙ ═══ -->
+<div class="pg" id="pg-playbook">
+<div class="al al-gr mb"><b>🚀 Пошаговый план — не теория.</b> Каждый шаг привязан к данным отчёта и имеет конкретный KPI. Клик по шагу → детальный разбор с инструкцией.</div>
+<div class="g g4 mb">
+ <div class="card csm"><div class="kl">Стартовая цель (2% базы)</div><div class="kv">152 тыс.</div><div class="kn">платных пользователей DL</div></div>
+ <div class="card csm"><div class="kl">Выручка при 2%</div><div class="kv">545 млн ₽</div><div class="kn">в год (299 ₽/мес × 12)</div></div>
+ <div class="card csm"><div class="kl">Цель-максимум (5%)</div><div class="kv">1,36 млрд ₽</div><div class="kn">в год при 380 тыс. платных</div></div>
+ <div class="card csm"><div class="kl">Горизонт</div><div class="kv">12–24 мес.</div><div class="kn">при 50+ партнёрах, 30+ блогерах</div></div>
+</div>
+<div id="stepList" class="mb"></div>
+<div class="card mt"><h2>KPI по этапам</h2>
+ <div class="tw"><table class="tbl"><thead><tr><th>Этап</th><th>Срок</th><th>Ключевой KPI</th><th>Цель</th><th>Как мерить</th></tr></thead><tbody>
+  <tr><td><b>1. Пилот</b></td><td>30 дней</td><td>Активации наград</td><td>500+ выданных наград</td><td>Dashboard DL</td></tr>
+  <tr><td><b>2. Конверсия</b></td><td>60–90 дней</td><td>Переход к оплате</td><td>≥10% дошедших до 12 наград</td><td>Billing</td></tr>
+  <tr><td><b>3. Удержание</b></td><td>90–120 дней</td><td>Churn rate</td><td>≤15%/мес отписок</td><td>CRM DL</td></tr>
+  <tr><td><b>4. Масштаб</b></td><td>6 мес.</td><td>Партнёры</td><td>20+ клубов, 10+ инфлюенсеров</td><td>CRM DL</td></tr>
+  <tr><td><b>5. Цель</b></td><td>12–24 мес.</td><td>Платные пользователи</td><td>152 000 (2% базы НФС)</td><td>Revenue</td></tr>
+ </tbody></table></div>
+</div>
+</div>
+
+<!-- ═══ PAGE: МЕТОДОЛОГИЯ ═══ -->
+<div class="pg" id="pg-methods">
+<div class="g g2 mb">
+ <div class="card"><h2>Типы данных</h2>
+  <div class="fm"><b style="color:#2dd98a">● ФАКТ</b> = прямые данные из верифицированных источников
+  7,6 млн (НФС дек.2025) | 316,5 млрд (FitnessData+Коммерсантъ)
+  800 тыс. DDX (АКРА BBB+, 2026)
+
+<b style="color:#3b9eff">● ОЦЕНКА</b> = расчёт на базе открытых данных
+  XFIT 250 тыс. = 121 клуб × 2 000 чел.
+  ER 2,5% Instagram — отраслевая норма
+
+<b style="color:#f5c842">● МОДЕЛЬ DL</b> = гипотезы для планирования
+  2% конверсии | Reach Rate 12% YouTube
+  ⚠️ Проверяется ТОЛЬКО в реальном пилоте!</div>
+ </div>
+ <div class="card"><h2>Исправленная методика охвата</h2>
+  <div class="fm"><b>НЕВЕРНО (суммирование платформ):</b>
+44,6 + 29 + 12 = 85,6 млн → 1 чел. = 3 строки!
+
+<b>ВЕРНО №1: дедупликация внутри платформы</b>
+YouTube: 44,6 × 0,68 = 30,3 млн → 606 тыс. DL
+Instagram: 29 × 0,62 = 18,0 млн → 360 тыс. DL
+VK: 12 × 0,65 = 7,8 млн → 156 тыс. DL
+→ Независимые сценарии, не складываются!
+
+<b>ВЕРНО №2: показывать лучший сценарий</b>
+Максимум: YouTube 606 тыс. платных DL
+Остальные = ретаргетинг (больше касаний)
+
+<b>Для пилота в РФ: VK — приоритет (без VPN)</b></div>
+ </div>
+</div>
+<div class="card"><h2>Верифицированные источники</h2>
+ <div class="tw"><table class="tbl"><thead><tr><th>Источник</th><th>Данные</th><th>Дата</th><th>Ссылка</th></tr></thead><tbody>
+  <tr><td><b>FitnessData «Итоги 2025»</b></td><td>316,5 млрд ₽, 14 600+ объектов, 7,45 млн клиентов</td><td>Янв.2026</td><td><a href="https://cre.ru/analytics/101041" target="_blank">Коммерсантъ 13.01.2026</a></td></tr>
+  <tr><td><b>НФС «Итоги 2025»</b></td><td>10 429 клубов, 7,6 млн чел., 217,25 млрд ₽, +789/−110</td><td>Дек.2025</td><td><a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">nationalfitness.ru</a></td></tr>
+  <tr><td><b>Коммерсантъ (прогноз)</b></td><td>2026: 365 млрд +15%, маржа с 7% до 5%</td><td>13.01.2026</td><td><a href="https://www.kommersant.ru/doc/8339923" target="_blank">kommersant.ru</a></td></tr>
+  <tr><td><b>Forbes / НФС (3 кв.2025)</b></td><td>159,5 млрд за 3 кв., молодых 32,5%, дефицит кадров 71,4%</td><td>Окт.2025</td><td><a href="https://www.forbes.ru/biznes/547088-fitnes-kluby-v-rossii-za-tri-kvartala-2025-goda-zarabotali-pocti-160-mlrd-rublej" target="_blank">forbes.ru</a></td></tr>
+  <tr><td><b>DDX корп. сайт + АКРА</b></td><td>157 клубов, 800 тыс. клиентов, EBITDA 11,14 млрд, BBB+</td><td>2025–2026</td><td><a href="https://corporate.ddxfitness.ru/" target="_blank">corporate.ddxfitness.ru</a></td></tr>
+  <tr><td><b>Retail.ru (DDX I кв.2026)</b></td><td>+73% клиентская база за квартал</td><td>Май 2026</td><td><a href="https://www.retail.ru/news/ddx-fitness-po-itogam-i-kvartala-obshchaya-klientskaya-baza-seti-vyrosla-na-73-19-maya-2026-277909/" target="_blank">retail.ru</a></td></tr>
+  <tr><td><b>Hightech.plus (топ-7 сетей)</b></td><td>DDX 157 кл., XFIT 121 кл., Fitness House 72 кл.</td><td>Май 2026</td><td><a href="https://hightech.plus/2026/05/07/kuda-poiti-na-fitnes-top-7-setei-po-kolichestvu-klubov" target="_blank">hightech.plus</a></td></tr>
+  <tr><td><b>FitnessData топ-50 YouTube</b></td><td>Верьёмина 4,5 млн, Дикий Лось 3,83 млн, SJBody 2,26 млн</td><td>Апр.2026</td><td><a href="https://fitnessdata.ru/tpost/hullogsik1-top-50-russkoyazichnih-fitnes-blogerov-n" target="_blank">fitnessdata.ru/top-50-yt</a></td></tr>
+  <tr><td><b>Instavisor.ru</b></td><td>Усманова @usmanovakate 4 млн, Серов @serovski 3,5 млн</td><td>2025–2026</td><td><a href="https://instavisor.ru/top/fitness/" target="_blank">instavisor.ru</a></td></tr>
+  <tr><td><b>AdIndex × VK Видео</b></td><td>Метельская 196 тыс., Верьёмина 35 тыс. на VK Видео</td><td>Дек.2024</td><td><a href="https://adindex.ru/publication/analitics/channels/2024/12/28/329931.phtml" target="_blank">adindex.ru</a></td></tr>
+  
+  <tr><td><b>🆕 FitnessData H1 2026</b></td><td>Рост H1 2026: +11,6%. Май: +16%, Июнь: +12%. Индекс отрасли: 54/100. Баланс +103 студии.</td><td>Июль 2026</td><td><a href="https://fitnessdata.ru" target="_blank">fitnessdata.ru</a></td></tr>
+  <tr><td><b>🆕 Forbes DDX Fitness</b></td><td>Выручка 26 млрд ₽ (+36%), EBITDA 11,3 млрд, 168 клубов, 1,1 млн клиентов</td><td>Июль 2026</td><td><a href="https://www.forbes.ru" target="_blank">forbes.ru</a></td></tr>
+  <tr><td><b>🆕 FitnessData кадры</b></td><td>72% студий — дефицит тренеров. Ср. зарплата 65 000 ₽/мес (+12%). 45% подняли ставки.</td><td>Янв-май 2026</td><td><a href="https://fitnessdata.ru" target="_blank">fitnessdata.ru</a></td></tr>
+  <tr><td><b>🆕 FitnessData возрастные расходы</b></td><td>26-35 лет: 4 200 ₽/мес, 36-45 лет: 5 100 ₽/мес (+14% год)</td><td>Апр-май 2026</td><td><a href="https://fitnessdata.ru" target="_blank">fitnessdata.ru</a></td></tr>
+  <tr><td><b>🆕 FitnessData топ-50 YouTube 2026</b></td><td>Верьёмина 4,46 млн (#1), Дикий Лось 3,36 млн (#2), SJBody 2,11 млн (#3)</td><td>Апр. 2026</td><td><a href="https://fitnessdata.ru" target="_blank">fitnessdata.ru/top-50-yt</a></td></tr>
+  <tr><td><b>🆕 FitnessData TikTok рост</b></td><td>Аудитория фитнес-блогеров TikTok +23% за H1 2026. VK Видео топ-3: 550 тыс.</td><td>Июль 2026</td><td><a href="https://fitnessdata.ru" target="_blank">fitnessdata.ru</a></td></tr>
+  <tr><td><b>🆕 Lady Stretch / LaFit</b></td><td>Lady Stretch 120+ студий, LaFit 85+ студий. ЦА: женщины 25-45. CRM: 80%.</td><td>Июль 2026</td><td><a href="https://fitnessdata.ru" target="_blank">FitnessData интервью</a></td></tr>
+
+  <tr><td><b>RBC Industries (Spirit)</b></td><td>Ср. контракт Spirit: 12 мес. Доля рекурр. Москва: 20%.</td><td>2025</td><td><a href="https://www.rbc.ru/industries/news/68aed8679a7947686f89589d" target="_blank">rbc.ru</a></td></tr>
+ </tbody></table></div>
+</div>
+</div>
+
+</main>
+<div class="modal" id="modal">
+ <div class="mbox">
+  <div class="mhd">
+   <div><div class="mtl" id="mT"></div><div class="msb" id="mS"></div></div>
+   <button class="cbtn" id="mClose">✕ Закрыть</button>
+  </div>
+  <div class="mbd" id="mB"></div>
+ </div>
+</div>
+
+</main>
+<script>
+
+// ─── ALL MODAL BODIES AS JS OBJECTS (no onclick escaping hell) ────────────
+var KPI_BODIES = [
+  // 0: market
+  { t: '316,5 млрд ₽ vs 217,25 млрд — почему два числа?',
+    s: 'FitnessData vs НФС: разные методики',
+    b: '<div class="mg"><div class="card csm"><div style="font-size:10px;color:var(--m)">FitnessData</div><b>316,5 млрд ₽</b><div style="font-size:10px">весь рынок</div></div><div class="card csm"><div style="font-size:10px;color:var(--m)">НФС (члены)</div><b>217,25 млрд ₽</b><div style="font-size:10px">только члены</div></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Разница</div><b>99 млрд ₽</b></div></div><div class="mb-g"><b>FitnessData</b>: 14 600+ объектов — клубы, студии, онлайн, корп. фитнес, доп. услуги.<br><b>НФС</b>: только 3 150+ членов НФС из 10 429 клубов. Онлайн и студии вне НФС не считаются.</div><div class="sb-g">Для DL важна база 7,6 млн (НФС, факт). <a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">НФС дек.2025</a> | <a href="https://cre.ru/analytics/101041" target="_blank">Коммерсантъ 13.01.2026</a></div>' },
+  // 1: H1 2026 actual
+  { t: '🆕 Факт H1 2026: рост +11,6% (vs прогноз +15%)',
+    s: 'Хуже ожиданий. FitnessData июль 2026.',
+    b: '<div class="mg"><div class="card csm"><div style="font-size:10px;color:var(--m)">Факт H1 2026</div><b style="color:var(--or)">+11,6%</b></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Июнь 2026</div><b>+12%</b><div style="font-size:10px;color:var(--rd)">замедление</div></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Май 2026</div><b>+16%</b><div style="font-size:10px;color:var(--gn)">Москва растёт</div></div></div><div class="mb-g">Прогноз на 2026 = +15% (365 млрд). Факт H1 2026 = +11,6% — хуже ожиданий. В июне замедление до +12%. Индекс отрасли апр-май: 54/100. Баланс открытий: +103 студии за апр-май.</div><div class="sb-g"><b>🆕 Шанс для DL:</b> замедление роста → клубы активнее ищут инструменты удержания. DL freemium без CAPEX. Источник: FitnessData июль 2026</div>' },
+  // 2: objects
+  { t: '14 600+ объектов vs 10 429 (НФС)',
+    s: 'Методика подсчёта двух источников',
+    b: '<div class="mg"><div class="card csm"><div style="font-size:10px;color:var(--m)">FitnessData</div><b>14 600+</b><div style="font-size:10px">все форматы</div></div><div class="card csm"><div style="font-size:10px;color:var(--m)">НФС (члены)</div><b>10 429</b></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Открылось 2025</div><b>+789</b></div></div><div class="mb-g">Потенциальных партнёров DL (CRM + онлайн-платежи) — ~2 000–3 000 объектов.</div>' },
+  // 3: base
+  { t: '7,6 млн — главная база для расчётов DL',
+    s: 'НФС, декабрь 2025 — ФАКТ',
+    b: '<div class="mg"><div class="card csm"><div style="font-size:10px;color:var(--m)">Клиентов</div><b>7,6 млн</b></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Проникновение</div><b>5,1%</b></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Москва</div><b>16,5%</b></div></div><div class="mb-g"><b>Расчёт платных DL:</b><br>2% → 152 000 × 299 ₽ × 12 = <b>545 млн ₽/год</b><br>3% → 228 000 × 299 ₽ × 12 = <b>818 млн ₽/год</b><br>5% → 380 000 × 299 ₽ × 12 = <b>1,36 млрд ₽/год</b></div><div class="sb-g">Источник: <a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">НФС декабрь 2025</a></div>' },
+  // 4: margin
+  { t: 'Маржа клубов: 7% → 5%',
+    s: 'FitnessData + НФС 2025–2026',
+    b: '<div class="mg"><div class="card csm"><div style="font-size:10px;color:var(--m)">Маржа 2025</div><b>~7%</b></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Прогноз 2026</div><b style="color:var(--rd)">~5%</b></div><div class="card csm"><div style="font-size:10px;color:var(--m)">Рост издержек</div><b style="color:var(--rd)">90,5%</b><div style="font-size:10px">клубов</div></div></div><div class="mb-g">Рост аренды, ФОТ (+5–15%), НДС. Поднять цены сложно из-за снижения платёжеспособности.</div><div class="sb-g"><b>Шанс DL:</b> freemium без CAPEX. Клуб не платит — получает инструмент удержания. <a href="https://www.kommersant.ru/doc/8339923" target="_blank">Источник</a></div>' },
+  // 5: avg check
+  { t: 'Средний чек: 4 100 ₽ (+9%)',
+    s: 'Платформа ОФД, фискальные данные 2025',
+    b: '<div class="mg"><div class="card csm"><div style="font-size:10px;color:var(--m)">26–35 лет</div><b>4 200 ₽/мес</b><div style="font-size:10px;color:var(--gn)">ядро DL!</div></div><div class="card csm"><div style="font-size:10px;color:var(--m)">36–45 лет</div><b>5 100 ₽/мес</b><div style="font-size:10px">+14% за год</div></div><div class="card csm"><div style="font-size:10px;color:var(--m)">DL как % расходов</div><b style="color:var(--gn)">7%</b></div></div><div class="mb-g"><b>🆕 Расходы по возрасту (апр-май 2026):</b><br>18-25 лет: 2 800 ₽/мес | 26-35 лет: 4 200 ₽ | 36-45 лет: 5 100 ₽ (+14% за год!) | 46-55 лет: 3 600 ₽ | 55+: 2 100 ₽<br><br>Группа 36-45 лет — наибольшие расходы и максимальный рост. 299 ₽/мес DL = ~6-7% расходов на фитнес.</div><div class="sb-g"><b>Для DL:</b> ядро ЦА — 26-45 лет (суммарно 9 200 ₽/мес на фитнес). 299 ₽ = небольшая добавка. Источник: FitnessData апр-май 2026</div>' }
+];
+
+var STEP_BODIES = [
+  { n: '01', t: 'Пилот с 3–5 клубами', tm: 'Нед. 1–4', cls: 'bb',
+    preview: 'Выбрать клубы с приложением (DDX, Spirit, XFIT). Договориться на 30-дней бесплатно. UTM-метки.',
+    body: '<div class="mb-g"><b>Конкретные действия:</b><br>1. Связаться с DDX <a href="https://corporate.ddxfitness.ru" target="_blank">corporate.ddxfitness.ru</a> и Spirit <a href="https://spirit.fitness" target="_blank">spirit.fitness</a><br>2. Freemium: клуб не платит, клиенты получают бесплатные награды до 12<br>3. UTM: utm_source=ddx&amp;utm_medium=qr&amp;utm_campaign=pilot_2026<br>4. QR-коды на ресепшне + упоминание в приложении</div><div class="sb-g"><b>KPI 30 дней:</b><br>● 500+ выданных наград<br>● ≥50 регистраций в DL<br>● ≥5 дошедших до 12 наград<br>● ≥1 оплативший 299 ₽/мес</div><div class="wb-g">Без пилота все цифры — модель. Пилот даёт реальные конверсии для финансового планирования.</div>' },
+  { n: '02', t: 'Пилот с 3–5 инфлюенсерами', tm: 'Нед. 2–4', cls: 'bb',
+    preview: 'Блогеры 300 тыс.–1 млн, высокий ER. Karalinablog, Войтенко, ЗОЖ с Сарматом, Симона Солодуха, Люба Йога.',
+    body: '<div class="mb-g"><b>Кандидаты (300 тыс.–1 млн, высокий ER):</b><br>Karalinablog, Игорь Войтенко, ЗОЖ с Сарматом, Симона Солодуха, Люба Йога<br><br><b>Модель сотрудничества:</b><br>● Реферальная ссылка с UTM<br>● 10–15% от дохода DL с его аудитории<br>● Или: фиксированный гонорар + % от конверсии</div><div class="wb-g"><b>Важно:</b> считать воронку только по ОДНОЙ платформе блогера. YouTube + Instagram = двойной счёт!</div>' },
+  { n: '03', t: 'Замерить CAC и LTV', tm: 'Мес. 2', cls: 'bo',
+    preview: 'CAC = затраты / платных с канала. LTV = 299 ₽ × месяцев. Здоровая экономика: LTV > CAC × 3.',
+    body: '<div class="mb-g"><b>Формулы:</b><br>CAC = затраты на канал / платных с канала<br>LTV = 299 ₽ × среднее кол-во месяцев подписки<br><br><b>Здоровая экономика:</b> LTV &gt; CAC × 3<br>Пример: CAC 500 ₽ → LTV должен быть &gt;1 500 ₽ (5+ мес.)</div><div class="sb-g"><b>Что сравнивать:</b><br>● Клуб vs инфлюенсер — где CAC меньше?<br>● Какой сценарий наград приводит к оплате?<br>● Какой churn rate (отток/мес)?</div>' },
+  { n: '04', t: '20–50 партнёров', tm: 'Мес. 3–6', cls: 'bo',
+    preview: 'Стандартный пакет для клубов + API. 20–30 инфлюенсеров. Организаторы стартов. B2B корпоратив.',
+    body: '<div class="mb-g">1. Стандартный PDF-пакет + API для клубов<br>2. 20–30 инфлюенсеров (VK + YouTube — приоритет в РФ)<br>3. Организаторы: <a href="https://russiarunning.com" target="_blank">russiarunning.com</a>, триатлон-клубы<br>4. B2B: HR-wellbeing для корпоративного фитнеса</div><div class="sb-g">Ожидаемо: 10 000–30 000 зарегистрировавшихся</div>' },
+  { n: '05', t: '152 тыс. платных = 545 млн ₽/год', tm: '12–24 мес.', cls: 'bg',
+    preview: '2% от 7,6 млн (НФС). 30 клубов + 30 блогеров + события + органика = 152 тыс.',
+    body: '<div class="mb-g"><b>Из чего складывается:</b><br>30 клубов × 1 200 конверсий = 36 000<br>30 блогеров × 270 платных = 8 100<br>Стартовые события × 30% = 15 000<br>Органика + B2B = 92 900<br><b>Итого: ~152 000 платных</b></div><div class="sb-g">Источник базы: <a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">НФС декабрь 2025 (7,6 млн)</a></div>' }
+];
+
+var MARKET=[{"y": "2018", "v": 138.7, "g": null, "note": "Доковидный базис. Рынок стабильно рос после 2015 г. Источник: FitnessData"}, {"y": "2019", "v": 155.7, "g": 12, "note": "Рост +12%. Пик предпандемийного развития. Источник: FitnessData"}, {"y": "2020", "v": 110.7, "g": -29, "note": "Падение -29% из-за COVID-19. Потери ~65 млрд ₽. Источник: FitnessData"}, {"y": "2021", "v": 163.2, "g": 47, "note": "Восстановительный рост +47%. Отложенный спрос. Источник: FitnessData"}, {"y": "2022", "v": 181.3, "g": 11, "note": "Рост +11%. Уход иностранных брендов. Источник: FitnessData"}, {"y": "2023", "v": 213.6, "g": 18, "note": "Рост +18%. Активная экспансия DDX и Spirit. Источник: FitnessData"}, {"y": "2024", "v": 262.8, "g": 23, "note": "Рост +23%. Рекордные инвестиции. Источник: FitnessData"}, {"y": "2025", "v": 316.5, "g": 20, "note": "Рост +20%. Рекорд объёма. 7,6 млн клиентов. Источник: FitnessData + Коммерсантъ"}, {"y": "H1'26ф", "v": 185, "g": 11.6, "note": "🆕 ФАКТ H1 2026: рост +11,6% (хуже прогноза +15%). Май: +16%, Июнь: +12% — замедление. Индекс отрасли: 54. Источник: FitnessData июль 2026"}, {"y": "2026п", "v": 365, "g": 15, "note": "ПРОГНОЗ FitnessData на начало года: +15%, 365 млрд ₽. Фактические данные H1 2026 (+11,6%) указывают на риск пересмотра прогноза вниз."}];
+var PROBS=[{"n": "Дефицит кадров (тренеры)", "v": 72, "src": "🆕 FitnessData янв–май 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 72% студий нехватка тренеров (янв–май 2026). Средняя зарплата тренера: 65 000 ₽/мес (+12% к 2025). 45% студий уже повысили ставки.", "dl": "Тренеры с цифровыми достижениями учеников строят личный бренд — меньше уходят к конкурентам. DL = инструмент удержания тренеров."}, {"n": "Рост арендных ставок", "v": 63, "src": "🆕 FitnessData апр–май 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 63% студий — рост аренды (апрель-май 2026). Основная статья роста издержек.", "dl": "DL не требует капитальных затрат. Freemium схема — нет дополнительной нагрузки на аренду."}, {"n": "Снижение клиентопотока", "v": 48, "src": "🆕 FitnessData апр–май 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 48% студий фиксируют снижение трафика (апрель-май 2026). Летний отток усиливается.", "dl": "Цифровые достижения удерживают клиентов в период низкого сезона — человек не уходит, если накопил историю наград."}, {"n": "Рост конкуренции", "v": 42, "src": "🆕 FitnessData апр–май 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 42% студий — усиление конкуренции (апрель-май 2026). Рост числа студий при снижении клиентопотока = борьба за клиента.", "dl": "Цифровые достижения — дифференциация. Клиент не уйдёт, потеряв историю наград."}, {"n": "Рост стоимости оборудования", "v": 38, "src": "🆕 FitnessData апр–май 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 38% студий — рост стоимости оборудования.", "dl": "DL без оборудования — только digital. Для клуба нет дополнительной нагрузки."}, {"n": "Сложность привлечения клиентов", "v": 35, "src": "🆕 FitnessData апр–май 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 35% студий — растущий CAC.", "dl": "Клиент с наградами DL возвращается чаще → снижается потребность в дорогом привлечении нового."}];
+var TRENDS=[{"n": "Мягкий фитнес (йога, пилат…)", "v": 39, "src": "FitnessData «Итоги 2025»", "detail": "39% операторов. В H1 2025: 72% новых открытий — студии. Рост пилатеса, йоги, растяжки.", "dl": "Серии наград «30 дней йоги», «Марафон растяжки». 🆕 Lady Stretch: 120+ студий (быстрорастущая франшиза) — прямой партнёр DL."}, {"n": "Персональный тренинг", "v": 36, "src": "FitnessData «Итоги 2025»", "detail": "36%. Доп. услуги = 32% выручки клубов. 🆕 Средняя зарплата тренера 65 000 ₽/мес (+12%).", "dl": "Тренер + ученик = совместная цифровая награда. Тренер демонстрирует результаты, ученик гордится."}, {"n": "Ментальное здоровье", "v": 34, "src": "FitnessData «Итоги 2025»", "detail": "34%. Медитация, антистресс. 🆕 Инд. тренировки с менталь. акцентом +18% за H1 2026.", "dl": "«Спокойный месяц», «100 дней медитации» — конкретные серии наград DL."}, {"n": "Цифровизация / приложения", "v": 32, "src": "FitnessData + НФС", "detail": "32%. 82% клубов автоматизированы. 🆕 Lady Stretch/LaFit: 80% студий уже используют CRM.", "dl": "Прямая точка интеграции DL с CRM клубов через API."}, {"n": "🆕 Скидки и trade-in", "v": 41, "src": "🆕 FitnessData апр–июнь 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: 41% клубов применяют скидки летом (15-25% от прайса). 18% клубов запустили trade-in (обмен старой карты). Летние акции у 35% клубов.", "dl": "DL может стать летним антиоттоком: не скидка на карту, а бесплатная цифровая награда при продлении."}, {"n": "🆕 TikTok рост +23%", "v": 23, "src": "🆕 FitnessData всеплатформенный рейтинг 2026", "detail": "🆕 НОВЫЕ ДАННЫЕ: рост TikTok-аудитории фитнес-блогеров +23% за первое полугодие 2026. VK Видео топ-3 набрали 550 тыс.", "dl": "Быстрорастущий канал для молодой аудитории 16-28 лет. Для DL — высокий Reach Rate (30%) при низком CAC."}, {"n": "Носимые технологии", "v": 25, "src": "FitnessData «Итоги 2025»", "detail": "25%. Трекеры фиксируют тренировки автоматически.", "dl": "Автонаграды DL по данным трекера без ручного ввода."}, {"n": "Фитнес 60+", "v": 20, "src": "НФС + Forbes окт.2025", "detail": "20%. Доля возрастных клиентов: 7,6%→11,5% (2023→2025). 🆕 Расходы 46-55 лет: 3 600 ₽/мес.", "dl": "«Доказательство активности» для врачей и семьи. Высокая мотивация платить."}];
+var PLATS=[{"id": "yt", "nm": "YouTube", "ic": "▶️", "clr": "#ff4444", "avail": "⚠️ Замедлен в РФ", "gross": 44.6, "dedup": 0.68, "uniq": 30.3, "rr": 12, "er": "1–1,7%", "dl2pct": 606000, "rev_ann": 2170, "audience": "18–45 лет, мужчины доминируют (8/10 лидеров)", "format": "Видео 10–60 мин", "src": "FitnessData апр.2026 (ФАКТ для топ-50)", "src_url": "https://fitnessdata.ru/tpost/hullogsik1-top-50-russkoyazichnih-fitnes-blogerov-n", "formula": "44,6 млн × 0,68 дедупл. = 30,3 млн уник. × 2% = 606 тыс. платных DL. 🆕 ER YouTube снизился на 0,3% в H1 2026.", "note": "Самый зрелый канал. 🆕 Обновлённые данные FitnessData апр.2026: #1 Верьёмина 4,46 млн, #2 Дикий Лось 3,36 млн. Замедление в РФ снижает охват."}, {"id": "ig", "nm": "Instagram*", "ic": "📸", "clr": "#e1306c", "avail": "⚠️ VPN в РФ", "gross": 29.0, "dedup": 0.62, "uniq": 18.0, "rr": 20, "er": "2,5–4%", "dl2pct": 360000, "rev_ann": 1289, "audience": "18–35 лет, женщины (68% блогеров — женщины, данные FitnessData 2026)", "format": "Reels, Stories, Посты", "src": "instavisor.ru + FitnessData (ОЦЕНКА)", "src_url": "https://instavisor.ru/top/fitness/", "formula": "29,0 млн × 0,62 = 18,0 млн уник. × 20% reach × 2% = 360 тыс. платных DL", "note": "🆕 Демография блогеров: 68% женщины, ср. возраст 31 год (FitnessData 2026). Ограничен в РФ (VPN)."}, {"id": "vk", "nm": "ВКонтакте", "ic": "💙", "clr": "#2787f5", "avail": "✅ Полный доступ", "gross": 12.0, "dedup": 0.65, "uniq": 7.8, "rr": 20, "er": "1–2%", "dl2pct": 156000, "rev_ann": 559, "audience": "18–45 лет, широкая демография РФ", "format": "Посты, Клипы, Прямые эфиры", "src": "Открытые профили VK (ОЦЕНКА)", "src_url": "https://vk.com/fitness", "formula": "12,0 млн × 0,65 = 7,8 млн уник. × 20% reach × 2% = 156 тыс. платных DL", "note": "Полный доступ в РФ. Лучший канал для пилота без VPN."}, {"id": "tt", "nm": "TikTok", "ic": "🎵", "clr": "#ff2d55", "avail": "✅ Работает в РФ", "gross": 9.84, "dedup": 0.55, "uniq": 5.4, "rr": 30, "er": "4–8%", "dl2pct": 108000, "rev_ann": 387, "audience": "16–28 лет, самая молодая аудитория", "format": "Видео 15–60 с, вертикальный", "src": "🆕 FitnessData 2026 (ОЦЕНКА, +23% рост за H1 2026)", "src_url": "https://tiktok.com/discover/фитнес", "formula": "🆕 Gross пересчитан: +23% рост за H1 2026. 9,84 млн × 0,55 = 5,4 млн уник. × 30% reach × 2% = 108 тыс. платных DL", "note": "🆕 Самый быстрорастущий канал: +23% аудитории за H1 2026 (FitnessData). Потенциал DL вырос с 88 до 108 тыс."}, {"id": "fb", "nm": "Facebook*", "ic": "👥", "clr": "#1877f2", "avail": "⚠️ VPN в РФ", "gross": 5.0, "dedup": 0.6, "uniq": 3.0, "rr": 8, "er": "1–1,5%", "dl2pct": 60000, "rev_ann": 215, "audience": "30–55 лет, самая старшая аудитория", "format": "Посты, Группы, Видео", "src": "Открытые профили Facebook (ОЦЕНКА)", "src_url": "https://facebook.com/groups/search/results/?query=фитнес", "formula": "5,0 млн × 0,60 = 3,0 млн уник. × 8% reach × 2% = 60 тыс. платных DL", "note": "Аудитория 30–55 лет. 🆕 Возрастная группа 36-45 лет: расходы на фитнес 5 100 ₽/мес (+14% за год) — высокая платёжеспособность."}, {"id": "vkv", "nm": "VK Видео", "ic": "🎬", "clr": "#00b0f4", "avail": "✅ Полный доступ", "gross": 2.2, "dedup": 0.7, "uniq": 1.54, "rr": 15, "er": "1,5–3%", "dl2pct": 30800, "rev_ann": 110, "audience": "18–40 лет", "format": "Видео длинное + клипы", "src": "🆕 AdIndex/VK дек.2024 + FitnessData 2026", "src_url": "https://adindex.ru/publication/analitics/channels/2024/12/28/329931.phtml", "formula": "🆕 Gross обновлён: топ-3 набрали 550 тыс. суммарно (VK Видео данные 2026). Оценка общей аудитории выросла до 2,2 млн. 2,2 × 0,70 = 1,54 млн × 15% × 2% = 30,8 тыс.", "note": "🆕 Обновлено: топ-3 VK Видео суммарно 550 тыс. подписчиков (FitnessData 2026). Растёт на замедлении YouTube."}, {"id": "rt", "nm": "Рутуб", "ic": "🟠", "clr": "#f7971e", "avail": "✅ Полный доступ", "gross": 1.5, "dedup": 0.72, "uniq": 1.08, "rr": 10, "er": "1–2%", "dl2pct": 21600, "rev_ann": 77, "audience": "25–55 лет", "format": "Видео (зеркала + оригинал)", "src": "Открытые данные Рутуб (ОЦЕНКА)", "src_url": "https://rutube.ru/feeds/sport/fitness/", "formula": "1,5 млн × 0,72 = 1,08 млн уник. × 10% reach × 2% = 21,6 тыс. платных DL", "note": "🆕 Монетизация на Рутубе улучшилась в 2026. Медленный рост аудитории."}];
+var ORGS=[{"n": "DDX Fitness", "tp": "Рекуррентная сеть", "cl": "🆕 168 клубов, 55 городов (июль 2026)", "clients": 1100, "ct": "ФАКТ", "src": "🆕 Forbes июль 2026 + corporate.ddxfitness.ru", "url": "https://corporate.ddxfitness.ru", "dig": 97, "why": "🆕 Forbes: выручка 26 млрд ₽ (+36%), EBITDA 11,3 млрд, чистая прибыль 4,2 млрд. Уже есть геймификация (марафоны, достижения) — DL расширяет эту экосистему!", "reach": "🆕 ФАКТ Forbes июль 2026: 168 клубов, 1,1 млн клиентов (I кв. 2026 +73%). Цель 2026: 200+ клубов. Выручка 26 млрд ₽. Бизнес-модель: подписка + приложение + геймификация."}, {"n": "Lady Stretch / LaFit", "tp": "Франшиза студий", "cl": "🆕 120+ / 85+ студий", "clients": 250, "ct": "ОЦЕНКА", "src": "🆕 FitnessData интервью июль 2026", "url": "https://ladystretch.ru", "dig": 80, "why": "🆕 НОВЫЙ ПАРТНЁР: быстрорастущая франшиза. Lady Stretch 120+ студий + LaFit 85+ студий = 205+ точек. ЦА: женщины 25-45 лет. 80% CRM. Ср. чек 3 200 ₽/посещение.", "reach": "🆕 Оценка: 205+ студий × ~600 клиентов = ~123 тыс. активных клиентов. Быстрорастущий сегмент. Источник: интервью Дмитрия Горобцова, FitnessData июль 2026"}, {"n": "XFIT", "tp": "Франшизная сеть", "cl": "121 клуб", "clients": 250, "ct": "ОЦЕНКА", "src": "hightech.plus май 2026", "url": "https://xfit.ru", "dig": 78, "why": "Три формата клубов. Франшиза = масштаб. DL: цифровые достижения клиентов и тренеров.", "reach": "ОЦЕНКА: 121 клуб × ~2 000 чел. Компания не раскрывает публичных данных."}, {"n": "Fitness House", "tp": "Федеральная сеть", "cl": "72 клуба", "clients": 180, "ct": "ОЦЕНКА", "src": "hightech.plus май 2026", "url": "https://fitnesshouse.ru", "dig": 68, "why": "Массовый сегмент. Бассейн, групповые. DL: награды за посещения и прогресс.", "reach": "ОЦЕНКА: 72 клуба × ~2 500 чел. Компания не раскрывает точных данных."}, {"n": "Spirit. Fitness", "tp": "Рекуррентная сеть", "cl": "41+ клуб", "clients": 150, "ct": "ОЦЕНКА", "src": "RBC Industries 2025", "url": "https://spirit.fitness", "dig": 82, "why": "Молодая аудитория, сильный SMM. Подписка + DL = двойная геймификация.", "reach": "ОЦЕНКА: ср. контракт 12 мес. 2025→2025. Источник: RBC Industries."}, {"n": "World Class", "tp": "Премиум сеть", "cl": "~80 клубов", "clients": 120, "ct": "ОЦЕНКА", "src": "worldclass.ru / отраслевые данные", "url": "https://worldclass.ru", "dig": 80, "why": "Премиум и корпоратив. 🆕 Расходы аудитории 36-45 лет: 5 100 ₽/мес — ядро клиентов World Class.", "reach": "ОЦЕНКА: ~80 клубов × ~1 500 чел. (премиум — меньше клиентов на клуб)."}, {"n": "Студии России (сегмент)", "tp": "Студийный сегмент", "cl": "🆕 +103 новых за апр–май 2026", "clients": 1200, "ct": "ОЦЕНКА", "src": "🆕 FitnessData апр–май 2026", "url": "https://fitnessdata.ru", "dig": 75, "why": "🆕 Баланс: +103 студии за апр-май 2026 (открытий > закрытий). Марафоны и серии = идеальны для DL.", "reach": "🆕 ОБНОВЛЕНО: баланс апр-май 2026 +103 объекта (FitnessData июль 2026). Индекс отрасли 54/100."}, {"n": "Организаторы стартов", "tp": "Спортивные события", "cl": "Сотни событий/год", "clients": 760, "ct": "ОЦЕНКА", "src": "Модель DL + russiarunning.com", "url": "https://russiarunning.com", "dig": 70, "why": "Каждый старт = медаль участника, финишера, волонтёра, судьи. Чёткая ценность DL.", "reach": "ОЦЕНКА DL: ~760 тыс. уник. участников беговых и фитнес-событий в год."}, {"n": "FitnessData", "tp": "Аналитика / B2B", "cl": "Платформа", "clients": 5, "ct": "ОЦЕНКА", "src": "fitnessdata.ru", "url": "https://fitnessdata.ru", "dig": 99, "why": "Ключевой источник данных рынка. Партнёрство для отраслевого продвижения DL.", "reach": "B2B: операторы рынка. Главный источник всех фактических данных отчёта."}, {"n": "GymBeam Russia", "tp": "Онлайн / спортпит", "cl": "Интернет-магазин", "clients": 150, "ct": "ОЦЕНКА", "src": "Открытые данные", "url": "https://gymbeam.ru", "dig": 92, "why": "Аудитория спортпита = ЦА DL. Кросс-промо без сложных переговоров.", "reach": "ОЦЕНКА по трафику и конкурентам. Точных данных нет в открытом доступе."}];
+var BLOGS=[{"n": "Верьёмина (Антонина)", "cat": "Женский фитнес", "mp": "yt", "ms": 4.46, "er": 1.8, "plats": {"yt": {"u": "https://youtube.com/@veryomina", "s": 4.5}, "ig": {"u": "https://instagram.com/veryomina/", "s": 0.8}, "vkv": {"u": "https://vkvideo.ru/@veryomina", "s": 0.035}, "rt": {"u": "https://rutube.ru/channel/1623582/", "s": 0.02}}, "note": "🆕 #1 YouTube РФ в фитнесе — 4,46 млн (апрель 2026). VK Видео 35 тыс. Источник: FitnessData апр.2026 (ФАКТ)"}, {"n": "Екатерина Усманова", "cat": "Бикини-фитнес / GymTeam", "mp": "ig", "ms": 4.0, "er": 2.5, "plats": {"ig": {"u": "https://instagram.com/usmanovakate/", "s": 4.0}, "vk": {"u": "https://vk.com/usmanovakate", "s": 0.5}, "yt": {"u": "https://youtube.com/@UsmanovaTV", "s": 0.51}}, "note": "#1 Instagram фитнес РФ. Чемпионка. Основатель GymTeam. Источник: instagram.com, instavisor.ru"}, {"n": "Дикий Лось", "cat": "Бодибилдинг / развлечения", "mp": "yt", "ms": 3.36, "er": 3.5, "plats": {"yt": {"u": "https://youtube.com/@DikiyLos", "s": 3.83}, "vk": {"u": "https://vk.com/dikiy_los", "s": 0.5}, "tt": {"u": "https://tiktok.com/@dikiy_los", "s": 0.3}}, "note": "🆕 #2 YouTube — 3,36 млн (апрель 2026, обновлено от 3,83 млн). Источник: FitnessData апр.2026"}, {"n": "Никита Серов", "cat": "Диетология / марафоны", "mp": "ig", "ms": 3.5, "er": 2.0, "plats": {"ig": {"u": "https://instagram.com/serovski/", "s": 3.5}, "vk": {"u": "https://vk.com/nikita.serov", "s": 0.4}}, "note": "3,5 млн Instagram. Марафоны, бренд SEROVSKI. Источник: instavisor.ru"}, {"n": "Мася Шпак", "cat": "Женский фитнес / образ жизни", "mp": "ig", "ms": 3.1, "er": 3.5, "plats": {"ig": {"u": "https://instagram.com/masyashpakofficial/", "s": 3.1}, "tt": {"u": "https://tiktok.com/@masyashpak", "s": 0.5}}, "note": "3,1 млн Instagram. Источник: instavisor.ru"}, {"n": "SJBody", "cat": "Набор массы / питание", "mp": "yt", "ms": 2.11, "er": 1.5, "plats": {"yt": {"u": "https://youtube.com/@Sjbody", "s": 2.26}, "ig": {"u": "https://instagram.com/sjbody/", "s": 0.3}, "vk": {"u": "https://vk.com/sjbody", "s": 0.2}}, "note": "🆕 #3 YouTube — 2,11 млн (обновлено от 2,26 млн). Источник: FitnessData апр.2026"}, {"n": "Александр Шпак", "cat": "Бодибилдинг", "mp": "ig", "ms": 2.7, "er": 2.5, "plats": {"ig": {"u": "https://instagram.com/sashashpakofficial/", "s": 2.7}, "yt": {"u": "https://youtube.com/@sashashpak", "s": 0.4}}, "note": "2,7 млн Instagram. Источник: instavisor.ru"}, {"n": "Катя Медушкина", "cat": "Трансформация / похудение", "mp": "yt", "ms": 1.99, "er": 3.2, "plats": {"yt": {"u": "https://youtube.com/@medushkina", "s": 2.04}, "ig": {"u": "https://instagram.com/medushkina/", "s": 1.3}, "vk": {"u": "https://vk.com/medushkina", "s": 0.3}}, "note": "YouTube 2,04 млн + Instagram 1,3 млн. Источник: FitnessData"}, {"n": "Виктория Демидова", "cat": "Женский фитнес", "mp": "ig", "ms": 2.3, "er": 3.0, "plats": {"ig": {"u": "https://instagram.com/demivika/", "s": 2.3}, "tt": {"u": "https://tiktok.com/@demivika", "s": 0.3}}, "note": "2,3 млн Instagram. Источник: instavisor.ru"}, {"n": "Елена Санжаровская", "cat": "Женский фитнес", "mp": "ig", "ms": 1.9, "er": 3.5, "plats": {"ig": {"u": "https://instagram.com/sanzhlena/", "s": 1.9}, "tt": {"u": "https://tiktok.com/@sanzhlena", "s": 0.4}}, "note": "1,9 млн Instagram. Источник: instavisor.ru"}, {"n": "Анастасия Колсанова", "cat": "Женский фитнес", "mp": "ig", "ms": 1.9, "er": 3.8, "plats": {"ig": {"u": "https://instagram.com/kolsanova.fit/", "s": 1.9}, "vk": {"u": "https://vk.com/kolsanova", "s": 0.3}}, "note": "1,9 млн Instagram. Источник: instavisor.ru, fitnessdata.ru"}, {"n": "Дарья Бакулина", "cat": "Спорт и питание", "mp": "ig", "ms": 1.9, "er": 3.2, "plats": {"ig": {"u": "https://instagram.com/bakylina_sport_pp/", "s": 1.9}, "tt": {"u": "https://tiktok.com/@bakylina", "s": 0.3}}, "note": "1,9 млн Instagram. Источник: instavisor.ru"}, {"n": "Sofia Maloletova", "cat": "Йога / фитнес", "mp": "ig", "ms": 1.7, "er": 4.0, "plats": {"ig": {"u": "https://instagram.com/sofia_maloletova/", "s": 1.7}, "tt": {"u": "https://tiktok.com/@sofia_maloletova", "s": 0.5}}, "note": "1,7 млн Instagram. Источник: instavisor.ru"}, {"n": "ЖЖГИСЬ", "cat": "Жиросжигание / кардио", "mp": "yt", "ms": 1.73, "er": 2.0, "plats": {"yt": {"u": "https://youtube.com/@Zhzhgis", "s": 1.72}, "vk": {"u": "https://vk.com/zhzhgis", "s": 0.25}, "vkv": {"u": "https://vkvideo.ru/@zhzhgis", "s": 0.02}}, "note": "1,72 млн YouTube. Источник: FitnessData"}, {"n": "BIOMACHINE (Овчаров)", "cat": "Наука о фитнесе", "mp": "yt", "ms": 1.62, "er": 2.5, "plats": {"yt": {"u": "https://youtube.com/@bmchn", "s": 1.62}, "ig": {"u": "https://instagram.com/biomachine_fit/", "s": 0.2}, "vk": {"u": "https://vk.com/biomachine_fit", "s": 0.15}}, "note": "1,62 млн YouTube. Взрывной рост. Источник: FitnessData"}, {"n": "Ivan Krasavin", "cat": "Реабилитация / спина", "mp": "yt", "ms": 1.6, "er": 2.2, "plats": {"yt": {"u": "https://youtube.com/@IvanKrasavin", "s": 1.6}, "ig": {"u": "https://instagram.com/ivan_krasavin/", "s": 0.2}}, "note": "1,6 млн YouTube. Высокая лояльность. Источник: FitnessData"}, {"n": "Татьяна Метельская", "cat": "Домашние тренировки", "mp": "yt", "ms": 1.44, "er": 1.8, "plats": {"yt": {"u": "https://youtube.com/@yourfit", "s": 1.41}, "vkv": {"u": "https://vkvideo.ru/@your_fit", "s": 0.196}, "vk": {"u": "https://vk.com/your_fit", "s": 0.3}, "ig": {"u": "https://instagram.com/yourfit.ru/", "s": 0.25}}, "note": "🆕 #8 YouTube (рост!). 1,44 млн YouTube, 196 тыс. VK Видео. Источник: FitnessData апр.2026"}, {"n": "Игорь Войтенко", "cat": "Бодибилдинг / мотивация", "mp": "yt", "ms": 1.34, "er": 3.0, "plats": {"yt": {"u": "https://youtube.com/@IgorVoitenko", "s": 1.34}, "vk": {"u": "https://vk.com/voitenko_igor", "s": 0.44}, "rt": {"u": "https://rutube.ru/channel/voitenko/", "s": 0.05}, "ig": {"u": "https://instagram.com/igor_voitenko/", "s": 0.3}}, "note": "1,34 млн YouTube. Пионер рус. фитнес-YouTube. Источник: FitnessData"}, {"n": "Егор ЗАЗОЖ", "cat": "ЗОЖ / питание", "mp": "yt", "ms": 1.29, "er": 2.0, "plats": {"yt": {"u": "https://youtube.com/@egor_zazog", "s": 1.35}, "vk": {"u": "https://vk.com/zazog", "s": 1.4}, "ig": {"u": "https://instagram.com/zazog/", "s": 0.4}}, "note": "1,35 млн YouTube + 1,4 млн VK. Источник: FitnessData"}, {"n": "FitStars", "cat": "Онлайн-платформа", "mp": "vk", "ms": 1.2, "er": 1.5, "plats": {"vk": {"u": "https://vk.com/fitstars", "s": 1.2}, "ig": {"u": "https://instagram.com/fitstars_ru/", "s": 0.5}, "yt": {"u": "https://youtube.com/@FitStars", "s": 0.3}, "fb": {"u": "https://facebook.com/fitstars.ru", "s": 0.12}}, "note": "1,2 млн VK + Facebook. Крупная онлайн-платформа."}, {"n": "Ярослав Брин", "cat": "Силовые / масса", "mp": "yt", "ms": 0.978, "er": 2.2, "plats": {"yt": {"u": "https://youtube.com/@YaroslavBrin", "s": 0.984}, "ig": {"u": "https://instagram.com/yaroslav_brin/", "s": 0.2}}, "note": "984 тыс. YouTube. Источник: FitnessData"}, {"n": "Сергей Бадюк", "cat": "Спорт / личность", "mp": "vk", "ms": 0.95, "er": 2.0, "plats": {"vk": {"u": "https://vk.com/badyuk", "s": 0.95}, "ig": {"u": "https://instagram.com/badyuk/", "s": 0.4}, "fb": {"u": "https://facebook.com/badyuk.official", "s": 0.2}, "yt": {"u": "https://youtube.com/@SergeyBadyuk", "s": 0.25}}, "note": "950 тыс. VK. Facebook-аудитория 35+."}, {"n": "FreshLife28", "cat": "Трансформация / ЗОЖ", "mp": "yt", "ms": 0.946, "er": 2.5, "plats": {"yt": {"u": "https://youtube.com/@Freshlife28", "s": 0.946}, "vk": {"u": "https://vk.com/freshlife28", "s": 0.3}, "ig": {"u": "https://instagram.com/freshlife28/", "s": 0.15}}, "note": "946 тыс. YouTube. Источник: FitnessData"}, {"n": "Виктория ЕВО", "cat": "Фитнес / растяжка", "mp": "yt", "ms": 0.882, "er": 2.8, "plats": {"yt": {"u": "https://youtube.com/@viktoriyaevo", "s": 0.891}, "ig": {"u": "https://instagram.com/viktoriya_evo/", "s": 0.2}}, "note": "891 тыс. YouTube. Источник: FitnessData"}, {"n": "Пенкин Егор", "cat": "ЗОЖ / медицина", "mp": "yt", "ms": 0.83, "er": 2.0, "plats": {"yt": {"u": "https://youtube.com/@PenkinEgor", "s": 0.811}, "vk": {"u": "https://vk.com/penkin_egor", "s": 0.15}}, "note": "811 тыс. YouTube. Источник: FitnessData"}, {"n": "Karalinablog", "cat": "Похудение / самоирония", "mp": "yt", "ms": 0.813, "er": 3.5, "plats": {"yt": {"u": "https://youtube.com/@Karalinablog", "s": 0.777}, "ig": {"u": "https://instagram.com/karalinablog/", "s": 0.3}, "tt": {"u": "https://tiktok.com/@karalinablog", "s": 0.25}}, "note": "777 тыс. YouTube. Источник: FitnessData"}, {"n": "АНДРЕЙ ФИЛИПОВ", "cat": "Силовые / функциональный", "mp": "yt", "ms": 0.736, "er": 3.0, "plats": {"yt": {"u": "https://youtube.com/@ANDREY_FILIPOV", "s": 0.736}, "vk": {"u": "https://vk.com/andrey_filipov", "s": 0.2}, "tt": {"u": "https://tiktok.com/@andrey_filipov", "s": 0.15}}, "note": "736 тыс. YouTube. Источник: FitnessData"}, {"n": "Влад Литвиненко", "cat": "Бодибилдинг", "mp": "yt", "ms": 0.716, "er": 2.8, "plats": {"yt": {"u": "https://youtube.com/@VladLitvinenko", "s": 0.716}, "ig": {"u": "https://instagram.com/vlad_litvinenko/", "s": 0.2}}, "note": "716 тыс. YouTube. Источник: FitnessData"}, {"n": "Yoga chilelavida", "cat": "Йога", "mp": "yt", "ms": 0.712, "er": 2.5, "plats": {"yt": {"u": "https://youtube.com/@yogachilelavida", "s": 0.712}, "ig": {"u": "https://instagram.com/yoga_chilelavida/", "s": 0.3}, "fb": {"u": "https://facebook.com/yogachilelavida", "s": 0.08}}, "note": "712 тыс. YouTube + Facebook. Источник: FitnessData"}, {"n": "Павел Тулюпа", "cat": "Пауэрлифтинг", "mp": "yt", "ms": 0.677, "er": 2.5, "plats": {"yt": {"u": "https://youtube.com/@PavelTulyupa", "s": 0.677}, "ig": {"u": "https://instagram.com/pavel_tulyupa/", "s": 0.15}}, "note": "677 тыс. YouTube. Источник: FitnessData"}, {"n": "Denis Semenikhin", "cat": "Методика тренировок", "mp": "yt", "ms": 0.6, "er": 1.5, "plats": {"yt": {"u": "https://youtube.com/@SemenikhinDenis", "s": 0.6}, "ig": {"u": "https://instagram.com/semenikhin/", "s": 0.3}, "fb": {"u": "https://facebook.com/semenikhin", "s": 0.15}}, "note": "Активен на Facebook (аудитория 35+). Источник: открытые профили"}, {"n": "Юрий Спасокукоцкий", "cat": "Фитнес / диета", "mp": "yt", "ms": 0.608, "er": 1.8, "plats": {"yt": {"u": "https://youtube.com/@spasofit", "s": 0.608}, "vk": {"u": "https://vk.com/spasofit", "s": 0.2}, "rt": {"u": "https://rutube.ru/channel/spasofit/", "s": 0.04}}, "note": "608 тыс. YouTube + Рутуб. Источник: FitnessData"}, {"n": "Smart Ballet", "cat": "Балет / растяжка", "mp": "yt", "ms": 0.566, "er": 3.0, "plats": {"yt": {"u": "https://youtube.com/@SmartBallet", "s": 0.566}, "ig": {"u": "https://instagram.com/smartballet/", "s": 0.3}}, "note": "566 тыс. YouTube. Источник: FitnessData"}, {"n": "Yoga Roggelin", "cat": "Йога", "mp": "yt", "ms": 0.527, "er": 3.0, "plats": {"yt": {"u": "https://youtube.com/@YogaRoggelin", "s": 0.527}, "ig": {"u": "https://instagram.com/yoga_roggelin/", "s": 0.25}, "fb": {"u": "https://facebook.com/yogaroggelin", "s": 0.1}}, "note": "527 тыс. YouTube + Facebook. Источник: FitnessData"}, {"n": "ЗОЖ с Сарматом", "cat": "ЗОЖ / питание", "mp": "yt", "ms": 0.55, "er": 2.2, "plats": {"yt": {"u": "https://youtube.com/@sarmat_zoj", "s": 0.55}, "vk": {"u": "https://vk.com/sarmat_zoj", "s": 0.15}}, "note": "550 тыс. YouTube. Источник: FitnessData"}, {"n": "Мини Пекка", "cat": "TikTok / бодибилдинг", "mp": "tt", "ms": 0.6, "er": 7.0, "plats": {"tt": {"u": "https://tiktok.com/@lit3m1d", "s": 0.6}, "vk": {"u": "https://vk.com/minipekka_fit", "s": 0.2}, "yt": {"u": "https://youtube.com/@MiniPekka", "s": 0.354}}, "note": "Вирусный TikTok."}, {"n": "Tatwole (Дамир Садыков)", "cat": "TikTok / лайфстайл", "mp": "tt", "ms": 0.8, "er": 8.0, "plats": {"tt": {"u": "https://tiktok.com/@tatwole", "s": 0.8}, "vk": {"u": "https://vk.com/tatwole", "s": 0.15}, "ig": {"u": "https://instagram.com/tatwole/", "s": 0.25}}, "note": "18 лет, Самара. Вирусный TikTok."}, {"n": "Ewander", "cat": "TikTok / спорт", "mp": "tt", "ms": 0.5, "er": 7.5, "plats": {"tt": {"u": "https://tiktok.com/@ewander", "s": 0.5}, "vk": {"u": "https://vk.com/ewander_fit", "s": 0.1}}, "note": "TikTok-блогер, связка с Tatwole."}, {"n": "Марина Корпан", "cat": "Дыхательные методики", "mp": "ig", "ms": 0.4, "er": 2.5, "plats": {"ig": {"u": "https://instagram.com/marina_korpan/", "s": 0.4}, "yt": {"u": "https://youtube.com/@MarinaKorpan", "s": 0.373}, "fb": {"u": "https://facebook.com/marinakorpan", "s": 0.15}}, "note": "Facebook-аудитория 40+. Источник: FitnessData"}, {"n": "Люба Йога", "cat": "Йога (VK/Рутуб)", "mp": "vkv", "ms": 0.3, "er": 3.5, "plats": {"vkv": {"u": "https://vkvideo.ru/@lubayoga", "s": 0.12}, "rt": {"u": "https://rutube.ru/channel/lubayoga/", "s": 0.05}, "yt": {"u": "https://youtube.com/@lubayoga", "s": 0.3}, "ig": {"u": "https://instagram.com/lubayoga/", "s": 0.2}}, "note": "Лидер VK Видео и Рутуб в нише йоги."}, {"n": "Симона Солодуха", "cat": "Домашние тренировки", "mp": "vkv", "ms": 0.25, "er": 4.0, "plats": {"vkv": {"u": "https://vkvideo.ru/@simonasolodukha", "s": 0.1}, "rt": {"u": "https://rutube.ru/channel/simonasolodukha/", "s": 0.04}, "ig": {"u": "https://instagram.com/simona_solodukha/", "s": 0.25}}, "note": "Активна на VK Видео и Рутубе."}, {"n": "World Class Online", "cat": "Студийный фитнес", "mp": "vkv", "ms": 0.196, "er": 1.5, "plats": {"vkv": {"u": "https://vkvideo.ru/@worldclass", "s": 0.196}, "rt": {"u": "https://rutube.ru/channel/worldclass/", "s": 0.05}, "yt": {"u": "https://youtube.com/@WorldClassRu", "s": 0.2}}, "note": "196 тыс. VK Видео. Источник: AdIndex/VK дек.2024"}, {"n": "Denis Gusev", "cat": "Проф. бодибилдинг", "mp": "yt", "ms": 0.287, "er": 2.5, "plats": {"yt": {"u": "https://youtube.com/@DenisGusevBB", "s": 0.287}, "ig": {"u": "https://instagram.com/denis_gusev_bb/", "s": 0.3}, "fb": {"u": "https://facebook.com/DenisGusevBodybuilder", "s": 0.05}}, "note": "Facebook. Профессиональный бодибилдинг."}, {"n": "Ольга Байкина", "cat": "Фитнес после родов", "mp": "ig", "ms": 0.973, "er": 4.0, "plats": {"ig": {"u": "https://instagram.com/olga_baykina/", "s": 0.973}, "vk": {"u": "https://vk.com/olga_baykina", "s": 0.2}}, "note": "973 тыс. Instagram. Источник: FitnessData"}, {"n": "Мария Блинова", "cat": "Питание и фитнес", "mp": "ig", "ms": 0.917, "er": 3.8, "plats": {"ig": {"u": "https://instagram.com/mariya_blinova_/", "s": 0.917}, "vk": {"u": "https://vk.com/mariya_blinova", "s": 0.15}}, "note": "917 тыс. Instagram. Источник: FitnessData"}];
+
+var PN = {ig:'Instagram*',fb:'Facebook*',yt:'YouTube',tt:'TikTok',vk:'ВКонтакте',vkv:'VK Видео',rt:'Рутуб'};
+var PC = {ig:'var(--ig)',fb:'var(--fb)',yt:'var(--yt)',tt:'var(--tt)',vk:'var(--vk)',vkv:'var(--vkv)',rt:'var(--rt)'};
+var RR = {ig:.20,fb:.08,yt:.12,tt:.30,vk:.20,vkv:.15,rt:.10};
+
+// ── MODAL: simple, safe ────────────────────────────────────────────
+function showM(t, s, b) {
+  document.getElementById('mT').innerHTML = t;
+  document.getElementById('mS').innerHTML = s || '';
+  document.getElementById('mB').innerHTML = b;
+  document.getElementById('modal').classList.add('open');
+}
+document.getElementById('mClose').addEventListener('click', function() {
+  document.getElementById('modal').classList.remove('open');
+});
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+// ── NAV ────────────────────────────────────────────────────────────
+document.querySelectorAll('.nb').forEach(function(b) {
+  b.addEventListener('click', function() {
+    document.querySelectorAll('.nb').forEach(function(x) { x.classList.remove('active'); });
+    document.querySelectorAll('.pg').forEach(function(x) { x.classList.remove('active'); });
+    this.classList.add('active');
+    document.getElementById('pg-' + this.dataset.p).classList.add('active');
+    window.scrollTo(0, 0);
+  });
+});
+
+// ── FORMAT ─────────────────────────────────────────────────────────
+function fv(v) {
+  if (v === null || v === undefined) return '—';
+  if (v >= 1) return (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + ' млн';
+  if (v >= 0.01) return Math.round(v * 1000).toLocaleString('ru-RU') + ' тыс.';
+  return String(v);
+}
+
+// ── BARS (attach events via JS, not onclick attr) ─────────────────
+function mkBars(id, rows, defC) {
+  defC = defC || 'var(--bl)';
+  var el = document.getElementById(id);
+  if (!el) return;
+  var mx = Math.max.apply(null, rows.map(function(r) { return r.v; }));
+  el.innerHTML = rows.map(function(r, i) {
+    var pct = Math.round(r.v / mx * 100);
+    return '<div class="brw" data-idx="' + i + '">'
+      + '<div class="brl" title="' + r.n + '">' + r.n + '</div>'
+      + '<div class="brt"><div class="brf" style="width:' + pct + '%;background:' + (r.c || defC) + '"></div></div>'
+      + '<div class="brv">' + (r.u ? r.v + r.u : fv(r.v)) + '</div>'
+      + '</div>';
+  }).join('');
+  // Attach events safely
+  el.querySelectorAll('.brw').forEach(function(row) {
+    var i = parseInt(row.dataset.idx);
+    var r = rows[i];
+    if (r && r.cb) {
+      row.addEventListener('click', r.cb);
+    }
+  });
+}
+
+// ── SVG CLICKABLE CHART ────────────────────────────────────────────
+function buildChart() {
+  var svg = document.getElementById('svgM');
+  if (!svg) return;
+  var W = 520, H = 205, ns = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = '';
+  var pad = {l:42, r:18, t:16, b:50};
+  var cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  var vals = MARKET.map(function(d) { return d.v; });
+  var lines = MARKET.filter(function(d) { return d.g !== null; }).map(function(d) { return d.g; });
+  var mx = Math.max.apply(null, vals) * 1.15;
+  var mnL = Math.min.apply(null, lines), mxL = Math.max.apply(null, lines);
+  var bw = cw / MARKET.length * 0.60;
+
+  function mk(t, a) {
+    var e = document.createElementNS(ns, t);
+    for (var k in a) e.setAttribute(k, a[k]);
+    svg.appendChild(e);
+    return e;
+  }
+
+  // Grid
+  for (var i = 0; i < 5; i++) {
+    var y = pad.t + ch * i / 4;
+    mk('line', {x1:pad.l, y1:y, x2:W-pad.r, y2:y, stroke:'rgba(255,255,255,.05)', 'stroke-width':'1'});
+    var tx = mk('text', {x:2, y:y+4, fill:'#6b7fa0', 'font-size':'10'});
+    tx.textContent = Math.round(mx * (1 - i / 4));
+  }
+
+  var pts = [];
+  MARKET.forEach(function(d, i) {
+    var x = pad.l + i * cw / MARKET.length + cw / MARKET.length * 0.20;
+    var bh = d.v / mx * ch, y = pad.t + ch - bh;
+    var clr = i === MARKET.length - 1 ? 'rgba(245,200,66,.6)'
+            : (d.g !== null && d.g < 0 ? 'rgba(255,90,110,.7)' : 'rgba(59,158,255,.75)');
+
+    // Clickable group (no onclick attr — use addEventListener)
+    var g = document.createElementNS(ns, 'g');
+    g.style.cursor = 'pointer';
+    g.style.outline = 'none';
+    (function(dd) {
+      g.addEventListener('click', function() {
+        var gL = dd.g !== null ? (dd.g > 0 ? '+' + dd.g + '%' : dd.g + '%') : '—';
+        showM(
+          dd.y + ': ' + dd.v + ' млрд ₽',
+          'Динамика: ' + gL,
+          '<div class="mb-g"><b>Объём рынка:</b> ' + dd.v + ' млрд ₽<br><b>Рост:</b> ' + gL + '</div>'
+          + '<div class="sb-g">📌 ' + dd.note + '</div>'
+        );
+      });
+    })(d);
+
+    // Hit area
+    var hit = document.createElementNS(ns, 'rect');
+    hit.setAttribute('x', x - 2); hit.setAttribute('y', pad.t);
+    hit.setAttribute('width', bw + 4); hit.setAttribute('height', ch);
+    hit.setAttribute('fill', 'transparent');
+    g.appendChild(hit);
+
+    // Bar rect
+    var rect = document.createElementNS(ns, 'rect');
+    rect.setAttribute('x', x); rect.setAttribute('y', y);
+    rect.setAttribute('width', bw); rect.setAttribute('height', bh);
+    rect.setAttribute('fill', clr); rect.setAttribute('rx', '3');
+    rect.setAttribute('class', 'chart-bar');
+    g.appendChild(rect);
+    svg.appendChild(g);
+
+    // Value label (not in clickable group, no events)
+    var tv = mk('text', {x: x+bw/2, y: y+(bh<18?-3:13), fill:'#fff', 'font-size':'9', 'font-weight':'700', 'text-anchor':'middle', 'pointer-events':'none'});
+    tv.textContent = d.v;
+
+    // X label
+    var xl = mk('text', {x: x+bw/2, y: H-2, fill:'#6b7fa0', 'font-size':'9', 'text-anchor':'end', 'pointer-events':'none',
+                          transform: 'rotate(-32 ' + (x+bw/2) + ' ' + (H-2) + ')'});
+    xl.textContent = d.y;
+
+    if (d.g !== null) {
+      var ly = pad.t + ch - (d.g - mnL) / (mxL - mnL) * ch;
+      pts.push([x + bw/2, ly, d]);
+    }
+  });
+
+  // Growth line
+  if (pts.length > 1) {
+    mk('polyline', {
+      points: pts.map(function(p) { return p[0] + ',' + p[1]; }).join(' '),
+      fill: 'none', stroke: 'var(--or)', 'stroke-width': '2'
+    });
+  }
+
+  // Clickable dots
+  pts.forEach(function(pt) {
+    var g = document.createElementNS(ns, 'g');
+    g.style.cursor = 'pointer';
+    (function(p) {
+      g.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var d = p[2];
+        var gL = d.g > 0 ? '+' + d.g + '%' : d.g + '%';
+        showM(
+          d.y + ': рост ' + gL,
+          'Кликабельная точка линии % роста',
+          '<div class="mb-g"><b>Темп роста:</b> ' + gL + '<br><b>Объём:</b> ' + d.v + ' млрд ₽</div>'
+          + '<div class="sb-g">📌 ' + d.note + '</div>'
+        );
+      });
+    })(pt);
+    var c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', pt[0]); c.setAttribute('cy', pt[1]);
+    c.setAttribute('r', '4'); c.setAttribute('fill', 'var(--or)');
+    c.setAttribute('class', 'chart-dot');
+    g.appendChild(c);
+    var gt = document.createElementNS(ns, 'text');
+    gt.setAttribute('x', pt[0]); gt.setAttribute('y', pt[1] - 8);
+    gt.setAttribute('fill', 'var(--or)'); gt.setAttribute('font-size', '9');
+    gt.setAttribute('font-weight', '700'); gt.setAttribute('text-anchor', 'middle');
+    gt.setAttribute('pointer-events', 'none');
+    gt.textContent = (pt[2].g > 0 ? '+' : '') + pt[2].g + '%';
+    g.appendChild(gt);
+    svg.appendChild(g);
+  });
+
+  // Forecast label
+  var lx = pad.l + (MARKET.length-1) * cw / MARKET.length + cw / MARKET.length * 0.20 + bw/2;
+  var pr = mk('text', {x: lx, y: pad.t - 4, fill: 'var(--gd)', 'font-size': '8', 'text-anchor': 'middle', 'pointer-events': 'none'});
+  pr.textContent = 'ПРОГНОЗ';
+}
+
+// ── KPI CARDS ──────────────────────────────────────────────────────
+function buildKPIs() {
+  var defs = [
+    {l:'Рынок 2025 (FitnessData)', v:'316,5 млрд ₽', n:'+20% к 2024 | НФС: 217 млрд', s:'⚠️ почему два числа', i:0},
+    {l:'🆕 Рост H1 2026 (ФАКТ)',    v:'+11,6%',        n:'Май +16%, Июнь +12% | FitnessData', s:'↗ детали + прогноз', i:1},
+    {l:'Фитнес-объектов',           v:'14 600+',       n:'НФС: 10 429 клубов',          s:'↗ методика',        i:2},
+    {l:'База для DL (ФАКТ)',         v:'7,6 млн',       n:'клиентов | НФС дек.2025',     s:'↗ расчёт DL',       i:3},
+    {l:'Маржа клубов',              v:'7% → 5%',       n:'снижение в 2026 | давление',  s:'↗ шанс для DL',     i:4},
+    {l:'Средний чек / возраст DL',  v:'4 200 ₽',       n:'🆕 26–35 лет: 4 200 ₽/мес (ядро DL)',   s:'↗ расходы по группам', i:5}
+  ];
+  var el = document.getElementById('kpiRow');
+  if (!el) return;
+  el.innerHTML = defs.map(function(k) {
+    return '<div class="card csm" data-kpi="' + k.i + '" style="cursor:pointer">'
+      + '<div class="kl">' + k.l + '</div>'
+      + '<div class="kv">' + k.v + '</div>'
+      + '<div class="kn">' + k.n + '</div>'
+      + '<div class="ks">' + k.s + '</div>'
+      + '</div>';
+  }).join('');
+  el.querySelectorAll('.card').forEach(function(c) {
+    c.addEventListener('click', function() {
+      var idx = parseInt(this.dataset.kpi);
+      var k = KPI_BODIES[idx];
+      showM(k.t, k.s, k.b);
+    });
+  });
+}
+
+// ── PROBLEMS & TRENDS ──────────────────────────────────────────────
+function buildProblems() {
+  var rows = PROBS.map(function(p) {
+    return {
+      n: p.n, v: p.v, u: '%', c: 'var(--rd)',
+      cb: function() {
+        showM(
+          'Проблема: ' + p.n,
+          p.v + '% операторов. Источник: ' + p.src,
+          '<div class="mb-g"><b>Масштаб:</b> ' + p.v + '% клубов.<br>' + p.detail + '</div>'
+          + '<div class="sb-g"><b>Ценность для DL:</b> ' + p.dl + '</div>'
+        );
+      }
+    };
+  });
+  mkBars('bProb', rows, 'var(--rd)');
+}
+
+function buildTrends() {
+  var rows = TRENDS.map(function(t) {
+    return {
+      n: t.n, v: t.v, u: '%', c: 'var(--gn)',
+      cb: function() {
+        showM(
+          'Тренд: ' + t.n,
+          t.v + '% операторов считают перспективным. Источник: ' + t.src,
+          '<div class="mb-g">' + t.detail + '</div>'
+          + '<div class="sb-g"><b>Сценарий DL:</b> ' + t.dl + '</div>'
+        );
+      }
+    };
+  });
+  mkBars('bTrend', rows, 'var(--gn)');
+}
+
+// ── FUNNEL & SEGMENTS ──────────────────────────────────────────────
+function buildFunnel() {
+  var fData = [
+    {n:'7,6 млн клиентов фитнеса', v:7.6, c:'var(--bl)',
+     cb:function(){showM('База: 7,6 млн','НФС дек.2025 — ФАКТ','<div class="mb-g">7,6 млн = люди, регулярно занимающиеся и платящие за фитнес. <a href="https://nationalfitness.ru/2025/12/30/itogi-2025-goda-obobshhennoe-issledovanie-rynka-fitnes-uslug/" target="_blank">НФС дек.2025</a></div>');}},
+    {n:'Контакт с DL (партнёры)',   v:2.28,c:'var(--bl)',
+     cb:function(){showM('Контакт с DL','Модель: ~30% базы','<div class="mb-g">DDX 800 + Spirit 150 + XFIT 250 + прочие ≈ 2,28 млн. Клиенты клубов с приложением.</div><div class="wb-g">МОДЕЛЬ. Реальная цифра = число партнёрских клубов × их клиенты.</div>');}},
+    {n:'Регистрации в DL (8%)',      v:0.182,c:'var(--cy)',
+     cb:function(){showM('Регистрации','Модель: 8% от контакта','<div class="mb-g">8% — типичная freemium B2C конверсия в wellness. Реальная — из пилота с UTM.</div>');}},
+    {n:'Получили 12 наград (40%)',   v:0.073,c:'var(--cy)',
+     cb:function(){showM('12 наград','Модель: 40%','<div class="mb-g">40% начавших доходят до 12-й награды. Зависит от геймификации и активности партнёра.</div>');}},
+    {n:'Стали платными (20%)',       v:0.015,c:'var(--gd)',
+     cb:function(){showM('Стали платными','Модель: 20%','<div class="mb-g">20% от получивших 12 наград → 299 ₽/мес. Критичная конверсия — только пилот покажет реальное значение.</div>');}},
+    {n:'Цель: 2% базы = 152 тыс.',  v:0.152,c:'var(--gn)',
+     cb:function(){showScen(2);}}
+  ];
+  mkBars('bFunnel', fData);
+}
+
+function buildSegs() {
+  var sData = [
+    {n:'Крупные сети (DDX, Spirit…)', v:2.2,
+     cb:function(){showM('Крупные сети','ФАКТ + ОЦЕНКА','<div class="mb-g">🆕 DDX: 1,1 млн клиентов (Forbes июль 2026), 168 клубов. Spirit: ~150 тыс. XFIT: ~250 тыс. Приоритет 1. <a href="https://corporate.ddxfitness.ru" target="_blank">DDX сайт</a></div>');}},
+    {n:'Студии и онлайн-курсы',       v:1.2,
+     cb:function(){showM('Студии','ОЦЕНКА','<div class="mb-g">~1,2 млн. 72% открытий 2025 — студии. Марафоны = идеальны для DL-наград.</div>');}},
+    {n:'Организаторы стартов',         v:0.76,
+     cb:function(){showM('Спортивные старты','ОЦЕНКА DL','<div class="mb-g">~760 тыс. участников/год. Каждый финиш = медаль DL. <a href="https://russiarunning.com" target="_blank">russiarunning.com</a></div>');}},
+    {n:'Медиаканал (инфлюенсеры)',     v:50, c:'var(--vl)',
+     cb:function(){showM('Медиаканал инфлюенсеров','⚠️ НЕ база платных пользователей!','<div class="wb-g"><b>50 млн — GROSS с дублями.</b> Нельзя использовать как базу DL. Это канал привлечения.</div><div class="mb-g">Правильно: выбрать 1 платформу, дедуплицировать, применить воронку → реальная оценка платных DL.</div>');}}
+  ];
+  mkBars('bSegs', sData, 'var(--vl)');
+}
+
+function showScen(pct) {
+  var n = Math.round(7600000 * pct / 100);
+  var rev = Math.round(n * 299 * 12 / 1000000);
+  var labels = {2:'Консервативный', 3:'Рабочий', 5:'Целевой'};
+  var plans = {
+    2: '3–5 крупных сетей + 20 инфлюенсеров + 10 организаторов стартов. Горизонт: 12–18 мес.',
+    3: '10+ клубов + 30 инфлюенсеров + корп. фитнес. Горизонт: 18–24 мес.',
+    5: '20+ клубов + 50 инфлюенсеров + B2B + интеграция CRM. Горизонт: 24–36 мес.'
+  };
+  showM(
+    'Сценарий ' + (labels[pct] || pct + '%') + ': ' + rev + ' млн ₽/год',
+    pct + '% от базы 7,6 млн клиентов',
+    '<div class="mg">'
+    + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Платных</div><b>' + n.toLocaleString('ru-RU') + '</b></div>'
+    + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Ежемес.</div><b>' + (Math.round(n * 299 / 1000000)).toFixed(1) + ' млн ₽</b></div>'
+    + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Год. выручка</div><b style="color:var(--gn)">' + rev + ' млн ₽</b></div>'
+    + '</div>'
+    + '<div class="mb-g"><b>Формула:</b> 7 600 000 × ' + pct + '% = ' + n.toLocaleString('ru-RU') + ' × 299 ₽ × 12 = ' + rev + ' млн ₽/год</div>'
+    + '<div class="sb-g"><b>Как достичь:</b><br>' + (plans[pct] || '') + '</div>'
+    + '<div class="wb-g">Конверсия ' + pct + '% — модель. Реальная — только из пилота.</div>'
+  );
+}
+
+// ── PLATFORMS ──────────────────────────────────────────────────────
+function buildPlatforms() {
+  var cards = document.getElementById('platCards');
+  var tb = document.getElementById('platTb');
+  var ft = document.getElementById('platFt');
+  if (!cards || !tb) return;
+
+  cards.innerHTML = PLATS.map(function(p, i) {
+    var avClr = p.avail.indexOf('✅') >= 0 ? 'var(--gn)' : 'var(--or)';
+    var isBest = p.id === 'yt';
+    return '<div class="card" data-plat="' + i + '" style="border-color:' + (isBest ? 'var(--gd)' : p.clr + '44') + ';cursor:pointer;' + (isBest ? 'background:rgba(245,200,66,.04)' : '') + '">'
+      + (isBest ? '<div style="font-size:10px;color:var(--gd);font-weight:700;margin-bottom:6px">🏆 ЛУЧШИЙ</div>' : '')
+      + '<div style="font-size:22px;margin-bottom:7px">' + p.ic + '</div>'
+      + '<div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:4px">' + p.nm + '</div>'
+      + '<div style="font-size:18px;font-weight:900;color:' + p.clr + ';margin:5px 0">' + fv(p.uniq) + ' <span style="font-size:11px;color:var(--m);font-weight:400">уник.</span></div>'
+      + '<div style="font-size:11px;color:var(--m)">' + p.format + '</div>'
+      + '<div style="font-size:11px;margin-top:5px;color:' + avClr + '">' + p.avail + '</div>'
+      + '<div style="font-size:12px;margin-top:8px;color:var(--gn);font-weight:700">DL (2%): ' + p.dl2pct.toLocaleString('ru-RU') + ' чел.</div>'
+      + '<div style="font-size:11px;color:var(--gd)">' + p.rev_ann + ' млн ₽/год</div>'
+      + '</div>';
+  }).join('');
+
+  cards.querySelectorAll('.card').forEach(function(c) {
+    c.addEventListener('click', function() {
+      var p = PLATS[parseInt(this.dataset.plat)];
+      var avClr = p.avail.indexOf('✅') >= 0 ? 'var(--gn)' : 'var(--or)';
+      showM(
+        p.ic + ' ' + p.nm,
+        p.avail + ' | Reach Rate: ' + p.rr + '%',
+        '<div class="mg">'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Gross</div><b>' + fv(p.gross) + '</b></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Дедупл.</div><b>' + p.dedup + '</b></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Уник. охват</div><b>' + fv(p.uniq) + '</b></div>'
+        + '</div>'
+        + '<div class="mg">'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Reach Rate</div><b>' + p.rr + '%</b></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">ER фитнес</div><b>' + p.er + '</b></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Потенц. DL (2%)</div><b style="color:var(--gn)">' + p.dl2pct.toLocaleString('ru-RU') + '</b></div>'
+        + '</div>'
+        + '<div class="mb-g"><b>Формула:</b><br>' + p.formula + '</div>'
+        + '<div class="sb-g">' + p.note + '</div>'
+        + '<div class="sb-g"><b>ЦА:</b> ' + p.audience + '<br><b>Формат:</b> ' + p.format + '</div>'
+        + '<div class="sb-g"><b>Источник:</b> <a href="' + p.src_url + '" target="_blank">' + p.src + '</a></div>'
+      );
+    });
+  });
+
+  tb.innerHTML = PLATS.map(function(p, i) {
+    var avClr = p.avail.indexOf('✅') >= 0 ? 'var(--gn)' : 'var(--or)';
+    var isBest = p.id === 'yt';
+    return '<tr data-plat="' + i + '" style="' + (isBest ? 'background:rgba(245,200,66,.04)' : '') + ';cursor:pointer">'
+      + '<td><span class="plt ' + p.id + '">' + p.ic + ' ' + p.nm + '</span>' + (isBest ? ' <span style="font-size:9px;color:var(--gd)">★</span>' : '') + '</td>'
+      + '<td style="color:' + avClr + '">' + p.avail + '</td>'
+      + '<td><b>' + fv(p.gross) + '</b></td>'
+      + '<td>' + p.dedup + '</td>'
+      + '<td><b>' + fv(p.uniq) + '</b></td>'
+      + '<td>' + p.rr + '%</td>'
+      + '<td>' + p.er + '</td>'
+      + '<td style="color:var(--gn);font-weight:700">' + p.dl2pct.toLocaleString('ru-RU') + '</td>'
+      + '<td style="color:var(--gd);font-weight:700">' + p.rev_ann + ' млн ₽</td>'
+      + '<td><a href="' + p.src_url + '" target="_blank" class="src-link">↗</a></td>'
+      + '</tr>';
+  }).join('');
+
+  tb.querySelectorAll('tr').forEach(function(tr) {
+    tr.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A') return;
+      var p = PLATS[parseInt(this.dataset.plat)];
+      var avClr = p.avail.indexOf('✅') >= 0 ? 'var(--gn)' : 'var(--or)';
+      showM(p.ic + ' ' + p.nm, p.avail,
+        '<div class="mb-g"><b>Формула:</b><br>' + p.formula + '</div>'
+        + '<div class="sb-g">' + p.note + '</div>'
+        + '<div class="sb-g"><b>Источник:</b> <a href="' + p.src_url + '" target="_blank">' + p.src + '</a></div>'
+      );
+    });
+  });
+
+  var maxDL = Math.max.apply(null, PLATS.map(function(p) { return p.dl2pct; }));
+  var best = PLATS.filter(function(p) { return p.dl2pct === maxDL; })[0];
+  if (ft) {
+    ft.innerHTML = '<tr style="background:rgba(255,140,42,.06)">'
+      + '<td colspan="7" style="color:var(--or);font-weight:700">⚠️ Строки — независимые сценарии. Суммировать «Потенц. платных DL» нельзя!</td>'
+      + '<td style="color:var(--gn);font-weight:700">Лучший: ' + best.nm + ' — ' + maxDL.toLocaleString('ru-RU') + '</td>'
+      + '<td style="color:var(--gd);font-weight:700">' + best.rev_ann + ' млн ₽</td>'
+      + '<td></td></tr>';
+  }
+
+  var dlRows = PLATS.slice().sort(function(a, b) { return b.dl2pct - a.dl2pct; }).map(function(p) {
+    var avail = p.avail.indexOf('✅') >= 0 ? ' ✅' : ' ⚠️';
+    return { n: p.ic + ' ' + p.nm + avail, v: p.dl2pct, c: p.clr,
+      cb: (function(pp) { return function() {
+        showM(pp.nm + ': потенциал DL','2% от уникального охвата',
+          '<div class="mb-g">' + pp.formula + '</div><div class="sb-g">' + pp.note + '</div>');
+      }; })(p)
+    };
+  });
+  mkBars('bPlatDL', dlRows);
+}
+
+// ── ORGS ───────────────────────────────────────────────────────────
+function renderOrgs() {
+  var q = document.getElementById('orgS').value.toLowerCase();
+  var t = document.getElementById('orgT').value;
+  var rows = ORGS.filter(function(o) {
+    return (!t || o.tp === t) && JSON.stringify(o).toLowerCase().indexOf(q) >= 0;
+  });
+  var tbody = document.querySelector('#orgTbl tbody');
+  tbody.innerHTML = rows.map(function(o, i) {
+    var cc = o.ct === 'ФАКТ' ? 'var(--gn)' : 'var(--bl)';
+    return '<tr data-org="' + ORGS.indexOf(o) + '" style="cursor:pointer">'
+      + '<td style="color:var(--m)">' + (i+1) + '</td>'
+      + '<td><b>' + o.n + '</b><div class="mbar"><div class="mbarf" style="width:' + o.dig + '%"></div></div>'
+      + '<small style="font-size:10px;color:var(--m)">' + o.dig + '% цифр.</small></td>'
+      + '<td><span class="tag">' + o.tp + '</span></td>'
+      + '<td style="font-size:12px">' + o.cl + '</td>'
+      + '<td><b>' + (o.clients >= 1000 ? fv(o.clients/1000) : o.clients + ' тыс.') + '</b></td>'
+      + '<td><span style="color:' + cc + ';font-weight:700;font-size:11px">● ' + o.ct + '</span></td>'
+      + '<td><a href="' + o.url + '" target="_blank" style="font-size:11px">' + o.src + '</a></td>'
+      + '<td style="font-size:11px;color:var(--sb)">' + o.why + '</td>'
+      + '<td><a href="' + o.url + '" target="_blank" class="src-link">↗</a></td>'
+      + '</tr>';
+  }).join('');
+
+  tbody.querySelectorAll('tr').forEach(function(tr) {
+    tr.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A') return;
+      var o = ORGS[parseInt(this.dataset.org)];
+      var cc = o.ct === 'ФАКТ' ? 'var(--gn)' : 'var(--bl)';
+      showM(o.n, o.tp + ' | Цифровая готовность: ' + o.dig + '%',
+        '<div class="mg">'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Клубов</div><b>' + o.cl + '</b></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Клиентов</div><b>' + (o.clients >= 1000 ? fv(o.clients/1000) : o.clients + ' тыс.') + '</b><div style="color:' + cc + ';font-size:10px">● ' + o.ct + '</div></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Цифр. готовность</div><b style="color:var(--bl)">' + o.dig + '%</b></div>'
+        + '</div>'
+        + '<div class="mb-g"><b>Источник данных:</b><br>' + o.reach + '</div>'
+        + '<div class="sb-g"><b>Ценность для DL:</b><br>' + o.why + '</div>'
+        + '<div class="sb-g"><b>Сайт:</b> <a href="' + o.url + '" target="_blank">' + o.url + '</a></div>'
+      );
+    });
+  });
+}
+
+var orgTypes = [];
+ORGS.forEach(function(o) { if (orgTypes.indexOf(o.tp) < 0) orgTypes.push(o.tp); });
+var orgSel = document.getElementById('orgT');
+orgTypes.forEach(function(t) { var op = document.createElement('option'); op.value = t; op.textContent = t; orgSel.appendChild(op); });
+document.getElementById('orgS').addEventListener('input', renderOrgs);
+orgSel.addEventListener('change', renderOrgs);
+
+var sOC = ORGS.filter(function(o) { return typeof o.clients === 'number'; }).sort(function(a,b) { return b.clients - a.clients; });
+var mxOC = Math.max.apply(null, sOC.map(function(o) { return o.clients; }));
+document.getElementById('bOC').innerHTML = sOC.map(function(o) {
+  var cc = o.ct === 'ФАКТ' ? 'var(--gn)' : 'var(--bl)';
+  return '<div class="brw" data-org="' + ORGS.indexOf(o) + '">'
+    + '<div class="brl">' + o.n + '</div>'
+    + '<div class="brt"><div class="brf" style="width:' + Math.round(o.clients/mxOC*100) + '%;background:' + cc + '"></div></div>'
+    + '<div class="brv">' + (o.clients >= 1000 ? fv(o.clients/1000) : o.clients + ' тыс.') + ' <span style="color:' + cc + ';font-size:9px">●</span></div>'
+    + '</div>';
+}).join('');
+document.getElementById('bOC').querySelectorAll('.brw').forEach(function(row) {
+  row.addEventListener('click', function() {
+    var o = ORGS[parseInt(this.dataset.org)];
+    var cc = o.ct === 'ФАКТ' ? 'var(--gn)' : 'var(--bl)';
+    showM(o.n, o.tp, '<div class="mb-g">' + o.reach + '</div><div class="sb-g">' + o.why + '</div><div class="sb-g"><a href="' + o.url + '" target="_blank">' + o.url + '</a></div>');
+  });
+});
+
+var mxOD = Math.max.apply(null, ORGS.map(function(o) { return o.dig; }));
+document.getElementById('bOD').innerHTML = ORGS.slice().sort(function(a,b) { return b.dig - a.dig; }).map(function(o) {
+  return '<div class="brw" data-org="' + ORGS.indexOf(o) + '">'
+    + '<div class="brl">' + o.n + '</div>'
+    + '<div class="brt"><div class="brf" style="width:' + Math.round(o.dig/mxOD*100) + '%;background:var(--gn)"></div></div>'
+    + '<div class="brv">' + o.dig + '%</div>'
+    + '</div>';
+}).join('');
+document.getElementById('bOD').querySelectorAll('.brw').forEach(function(row) {
+  row.addEventListener('click', function() {
+    var o = ORGS[parseInt(this.dataset.org)];
+    showM(o.n, 'Цифровая готовность: ' + o.dig + '%', '<div class="mb-g">' + o.why + '</div><div class="sb-g"><a href="' + o.url + '" target="_blank">' + o.url + '</a></div>');
+  });
+});
+renderOrgs();
+
+// ── BLOGGERS ───────────────────────────────────────────────────────
+function renderBlogs() {
+  var q = document.getElementById('bS').value.toLowerCase();
+  var pf = document.getElementById('bP').value;
+  var ct = document.getElementById('bC').value;
+  var rows = BLOGS.filter(function(b) {
+    return JSON.stringify(b).toLowerCase().indexOf(q) >= 0
+      && (!pf || Object.keys(b.plats).indexOf(pf) >= 0)
+      && (!ct || b.cat === ct);
+  });
+  var mxS = Math.max.apply(null, BLOGS.map(function(b) { return b.ms; }));
+  var tbody = document.querySelector('#bTbl tbody');
+  tbody.innerHTML = rows.map(function(b, i) {
+    var pills = Object.keys(b.plats).map(function(p) { return '<span class="plt ' + p + '">' + p.toUpperCase() + '</span>'; }).join('');
+    var links = Object.keys(b.plats).map(function(p) {
+      return '<a href="' + b.plats[p].u + '" target="_blank" class="plt ' + p + '" style="text-decoration:none">' + p.toUpperCase() + ' ' + fv(b.plats[p].s) + '</a>';
+    }).join(' ');
+    var rr = RR[b.mp] || 0.15;
+    var reachK = Math.round(b.ms * 1000 * rr);
+    return '<tr data-blog="' + BLOGS.indexOf(b) + '" style="cursor:pointer">'
+      + '<td style="color:var(--m)">' + (i+1) + '</td>'
+      + '<td><b>' + b.n + '</b><div class="mbar"><div class="mbarf" style="width:' + Math.round(b.ms/mxS*100) + '%"></div></div><small style="font-size:10px;color:var(--m)">' + b.cat + '</small></td>'
+      + '<td>' + pills + '</td>'
+      + '<td><b>' + fv(b.ms) + '</b> <span class="plt ' + b.mp + '">' + b.mp.toUpperCase() + '</span></td>'
+      + '<td>' + reachK + ' тыс./пост</td>'
+      + '<td>' + b.er + '%</td>'
+      + '<td>' + Math.round(b.ms * 1000000 * b.er / 100).toLocaleString('ru-RU') + '</td>'
+      + '<td style="white-space:nowrap">' + links + '</td>'
+      + '</tr>';
+  }).join('');
+
+  tbody.querySelectorAll('tr').forEach(function(tr) {
+    tr.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A') return;
+      var b = BLOGS[parseInt(this.dataset.blog)];
+      var platCards = Object.keys(b.plats).map(function(p) {
+        var d = b.plats[p];
+        var rr = RR[p] || 0.12;
+        var reachK = Math.round(d.s * 1000 * rr);
+        return '<div class="card csm">'
+          + '<span class="plt ' + p + '">' + p.toUpperCase() + ' — ' + (PN[p] || p) + '</span>'
+          + '<b style="font-size:17px;display:block;margin:6px 0 3px">' + fv(d.s) + '</b>'
+          + '<div style="font-size:11px;color:var(--m)">охват/пост: ~' + reachK + ' тыс. (RR ' + Math.round(rr*100) + '%)</div>'
+          + '<a href="' + d.u + '" target="_blank" class="src-link" style="margin-top:5px">↗ ' + d.u.replace('https://','').split('/')[0] + '</a>'
+          + '</div>';
+      }).join('');
+      var totalSubs = Object.keys(b.plats).reduce(function(s, p) { return s + b.plats[p].s; }, 0);
+      var mainRR = RR[b.mp] || 0.12;
+      var payEst = Math.round(b.ms * 1000000 * mainRR * 0.08 * 0.35 * 0.20);
+      showM(b.n, b.cat,
+        '<div class="mg">'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Гл. платформа</div><b>' + fv(b.ms) + '</b><span class="plt ' + b.mp + '">' + b.mp.toUpperCase() + '</span></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">Σ по всем платф.</div><b>' + fv(totalSubs) + '</b><div style="font-size:10px;color:var(--or)">⚠️ с дублями!</div></div>'
+        + '<div class="card csm"><div style="font-size:10px;color:var(--m)">ER (модельный)</div><b>' + b.er + '%</b></div>'
+        + '</div>'
+        + '<h3 style="margin:12px 0 8px">Аккаунты (подписчики + охват/пост):</h3>'
+        + '<div class="g g3">' + platCards + '</div>'
+        + '<div class="mb-g" style="margin-top:12px"><b>О блогере:</b><br>' + b.note + '</div>'
+        + '<div class="mb-g"><b>Воронка DL (только гл. платформа):</b><br>' + fv(b.ms) + ' → охват ' + Math.round(b.ms*1000*mainRR) + ' тыс. → <b>платные DL: ' + payEst + ' чел. / ' + (payEst*299).toLocaleString('ru-RU') + ' ₽/мес</b></div>'
+        + '<div class="wb-g">Воронка модельная. Суммировать платформы одного блогера = ошибка. * Instagram/Facebook ограничены в РФ.</div>'
+      );
+    });
+  });
+}
+
+var allP = [];
+BLOGS.forEach(function(b) { Object.keys(b.plats).forEach(function(p) { if (allP.indexOf(p) < 0) allP.push(p); }); });
+var bPSel = document.getElementById('bP');
+allP.forEach(function(p) { var op = document.createElement('option'); op.value = p; op.textContent = p.toUpperCase() + ' — ' + (PN[p]||p); bPSel.appendChild(op); });
+var allC = [];
+BLOGS.forEach(function(b) { if (allC.indexOf(b.cat) < 0) allC.push(b.cat); });
+var bCSel = document.getElementById('bC');
+allC.forEach(function(c) { var op = document.createElement('option'); op.value = c; op.textContent = c; bCSel.appendChild(op); });
+document.getElementById('bS').addEventListener('input', renderBlogs);
+bPSel.addEventListener('change', renderBlogs);
+bCSel.addEventListener('change', renderBlogs);
+renderBlogs();
+
+var s20 = BLOGS.slice().sort(function(a,b){return b.ms-a.ms;}).slice(0,20);
+var mx20 = s20[0].ms;
+document.getElementById('bT20').innerHTML = s20.map(function(b) {
+  var clr = PC[b.mp] || 'var(--bl)';
+  return '<div class="brw" data-blog="' + BLOGS.indexOf(b) + '">'
+    + '<div class="brl">' + b.n + '</div>'
+    + '<div class="brt"><div class="brf" style="width:' + Math.round(b.ms/mx20*100) + '%;background:' + clr + '"></div></div>'
+    + '<div class="brv">' + fv(b.ms) + '</div>'
+    + '</div>';
+}).join('');
+document.getElementById('bT20').querySelectorAll('.brw').forEach(function(row) {
+  row.addEventListener('click', function() {
+    var b = BLOGS[parseInt(this.dataset.blog)];
+    // trigger table row click simulation — just show modal
+    var mainRR = RR[b.mp] || 0.12;
+    var payEst = Math.round(b.ms * 1000000 * mainRR * 0.08 * 0.35 * 0.20);
+    showM(b.n, b.cat, '<div class="mb-g"><b>О блогере:</b><br>' + b.note + '</div>'
+      + '<div class="mb-g"><b>Воронка DL:</b><br>' + fv(b.ms) + ' → <b>' + payEst + ' платных / ' + (payEst*299).toLocaleString('ru-RU') + ' ₽/мес</b></div>');
+  });
+});
+
+var pTot = {};
+BLOGS.forEach(function(b) { Object.keys(b.plats).forEach(function(p) { pTot[p] = (pTot[p]||0) + b.plats[p].s; }); });
+var sPT = Object.keys(pTot).sort(function(a,b) { return pTot[b] - pTot[a]; });
+var mxPT = pTot[sPT[0]];
+document.getElementById('bPS').innerHTML = sPT.map(function(p) {
+  return '<div class="brw"><div class="brl"><span class="plt ' + p + '">' + p.toUpperCase() + '</span> ' + (PN[p]||p) + '</div>'
+    + '<div class="brt"><div class="brf" style="width:' + Math.round(pTot[p]/mxPT*100) + '%;background:' + (PC[p]||'var(--bl)') + '"></div></div>'
+    + '<div class="brv">' + fv(pTot[p]) + '</div></div>';
+}).join('');
+
+// ── PLAYBOOK STEPS (safe: bodies from STEP_BODIES array) ──────────
+var stepEl = document.getElementById('stepList');
+stepEl.innerHTML = STEP_BODIES.map(function(s) {
+  return '<div class="stp" data-step="' + s.n + '">'
+    + '<div class="stn">' + s.n + '</div>'
+    + '<div><div class="stt">' + s.t + '</div><div class="std">' + s.preview + '</div></div>'
+    + '<span class="bdg ' + s.cls + '">' + s.tm + '</span>'
+    + '</div>';
+}).join('');
+stepEl.querySelectorAll('.stp').forEach(function(el) {
+  el.addEventListener('click', function() {
+    var n = this.dataset.step;
+    var s = STEP_BODIES.filter(function(x) { return x.n === n; })[0];
+    if (s) showM('Шаг ' + s.n + ': ' + s.t, s.tm, s.body);
+  });
+});
+
+
+// Scenario card clicks
+document.querySelectorAll('[data-scen]').forEach(function(el) {
+  el.addEventListener('click', function() {
+    showScen(parseInt(this.dataset.scen));
+  });
+});
+
+// ── INIT ───────────────────────────────────────────────────────────
+buildKPIs();
+buildProblems();
+buildTrends();
+buildFunnel();
+buildSegs();
+buildPlatforms();
+setTimeout(buildChart, 200);
+
+</script>
+</body>
+</html>

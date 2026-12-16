@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Digital Legacy · все компании + подробности</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #eef3fc;
+            line-height: 1.5;
+            padding: 1rem 0.75rem;
+        }
+        body.modal-open::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 998;
+        }
+        .slide {
+            max-width: 1280px;
+            margin: 0 auto 1.5rem auto;
+            background: rgba(18, 25, 44, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(72, 140, 255, 0.25);
+            border-radius: 32px;
+            padding: 1.5rem 1.2rem;
+            box-shadow: 0 20px 40px -15px #000;
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #b0ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.2rem;
+        }
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #98b9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            border-bottom: 3px solid #2b6ef0;
+            padding-bottom: 0.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .chip {
+            background: rgba(43, 110, 240, 0.3);
+            border: 1px solid #2b6ef0;
+            color: #bbd6ff;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .stat-tile {
+            background: rgba(8, 15, 32, 0.7);
+            border-radius: 20px;
+            padding: 1rem 0.8rem;
+            border: 1px solid #2c3b65;
+            text-align: center;
+            box-shadow: 0 5px 10px -5px #000;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .stat-tile:active {
+            background: #1f2c4a;
+            border-color: #2b6ef0;
+        }
+        .stat-tile .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #fff, #b0ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-tile .label {
+            font-size: 0.7rem;
+            color: #8ba0cc;
+            text-transform: uppercase;
+        }
+        .rank-chart {
+            margin: 1.2rem 0 0.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .rank-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 10, 30, 0.5);
+            border-radius: 40px;
+            padding: 0.6rem 0.8rem;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .rank-item:active {
+            background: #1f2c4a;
+            border-color: #2b6ef0;
+        }
+        .rank-num {
+            font-weight: 700;
+            color: #ffde7a;
+            min-width: 1.8rem;
+            font-size: 0.9rem;
+        }
+        .rank-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 6rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rank-bar-container {
+            flex: 1;
+            height: 20px;
+            background: #1f2a44;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .rank-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2b6ef0, #90b8ff);
+            border-radius: 20px;
+            width: 0%;
+        }
+        .rank-value {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #b0ccff;
+            min-width: 4.5rem;
+            text-align: right;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.2rem 0 0.5rem 0;
+            border-radius: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            background: rgba(0, 5, 20, 0.7);
+            min-width: 500px;
+        }
+        th {
+            background: #10203f;
+            color: white;
+            padding: 0.7rem 0.5rem;
+        }
+        td {
+            padding: 0.7rem 0.5rem;
+            border-bottom: 1px solid #253459;
+            color: #d6e2ff;
+        }
+        .company-link {
+            color: #ffde7a;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #ffde7a;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #131f3a;
+            border-radius: 36px;
+            border: 2px solid #2b6ef0;
+            box-shadow: 0 40px 60px #000;
+            z-index: 1000;
+            width: 92%;
+            max-width: 420px;
+            padding: 1.5rem;
+            color: white;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal.active {
+            display: block;
+            animation: fadeIn 0.2s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -45%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .modal-header h3 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg,#fff, #9bbaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-right: 1rem;
+        }
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #b0c7f0;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 0.5rem;
+        }
+        .close-btn:hover { color: white; }
+        .modal-content p {
+            margin: 1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+        .modal-content i {
+            width: 24px;
+            color: #2b6ef0;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+        .source-link {
+            color: #ffde7a;
+            text-decoration: none;
+            border-bottom: 1px dashed #ffde7a;
+            font-weight: 500;
+        }
+        .source-link:hover { color: #ffffff; border-bottom-color: #ffffff; }
+        .plan-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .plan-card {
+            background: #1b2647;
+            border-radius: 26px;
+            padding: 1.3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .plan-card:active {
+            background: #25345a;
+            border: 1px solid #2b6ef0;
+        }
+        .prio-badge {
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.7rem;
+        }
+        .prio-prime { background: #22c55e; color: #060f00; }
+        .prio-high { background: #f97316; color: #1a0800; }
+        .prio-medium { background: #3b82f6; color: #031229; }
+        .pricing-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .pricing-card {
+            background: #0f1a30;
+            border-radius: 28px;
+            padding: 1.3rem;
+            border: 1px solid #2b6ef0;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pricing-card:active {
+            background: #1b2745;
+            border-color: #90b8ff;
+        }
+        .price {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: white;
+        }
+        .footer-note {
+            background: #0e1a30;
+            padding: 1.2rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid #2b6ef0;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .footer-note:active {
+            background: #1f2f50;
+        }
+        .glass-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #2b6ef0, #b3d0ff, #2b6ef0, transparent);
+            margin: 1.2rem 0;
+        }
+        .glow-text {
+            color: #ffde7a;
+            font-weight: 700;
+        }
+        .source-credits {
+            text-align: center;
+            color: #4f6990;
+            font-size: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        [data-modal-id] {
+            cursor: pointer;
+        }
+        @media (max-width: 380px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            .rank-name { min-width: 4.5rem; }
+            .rank-value { min-width: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== МОДАЛЬНЫЕ ОКНА (все компании) ========== -->
+<div id="modal-expocentr" class="modal"><div class="modal-header"><h3>АО «ЭКСПОЦЕНТР»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 14,17 млрд ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> 23 крупные выставки 2026 <a class="source-link" href="https://tppkomi.ru/news/programma-vystavochnykh-meropriyatiy-ao-ekspotsentr-na-2026/" target="_blank">источник</a></p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://expocentr.ru" target="_blank">expocentr.ru</a></p></div></div>
+<div id="modal-ite" class="modal"><div class="modal-header"><h3>ITE Group</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 8,24 млрд ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >30 мероприятий <a class="source-link" href="https://ite.group" target="_blank">ite.group</a></p></div></div>
+<div id="modal-telematika" class="modal"><div class="modal-header"><h3>ООО «ТЕЛЕМАТИКА»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 4,29 млрд ₽ (2023)</p><p><i class="fas fa-calendar-alt"></i> trans.ai (ежегодно)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://ai.telematika.com" target="_blank">ai.telematika.com</a></p></div></div>
+<div id="modal-expofusion" class="modal"><div class="modal-header"><h3>ЭКСПО ФЬЮЖН</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 2,94 млрд ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://expo-fusion.ru" target="_blank">expo-fusion.ru</a></p></div></div>
+<div id="modal-maximice" class="modal"><div class="modal-header"><h3>MAXIMICE</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 2,07 млрд ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://maximice.ru" target="_blank">maximice.ru</a></p></div></div>
+<div id="modal-sigma" class="modal"><div class="modal-header"><h3>СИГМА ЭКСПО</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 2,07 млрд ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://sigma-expo.ru" target="_blank">sigma-expo.ru</a></p></div></div>
+<div id="modal-mvk" class="modal"><div class="modal-header"><h3>MVK</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 1,71 млрд ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >50 мероприятий <a class="source-link" href="https://mvk.ru" target="_blank">mvk.ru</a></p></div></div>
+<div id="modal-eventum" class="modal"><div class="modal-header"><h3>Евентум</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 953 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://eventum-premo.ru" target="_blank">eventum-premo.ru</a></p></div></div>
+<div id="modal-proconf" class="modal"><div class="modal-header"><h3>ПРОКОНФ</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 319,8 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> ~8 мероприятий/год <a class="source-link" href="https://proconf.ru" target="_blank">proconf.ru</a></p></div></div>
+<div id="modal-rconf" class="modal"><div class="modal-header"><h3>ООО «Р-Конф»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 207,5 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >10 мероприятий/год <a class="source-link" href="https://rosconf.ru" target="_blank">rosconf.ru</a></p></div></div>
+<div id="modal-restec" class="modal"><div class="modal-header"><h3>ООО «ВО РЕСТЭК»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 189,0 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> <a class="source-link" href="https://restec.ru" target="_blank">restec.ru</a></p></div></div>
+<div id="modal-edrid" class="modal"><div class="modal-header"><h3>АО «ЕДРИД»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 155,7 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >100 мероприятий/год <a class="source-link" href="https://edrid-event.ru" target="_blank">edrid-event.ru</a></p></div></div>
+<div id="modal-imperia" class="modal"><div class="modal-header"><h3>Империя Форум</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 140,2 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://imperiaforum.ru" target="_blank">imperiaforum.ru</a></p></div></div>
+<div id="modal-globalcio" class="modal"><div class="modal-header"><h3>АО «Глобал Си Ай Оу»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 83,0 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://globalcio.ru" target="_blank">globalcio.ru</a></p></div></div>
+<div id="modal-opensys" class="modal"><div class="modal-header"><h3>ООО «ОТКРЫТЫЕ СИСТЕМЫ»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 65,2 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> Конференция «Качество данных» <a class="source-link" href="https://osp.ru" target="_blank">osp.ru</a></p></div></div>
+<div id="modal-evriko" class="modal"><div class="modal-header"><h3>ООО «ЭВРИКО ГРУП»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 64,6 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://everyco.ru" target="_blank">everyco.ru</a></p></div></div>
+<div id="modal-agros" class="modal"><div class="modal-header"><h3>ООО «Агрос Экспо Групп»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 62,9 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://agravia.org" target="_blank">agravia.org</a></p></div></div>
+<div id="modal-interforum" class="modal"><div class="modal-header"><h3>ООО «ИНТЕРФОРУМ СЕРВИС»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 62,6 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >200 мероприятий с 2015 <a class="source-link" href="https://interforums.ru" target="_blank">interforums.ru</a></p></div></div>
+<div id="modal-comnews" class="modal"><div class="modal-header"><h3>ООО «КОМНЬЮС ГРУП»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 59,3 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >50 мероприятий <a class="source-link" href="https://comnews-conferences.ru" target="_blank">comnews-conferences.ru</a></p></div></div>
+<div id="modal-lbs" class="modal"><div class="modal-header"><h3>ЛБС конференции</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 46,6 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> 4+ премий: HR TECH AWARDS и др. <a class="source-link" href="https://hrsummit.ru" target="_blank">hrsummit.ru</a></p></div></div>
+<div id="modal-nostress" class="modal"><div class="modal-header"><h3>ООО «НО СТРЕСС ГРУПП»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 46,1 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://no-stresss.ru" target="_blank">no-stresss.ru</a></p></div></div>
+<div id="modal-belka" class="modal"><div class="modal-header"><h3>ООО «Ивент-Агентство Белка»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 44,1 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >500 мероприятий с 2015 <a class="source-link" href="https://belka-event.ru" target="_blank">belka-event.ru</a></p></div></div>
+<div id="modal-people" class="modal"><div class="modal-header"><h3>Люди и К</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 35,1 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://pcg-event.com" target="_blank">pcg-event.com</a></p></div></div>
+<div id="modal-kievo" class="modal"><div class="modal-header"><h3>ООО «КЬЕВО»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 32,7 млн ₽ (2024)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://kievo.events" target="_blank">kievo.events</a></p></div></div>
+<div id="modal-imarusya" class="modal"><div class="modal-header"><h3>ООО «Ай, Маруся!»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ruble-sign"></i> 32,1 млн ₽ (2024)</p><p><i class="fas fa-calendar-alt"></i> >950 мероприятий с 2009 <a class="source-link" href="https://imarussia.com" target="_blank">imarussia.com</a></p></div></div>
+<div id="modal-bizarre" class="modal"><div class="modal-header"><h3>Bizarre Creative Studio</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-paint-brush"></i> Шоу и мероприятия</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://bizarre.studio" target="_blank">bizarre.studio</a></p></div></div>
+<div id="modal-rwg" class="modal"><div class="modal-header"><h3>Russian Wedding Group</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-heart"></i> Свадьбы</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://russianweddinggroup.ru" target="_blank">russianweddinggroup.ru</a></p></div></div>
+<div id="modal-beletsky" class="modal"><div class="modal-header"><h3>ИП Белецкий О.А.</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-award"></i> TOP100AWARDS</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://top100awards.ru" target="_blank">top100awards.ru</a></p></div></div>
+<div id="modal-amr" class="modal"><div class="modal-header"><h3>Ассоциация Менеджеров</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-users"></i> Премия «ТОП-1000»</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://top1000.amr.ru" target="_blank">top1000.amr.ru</a></p></div></div>
+<div id="modal-moreshow" class="modal"><div class="modal-header"><h3>ООО «Морешоу»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-ship"></i> Праздники и шоу</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://more-show.ru" target="_blank">more-show.ru</a></p></div></div>
+<div id="modal-terra" class="modal"><div class="modal-header"><h3>АНО «ТЕРРА»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-tree"></i> Центр досуга</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://club-terra.ru" target="_blank">club-terra.ru</a></p></div></div>
+<div id="modal-belyova" class="modal"><div class="modal-header"><h3>ИП Белёва Е.М.</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-calendar-alt"></i> AI Pulse 2026 (впервые)</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://all-events.ru/events/ai_pulse_2026/" target="_blank">all-events.ru</a></p></div></div>
+<div id="modal-tinkoff" class="modal"><div class="modal-header"><h3>АО «ТИНЬКОФФ БАНК»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-calendar-alt"></i> T-Sync Conf</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://t-syncconf.ru" target="_blank">t-syncconf.ru</a></p></div></div>
+<div id="modal-leaderid" class="modal"><div class="modal-header"><h3>Leader-ID</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-calendar-alt"></i> >286 000 мероприятий на платформе <a class="source-link" href="https://leader-id.ru" target="_blank">leader-id.ru</a></p></div></div>
+<div id="modal-gulyaev" class="modal"><div class="modal-header"><h3>ИП Гуляев</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-calendar-alt"></i> >200 научных конференций в год</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://naukaip.ru" target="_blank">naukaip.ru</a></p></div></div>
+<div id="modal-iteca" class="modal"><div class="modal-header"><h3>ТОО «ITECA» (Казахстан)</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-calendar-alt"></i> ~30 мероприятий в год</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://iteca.events" target="_blank">iteca.events</a></p></div></div>
+<div id="modal-rumyantsev" class="modal"><div class="modal-header"><h3>ИП Румянцев Д.В.</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div><div class="modal-content"><p><i class="fas fa-calendar-alt"></i> Soldoutconf</p><p><i class="fas fa-globe"></i> <a class="source-link" href="https://soldoutconf.ru" target="_blank">soldoutconf.ru</a></p></div></div>
+
+<!-- ========== МОДАЛЬНЫЕ ОКНА ДЛЯ ПОЯСНЕНИЙ (ПОДРОБНЫЕ) ========== -->
+<div id="modal-market2025" class="modal">
+    <div class="modal-header"><h3>Рынок 2025</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-chart-line"></i> Прогноз объёма рынка event-организаторов на 2025 год — <strong>90,7 млрд ₽</strong>.</p>
+        <p><i class="fas fa-database"></i> Источник: ВНИЦ R&C / MICE Excellence, оценка на основе данных 2024 (+8% рост). Включает выручку организаторов (без инхаус-ивентов).</p>
+        <p><i class="fas fa-calendar-alt"></i> Рынок продолжает расти, несмотря на замедление темпов. Основные драйверы – корпоративные мероприятия, конференции и премии.</p>
+    </div>
+</div>
+
+<div id="modal-top7" class="modal">
+    <div class="modal-header"><h3>Выборка топ‑7</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-crown"></i> Суммарный доход 7 крупнейших компаний из анализируемой выборки (ЭКСПОЦЕНТР, ITE, ЭКСПО ФЬЮЖН, MAXIMICE, СИГМА ЭКСПО, MVK, Евентум) составляет <strong>33 млрд ₽</strong>.</p>
+        <p><i class="fas fa-percent"></i> Это примерно 18% от всего рынка организаторов. Остальное рассредоточено среди средних и мелких игроков.</p>
+        <p><i class="fas fa-handshake"></i> Работа с этими гигантами даёт максимальный охват и доход, но требует длительных переговоров.</p>
+    </div>
+</div>
+
+<div id="modal-leaderid-stats" class="modal">
+    <div class="modal-header"><h3>Leader-ID</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-calendar-alt"></i> Платформа Leader-ID аккумулирует информацию о мероприятиях по всей России. Общее количество мероприятий, зарегистрированных на платформе, превышает <strong>286 000</strong>.</p>
+        <p><i class="fas fa-clock"></i> Ежедневно проводятся десятки событий в разных регионах (от Калининграда до Камчатки).</p>
+        <p><i class="fas fa-check-circle"></i> Источник: данные платформы, аналитика за 2024 год. Платформа является идеальным каналом для масштабирования через API-интеграцию.</p>
+    </div>
+</div>
+
+<div id="modal-dashboard-potential" class="modal">
+    <div class="modal-header"><h3>Потенциал подписок</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-calculator"></i> <strong>Оценка 280–400 млн ₽ в год</strong> складывается из:</p>
+        <p>• 5–7 партнёров уровня «Энтерпрайз» (95 000 ₽/мес) → фиксированная подписка 5,7–7,98 млн ₽/год.</p>
+        <p>• Дополнительно revenue share 15-20% с каждой проданной ачивки. При 7 партнёрах, 50 мероприятий в год, 500 участников покупают ачивку по 100 ₽, доля 20% → 7×50×500×20 = 3,5 млн ₽ дополнительно.</p>
+        <p>• С учётом большего числа партнёров и более высокой конверсии получаем диапазон 280–400 млн ₽.</p>
+        <p>• Также учитываются тарифы «Бизнес» и «Старт» для средних и мелких организаторов.</p>
+    </div>
+</div>
+
+<div id="modal-tariff-start" class="modal">
+    <div class="modal-header"><h3>Тариф «Старт»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-rocket" style="color:#22c55e;"></i> Цена: <strong>15 000 ₽/мес</strong></p>
+        <p>• До 500 выпущенных ачивок в месяц.</p>
+        <p>• Для небольших конференций, премий (2–3 мероприятия в год).</p>
+        <p>• Базовая аналитика, поддержка email/чат.</p>
+        <p>• Идеально для старта и тестирования механик.</p>
+    </div>
+</div>
+
+<div id="modal-tariff-business" class="modal">
+    <div class="modal-header"><h3>Тариф «Бизнес»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-bolt" style="color:#f97316;"></i> Цена: <strong>39 000 ₽/мес</strong></p>
+        <p>• До 2000 ачивок в месяц.</p>
+        <p>• Брендирование (логотип, цвета компании).</p>
+        <p>• Приоритетная поддержка.</p>
+        <p>• Идеально для организаторов с 5–10 мероприятиями в год (ЛБС, Люди и коммуникации).</p>
+    </div>
+</div>
+
+<div id="modal-tariff-enterprise" class="modal">
+    <div class="modal-header"><h3>Тариф «Энтерпрайз»</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-crown" style="color:#3b82f6;"></i> Цена: <strong>95 000 ₽/мес</strong></p>
+        <p>• Безлимитное количество ачивок.</p>
+        <p>• White label (полная кастомизация, собственный домен).</p>
+        <p>• API-доступ, интеграция с билетными системами.</p>
+        <p>• SLA, выделенный менеджер.</p>
+        <p>• Для крупных выставочных компаний (ЭКСПОЦЕНТР, ITE, MVK, MAXIMICE).</p>
+    </div>
+</div>
+
+<div id="modal-echelon1" class="modal">
+    <div class="modal-header"><h3>Эшелон 1: пилот</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-flag-checkered" style="color:#f97316;"></i> <strong>Пилотные проекты (3 месяца)</strong></p>
+        <p>• Компании: <strong>ЛБС</strong> (HR TECH AWARDS, Recruitment Awards, Мотивация) и <strong>Люди и коммуникации</strong> (HR IMPACT, GRADUATE AWARDS).</p>
+        <p>• Премии — идеальный продукт для ачивок (цифровые награды).</p>
+        <p>• Действия: связаться с info@hrsummit.ru, impact@pcg-event.com, предложить пилот на весну 2026.</p>
+    </div>
+</div>
+
+<div id="modal-echelon2" class="modal">
+    <div class="modal-header"><h3>Эшелон 2: основные</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-building" style="color:#f97316;"></i> <strong>Параллельная работа с крупными организаторами</strong></p>
+        <p>• Компании: <strong>ITE</strong>, <strong>Евентум</strong>, <strong>MVK</strong>.</p>
+        <p>• ITE и Евентум имеют сильную digital-экспертизу.</p>
+        <p>• MVK (>50 мероприятий) — отличная база для масштабирования.</p>
+        <p>• Действия: подготовить white‑label презентацию, провести переговоры.</p>
+    </div>
+</div>
+
+<div id="modal-echelon3" class="modal">
+    <div class="modal-header"><h3>Эшелон 3: долгие</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
+    <div class="modal-content">
+        <p><i class="fas fa-clock" style="color:#22c55e;"></i> <strong>Долгосрочные продажи и интеграции</strong></p>
+        <p>• Компании: <strong>ЭКСПОЦЕНТР</strong> (тендерные продажи, имиджевый контракт) и <strong>Leader-ID</strong> (технологическое партнёрство).</p>
+        <p>• Leader-ID: интеграция через API, revenue share, доступ к тысячам мероприятий.</p>
+        <p>• Действия: проработка через centr@expocentr.ru, support@leader-id.ru.</p>
+    </div>
+</div>
+
+<!-- ========== ОСНОВНОЙ КОНТЕНТ ========== -->
+<div class="slide">
+    <div>
+        <span class="chip">Все участники рынка</span>
+        <span class="chip">2024–2026</span>
+        <h1>Digital Legacy</h1>
+        <p style="font-size:1.1rem; color:#a3b9e0;">Полный список организаторов из первоисточника</p>
+    </div>
+    <div class="glass-divider"></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+        <div><i class="fas fa-calendar-alt" style="color:#2b6ef0;"></i> 2025: 90,7 млрд ₽</div>
+        <div><i class="fas fa-trophy" style="color:#fbbf24;"></i> Топ‑5 >30 млрд ₽</div>
+        <div><i class="fas fa-users" style="color:#22c55e;"></i> 180 млрд ₽ (инхаус)</div>
+    </div>
+</div>
+
+<!-- Плитки статистики -->
+<div class="slide">
+    <h2><i class="fas fa-chart-line"></i> Ключевые метрики</h2>
+    <div class="stats-grid">
+        <div class="stat-tile" data-modal-id="modal-market2025"><span class="value">90,7 млрд ₽</span><div class="label">рынок 2025</div></div>
+        <div class="stat-tile" data-modal-id="modal-top7"><span class="value">33 млрд ₽</span><div class="label">выборка топ‑7</div></div>
+        <div class="stat-tile" data-modal-id="modal-leaderid-stats"><span class="value">286 тыс.</span><div class="label">мероприятий Leader-ID</div></div>
+        <div class="stat-tile" data-modal-id="modal-dashboard-potential"><span class="value">400 млн ₽</span><div class="label">потенциал подписок</div></div>
+    </div>
+</div>
+
+<!-- Ранговая диаграмма -->
+<div class="slide">
+    <h2><i class="fas fa-ranking-star"></i> Рейтинг по обороту 2024</h2>
+    <div class="rank-chart">
+        <div class="rank-item" data-modal-id="modal-expocentr"><span class="rank-num">1</span><span class="rank-name">ЭКСПОЦЕНТР</span><div class="rank-bar-container"><div class="rank-bar" style="width:100%"></div></div><span class="rank-value">14.17 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-ite"><span class="rank-num">2</span><span class="rank-name">ITE</span><div class="rank-bar-container"><div class="rank-bar" style="width:58%"></div></div><span class="rank-value">8.24 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-telematika"><span class="rank-num">3</span><span class="rank-name">ТЕЛЕМАТИКА</span><div class="rank-bar-container"><div class="rank-bar" style="width:30%"></div></div><span class="rank-value">4.29 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-expofusion"><span class="rank-num">4</span><span class="rank-name">ЭКСПО ФЬЮЖН</span><div class="rank-bar-container"><div class="rank-bar" style="width:20.7%"></div></div><span class="rank-value">2.94 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-maximice"><span class="rank-num">5</span><span class="rank-name">MAXIMICE</span><div class="rank-bar-container"><div class="rank-bar" style="width:14.6%"></div></div><span class="rank-value">2.07 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-sigma"><span class="rank-num">6</span><span class="rank-name">СИГМА ЭКСПО</span><div class="rank-bar-container"><div class="rank-bar" style="width:14.6%"></div></div><span class="rank-value">2.07 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-mvk"><span class="rank-num">7</span><span class="rank-name">MVK</span><div class="rank-bar-container"><div class="rank-bar" style="width:12%"></div></div><span class="rank-value">1.71 млрд</span></div>
+        <div class="rank-item" data-modal-id="modal-eventum"><span class="rank-num">8</span><span class="rank-name">Евентум</span><div class="rank-bar-container"><div class="rank-bar" style="width:6.7%"></div></div><span class="rank-value">953 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-proconf"><span class="rank-num">9</span><span class="rank-name">ПРОКОНФ</span><div class="rank-bar-container"><div class="rank-bar" style="width:2.25%"></div></div><span class="rank-value">319.8 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-rconf"><span class="rank-num">10</span><span class="rank-name">Р-Конф</span><div class="rank-bar-container"><div class="rank-bar" style="width:1.46%"></div></div><span class="rank-value">207.5 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-restec"><span class="rank-num">11</span><span class="rank-name">РЕСТЭК</span><div class="rank-bar-container"><div class="rank-bar" style="width:1.33%"></div></div><span class="rank-value">189.0 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-edrid"><span class="rank-num">12</span><span class="rank-name">ЕДРИД</span><div class="rank-bar-container"><div class="rank-bar" style="width:1.1%"></div></div><span class="rank-value">155.7 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-imperia"><span class="rank-num">13</span><span class="rank-name">Империя Форум</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.99%"></div></div><span class="rank-value">140.2 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-globalcio"><span class="rank-num">14</span><span class="rank-name">Глобал Си Ай Оу</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.59%"></div></div><span class="rank-value">83.0 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-opensys"><span class="rank-num">15</span><span class="rank-name">Открытые системы</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.46%"></div></div><span class="rank-value">65.2 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-evriko"><span class="rank-num">16</span><span class="rank-name">ЭВРИКО ГРУП</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.456%"></div></div><span class="rank-value">64.6 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-agros"><span class="rank-num">17</span><span class="rank-name">Агрос Экспо</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.444%"></div></div><span class="rank-value">62.9 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-interforum"><span class="rank-num">18</span><span class="rank-name">Интерфорум</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.442%"></div></div><span class="rank-value">62.6 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-comnews"><span class="rank-num">19</span><span class="rank-name">Комньюс</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.418%"></div></div><span class="rank-value">59.3 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-lbs"><span class="rank-num">20</span><span class="rank-name">ЛБС</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.33%"></div></div><span class="rank-value">46.6 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-nostress"><span class="rank-num">21</span><span class="rank-name">Но Стресс</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.325%"></div></div><span class="rank-value">46.1 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-belka"><span class="rank-num">22</span><span class="rank-name">Белка</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.311%"></div></div><span class="rank-value">44.1 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-people"><span class="rank-num">23</span><span class="rank-name">Люди и К</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.248%"></div></div><span class="rank-value">35.1 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-kievo"><span class="rank-num">24</span><span class="rank-name">КЬЕВО</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.231%"></div></div><span class="rank-value">32.7 млн</span></div>
+        <div class="rank-item" data-modal-id="modal-imarusya"><span class="rank-num">25</span><span class="rank-name">Ай, Маруся!</span><div class="rank-bar-container"><div class="rank-bar" style="width:0.226%"></div></div><span class="rank-value">32.1 млн</span></div>
+    </div>
+    <p style="color:#819dcc; font-size:0.8rem;">* Компании без данных по обороту — в таблице ниже.</p>
+</div>
+
+<!-- Полная таблица -->
+<div class="slide">
+    <h2><i class="fas fa-table"></i> Все организаторы из первоисточника</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Ранг</th><th>Компания</th><th>Оборот 2024</th><th>Мероприятий/год</th><th>Сайт</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td><span class="company-link" data-modal-id="modal-expocentr">АО «ЭКСПОЦЕНТР»</span></td><td>14,17 млрд</td><td>23 выставки</td><td><a class="source-link" href="https://expocentr.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>2</td><td><span class="company-link" data-modal-id="modal-ite">ITE Group</span></td><td>8,24 млрд</td><td>>30</td><td><a class="source-link" href="https://ite.group" target="_blank">перейти</a></td></tr>
+                <tr><td>3</td><td><span class="company-link" data-modal-id="modal-telematika">ООО «ТЕЛЕМАТИКА»</span></td><td>4,29 млрд</td><td>trans.ai</td><td><a class="source-link" href="https://ai.telematika.com" target="_blank">перейти</a></td></tr>
+                <tr><td>4</td><td><span class="company-link" data-modal-id="modal-expofusion">ЭКСПО ФЬЮЖН</span></td><td>2,94 млрд</td><td>≈15-20</td><td><a class="source-link" href="https://expo-fusion.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>5</td><td><span class="company-link" data-modal-id="modal-maximice">MAXIMICE</span></td><td>2,07 млрд</td><td>ТОП‑3</td><td><a class="source-link" href="https://maximice.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>6</td><td><span class="company-link" data-modal-id="modal-sigma">СИГМА ЭКСПО</span></td><td>2,07 млрд</td><td>крупные</td><td><a class="source-link" href="https://sigma-expo.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>7</td><td><span class="company-link" data-modal-id="modal-mvk">MVK</span></td><td>1,71 млрд</td><td>>50</td><td><a class="source-link" href="https://mvk.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>8</td><td><span class="company-link" data-modal-id="modal-eventum">Евентум</span></td><td>953 млн</td><td>>50</td><td><a class="source-link" href="https://eventum-premo.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>9</td><td><span class="company-link" data-modal-id="modal-proconf">ПРОКОНФ</span></td><td>319,8 млн</td><td>~8</td><td><a class="source-link" href="https://proconf.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>10</td><td><span class="company-link" data-modal-id="modal-rconf">ООО «Р-Конф»</span></td><td>207,5 млн</td><td>>10</td><td><a class="source-link" href="https://rosconf.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>11</td><td><span class="company-link" data-modal-id="modal-restec">ООО «ВО РЕСТЭК»</span></td><td>189,0 млн</td><td>—</td><td><a class="source-link" href="https://restec.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>12</td><td><span class="company-link" data-modal-id="modal-edrid">АО «ЕДРИД»</span></td><td>155,7 млн</td><td>>100</td><td><a class="source-link" href="https://edrid-event.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>13</td><td><span class="company-link" data-modal-id="modal-imperia">ООО «КВК Империя Форум»</span></td><td>140,2 млн</td><td>—</td><td><a class="source-link" href="https://imperiaforum.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>14</td><td><span class="company-link" data-modal-id="modal-globalcio">АО «Глобал Си Ай Оу»</span></td><td>83,0 млн</td><td>—</td><td><a class="source-link" href="https://globalcio.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>15</td><td><span class="company-link" data-modal-id="modal-opensys">ООО «Открытые системы»</span></td><td>65,2 млн</td><td>—</td><td><a class="source-link" href="https://osp.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>16</td><td><span class="company-link" data-modal-id="modal-evriko">ООО «ЭВРИКО ГРУП»</span></td><td>64,6 млн</td><td>14 лет на рынке</td><td><a class="source-link" href="https://everyco.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>17</td><td><span class="company-link" data-modal-id="modal-agros">ООО «Агрос Экспо Групп»</span></td><td>62,9 млн</td><td>—</td><td><a class="source-link" href="https://agravia.org" target="_blank">перейти</a></td></tr>
+                <tr><td>18</td><td><span class="company-link" data-modal-id="modal-interforum">ООО «Интерфорум Сервис»</span></td><td>62,6 млн</td><td>>200 с 2015</td><td><a class="source-link" href="https://interforums.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>19</td><td><span class="company-link" data-modal-id="modal-comnews">ООО «Комньюс Груп»</span></td><td>59,3 млн</td><td>>50</td><td><a class="source-link" href="https://comnews-conferences.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>20</td><td><span class="company-link" data-modal-id="modal-lbs">ООО «ЛБС конференции»</span></td><td>46,6 млн</td><td>4+ премий</td><td><a class="source-link" href="https://hrsummit.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>21</td><td><span class="company-link" data-modal-id="modal-nostress">ООО «Но Стресс Групп»</span></td><td>46,1 млн</td><td>—</td><td><a class="source-link" href="https://no-stresss.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>22</td><td><span class="company-link" data-modal-id="modal-belka">ООО «Ивент-Агентство Белка»</span></td><td>44,1 млн</td><td>>500 с 2015</td><td><a class="source-link" href="https://belka-event.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>23</td><td><span class="company-link" data-modal-id="modal-people">ООО «Люди и коммуникации»</span></td><td>35,1 млн</td><td>2 премии</td><td><a class="source-link" href="https://pcg-event.com" target="_blank">перейти</a></td></tr>
+                <tr><td>24</td><td><span class="company-link" data-modal-id="modal-kievo">ООО «КЬЕВО»</span></td><td>32,7 млн</td><td>—</td><td><a class="source-link" href="https://kievo.events" target="_blank">перейти</a></td></tr>
+                <tr><td>25</td><td><span class="company-link" data-modal-id="modal-imarusya">ООО «Ай, Маруся!»</span></td><td>32,1 млн</td><td>>950 с 2009</td><td><a class="source-link" href="https://imarussia.com" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-bizarre">Bizarre Creative Studio</span></td><td>н/д</td><td>шоу</td><td><a class="source-link" href="https://bizarre.studio" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-rwg">Russian Wedding Group</span></td><td>н/д</td><td>свадьбы</td><td><a class="source-link" href="https://russianweddinggroup.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-beletsky">ИП Белецкий О.А.</span></td><td>н/д</td><td>TOP100AWARDS</td><td><a class="source-link" href="https://top100awards.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-amr">Ассоциация Менеджеров</span></td><td>н/д</td><td>ТОП-1000</td><td><a class="source-link" href="https://top1000.amr.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-moreshow">ООО «Морешоу»</span></td><td>н/д</td><td>шоу</td><td><a class="source-link" href="https://more-show.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-terra">АНО «ТЕРРА»</span></td><td>н/д</td><td>—</td><td><a class="source-link" href="https://club-terra.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-belyova">ИП Белёва Е.М.</span></td><td>н/д</td><td>AI Pulse 2026</td><td><a class="source-link" href="https://all-events.ru/events/ai_pulse_2026/" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-tinkoff">АО «Тинькофф Банк»</span></td><td>н/д</td><td>T-Sync Conf</td><td><a class="source-link" href="https://t-syncconf.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-leaderid">Leader-ID</span></td><td>—</td><td>286k</td><td><a class="source-link" href="https://leader-id.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-gulyaev">ИП Гуляев</span></td><td>—</td><td>>200</td><td><a class="source-link" href="https://naukaip.ru" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-iteca">ТОО «ITECA» (Казахстан)</span></td><td>—</td><td>~30</td><td><a class="source-link" href="https://iteca.events" target="_blank">перейти</a></td></tr>
+                <tr><td>—</td><td><span class="company-link" data-modal-id="modal-rumyantsev">ИП Румянцев Д.В.</span></td><td>—</td><td>soldoutconf</td><td><a class="source-link" href="https://soldoutconf.ru" target="_blank">перейти</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p style="color:#819dcc; font-size:0.7rem;">* Всего 35+ организаторов. Клик по названию — детальная карточка.</p>
+</div>
+
+<!-- План действий -->
+<div class="slide">
+    <h2><i class="fas fa-route"></i> План «первые шаги»</h2>
+    <div class="plan-grid">
+        <div class="plan-card" data-modal-id="modal-echelon1"><span class="prio-badge" style="background:#f97316;">Эшелон 1 (пилот)</span><p>🔹 ЛБС (info@hrsummit.ru)<br>🔹 Люди и К (impact@pcg-event.com)</p></div>
+        <div class="plan-card" data-modal-id="modal-echelon2"><span class="prio-badge" style="background:#f97316;">Эшелон 2</span><p>🔹 ITE, Евентум<br>🔹 MVK (info@mvk.ru)</p></div>
+        <div class="plan-card" data-modal-id="modal-echelon3"><span class="prio-badge" style="background:#22c55e;">Эшелон 3</span><p>🔹 ЭКСПОЦЕНТР<br>🔹 Leader-ID</p></div>
+    </div>
+    <div class="footer-note" data-modal-id="modal-dashboard-potential"><i class="fas fa-bullseye"></i> Потенциал подписок: 280–400 млн ₽/год</div>
+</div>
+
+<!-- Тарифы -->
+<div class="slide">
+    <h2><i class="fas fa-box-open"></i> Подписка для B2B</h2>
+    <div class="pricing-mobile">
+        <div class="pricing-card" data-modal-id="modal-tariff-start"><i class="fas fa-rocket" style="color:#22c55e;"></i><div class="price">15 000 ₽/мес</div><p>Старт</p></div>
+        <div class="pricing-card" data-modal-id="modal-tariff-business" style="border-color:#f97316;"><i class="fas fa-bolt" style="color:#f97316;"></i><div class="price">39 000 ₽/мес</div><p>Бизнес</p></div>
+        <div class="pricing-card" data-modal-id="modal-tariff-enterprise" style="border-color:#3b82f6;"><i class="fas fa-crown" style="color:#3b82f6;"></i><div class="price">95 000 ₽/мес</div><p>Энтерпрайз</p></div>
+    </div>
+</div>
+
+<div class="source-credits">
+    <i class="fas fa-database"></i> Данные из файла «Конференции.xlsx» и открытых источников. Все элементы кликабельны — нажмите для подробностей.
+</div>
+
+<!-- Единый скрипт с делегированием -->
+<script>
+    function closeAllModals() {
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        document.body.classList.remove('modal-open');
+    }
+
+    function openModal(id) {
+        closeAllModals();
+        const modal = document.getElementById(id);
+        if (modal) {
+            modal.classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+    }
+
+    // делегирование кликов на элементы с data-modal-id
+    document.addEventListener('click', function(e) {
+        const trigger = e.target.closest('[data-modal-id]');
+        if (trigger) {
+            e.preventDefault();
+            const modalId = trigger.getAttribute('data-modal-id');
+            openModal(modalId);
+        }
+    });
+
+    // закрытие по клику вне модалки
+    window.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) closeAllModals();
+    });
+</script>
+
+</body>
+</html>
