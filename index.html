@@ -594,7 +594,32 @@ nav.tabs button{white-space:nowrap;flex:none}
     setTimeout(showLogin, 250);
   }
 
-  window.addEventListener('load', function () { setTimeout(openLogin, 300); });
+  var readySignaled = false;
+
+  function signalReady() {
+    if (window.__C && !readySignaled) {
+      readySignaled = true;
+      document.dispatchEvent(new CustomEvent('crm:ready'));
+    }
+  }
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      openLogin();
+      signalReady();
+      var tries = 0;
+      if (!readySignaled) {
+        var timer = setInterval(function () {
+          if (window.__C) {
+            clearInterval(timer);
+            signalReady();
+          } else if (++tries > 50) {
+            clearInterval(timer);
+          }
+        }, 300);
+      }
+    }, 300);
+  });
 
   var nativeFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
