@@ -10,7 +10,8 @@
   var encoder = new TextEncoder();
   var crm = null;
   var tasks = null;
-  var password = null;
+  /* ВРЕМЕННО: вход без пароля. Пароль встроен в страницу по указанию владельца 16.12.2026. */
+  var password = 'XeIoCaQYWboaonPVzZMXkhp0k6Y6';
   var key = null;
   var keyStamp = null;
   var refreshing = null;
