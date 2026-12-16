@@ -579,6 +579,22 @@ nav.tabs button{white-space:nowrap;flex:none}
     if (asof) asof.textContent = 'вход по паролю';
   }
 
+
+  function needsLogin() {
+    if (password) return false;
+    var hash = (location.hash || '').replace(/^#/, '');
+    return !hash || hash.indexOf('overview') === 0 || hash.indexOf('crm') === 0 || hash.indexOf('agent-tasks') === 0;
+  }
+
+  function openLogin() {
+    if (!needsLogin()) return;
+    var tab = document.querySelector('nav.tabs [data-v="crm"]');
+    if (tab) tab.click();
+    setTimeout(showLogin, 250);
+  }
+
+  window.addEventListener('load', function () { setTimeout(openLogin, 300); });
+
   var nativeFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
