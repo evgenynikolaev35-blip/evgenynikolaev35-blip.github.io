@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="ru">
-<head><meta name="robots" content="noindex,nofollow">
+<head><script>
+if(window.parent!==window && window.frameElement?.id==='dl-strategy-report'){
+ location.replace('/team/strategy-2eb17c80.html');
+}
+</script><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -3769,6 +3773,7 @@ if(location.hash.startsWith('#advertising')&&!location.hash.includes('yandex-dem
 <style>#v-advertising .ad-subnav button[aria-current=false]{border-color:var(--line);background:transparent}#v-advertising .ad-subnav button[aria-current=page]{box-shadow:inset 0 0 0 1px var(--acc)}</style>
 <style>#v-overview .pr-vk-ad-status{border:1px solid #e8dcc5;background:#fbf7ee;border-radius:9px;padding:12px;margin:12px 0 2px}#v-overview .pr-vk-ad-status small{display:block}#v-overview .pr-vk-ad-status .pr-inline{flex-wrap:wrap;gap:6px}#v-overview .pr-vk-ad-status b{color:#8b6025}</style>
 <style>
+@media(max-width:1260px){header.top .wrap{height:auto;min-height:64px}}
 body.dl-business main{padding:0!important}
 body.dl-business main>.wrap{max-width:none!important;width:100%!important;padding:0!important}
 body.dl-business main>.wrap>:not(#v-business-strategy){display:none!important}
@@ -3786,7 +3791,7 @@ nav.tabs [data-v="business-strategy"]{white-space:nowrap}
  document.body.classList.toggle('dl-business',open);
  if(open){
  fit();
- if(!frame.hasAttribute('src'))frame.src='strategy.html';
+ if(!frame.hasAttribute('src'))frame.src='strategy-2eb17c80.html';
  if(location.hash!=='#business-strategy')history.replaceState(null,'','#business-strategy');
  }else if(location.hash==='#business-strategy')history.replaceState(null,'',location.pathname+location.search);
  }
