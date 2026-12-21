@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Командный Пульс</title><style>*{box-sizing:border-box}body{background:#f5f3ee;color:#17191c;font:16px -apple-system,system-ui;margin:0;padding:16px;display:grid;min-height:96svh;place-items:center}form{width:min(420px,100%);background:#fffdf9;border:1px solid #e6e2d8;box-shadow:0 10px 40px #3423080c;border-radius:20px;padding:26px}small{letter-spacing:2px;color:#7a5c2e}h1{letter-spacing:-1.6px;font-size:34px;margin:12px 0 24px}input,button{width:100%;border-radius:11px;padding:14px;background:white;border:1px solid #ddd7ce;margin:10px 0;font:inherit}button{background:#17191c;color:white;cursor:pointer}p{font-size:13px;color:#6b6b6b}button:disabled{opacity:.6}</style>
+<form><small>DIGITAL LEGACY</small><h1>Пульс команды</h1><label>Пароль команды<input type=password name=password autocomplete=current-password required></label><button>Открыть отчёт ↗</button><p role=status>Доступ для участников проекта</p></form>
+<script>
+(()=>{
+const f=document.querySelector('form'),status=f.querySelector('p'),native=window.fetch.bind(window),sub=crypto.subtle,decode=b=>new TextDecoder().decode(b);
+async function get(path){let res=await native(path,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return new Uint8Array(await res.arrayBuffer())}
+async function unlock(payload,key){return sub.decrypt({name:'AES-GCM',iv:payload.slice(16,28)},key,payload.slice(28))}
+f.onsubmit=async e=>{
+e.preventDefault();f.querySelector('button').disabled=true;status.textContent='Открываем отчёт…';
+try{
+let bytes=await get('app.bin'),material=await sub.importKey('raw',new TextEncoder().encode(f.password.value.trim()),'PBKDF2',false,['deriveKey']);
+const key=await sub.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+let app=JSON.parse(decode(await unlock(bytes,key)));f.password.value='';
+const priv=await sub.importKey('pkcs8',Uint8Array.from(atob(app.priv),c=>c.charCodeAt(0)),{name:'RSA-OAEP',hash:'SHA-256'},false,['unwrapKey']);delete app.priv;
+let cache,inflight,stamp=0,warning='';
+async function sync(){
+const raw=await get('/data/team.bin?t='+Date.now());
+const aes=await sub.unwrapKey('raw',raw.slice(0,384),priv,'RSA-OAEP',{name:'AES-GCM'},false,['decrypt']);
+const data=JSON.parse(decode(await sub.decrypt({name:'AES-GCM',iv:raw.slice(384,396)},aes,raw.slice(396))));
+if(!data.crm.all.length||data.crm.all.length!==data.crm.total)throw Error('CRM');
+for(let r of data.crm.all)r.starts=app.starts[r.id]||[];
+cache=data;stamp=Date.now();warning='';
+}
+async function refresh(){if(Date.now()-stamp<8000)return;inflight??=sync().catch(err=>{if(!cache)throw err;warning='Не удалось обновить данные, показан предыдущий срез.'}).finally(()=>inflight=null);await inflight}
+status.textContent='Проверяем данные CRM…';await refresh();
+window.fetch=async (input,params)=>{let u=new URL(input.url||input,location.href);if(u.origin!==location.origin||!['/api/crm','/api/agent-tasks'].includes(u.pathname))return native(input,params);await refresh();return new Response(JSON.stringify(u.pathname==='/api/crm'?{crm:cache.crm,warning,pending:[]}:cache.tasks),{headers:{'Content-Type':'application/json'}})};
+window.renderStrategy=(child)=>{if(child!==document.getElementById('dl-strategy-report')?.contentWindow)return;let d=child.document;d.open();d.write(app.strategy);d.close()};
+window.getProposal=async()=>URL.createObjectURL(new Blob([await unlock(await get('proposal.bin'),key)],{type:'application/pdf'}));
+document.open();document.write(app.index);document.close();
+document.addEventListener('click',async ev=>{let a=ev.target.closest('a[href="proposal.html"]');if(!a)return;ev.preventDefault();let w=window.open('about:blank','_blank');try{let url=await window.getProposal();if(w)w.location.replace(url);else location.href=url}catch{if(w)w.close();alert('Не удалось загрузить документ.')}})
+}catch(err){status.textContent=err.name==='OperationError'?'Проверьте пароль и повторите вход.':'Данные недоступны. Обновите страницу или повторите вход.';f.querySelector('button').disabled=false}
+}
+})()
+</script></html>

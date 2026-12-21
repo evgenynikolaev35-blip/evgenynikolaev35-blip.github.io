@@ -49,6 +49,11 @@ async function encryptObject(value) {
 
 async function encryptFile(source, target) {
   const value = JSON.parse(await readFile(source, 'utf8'));
+  if (source === crmPath) {
+    const {publish}=await import('./team.mjs');
+    await publish(value, JSON.parse(await readFile(tasksPath,'utf8')),outDir);
+    for(const row of value.all) delete row.audience;
+  }
   const payload = await encryptObject(value);
   await writeFile(target, JSON.stringify(payload));
   return value;

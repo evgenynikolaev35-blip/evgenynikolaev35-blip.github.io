@@ -79,6 +79,13 @@ def build():
                    'k': (0 if why == 'просрочено' else 1 if why == 'срок сегодня' else 2 if why == 'ответ за нами' else 3, -STAGES.index(r[15]) if r[15] in STAGES else 0, -(sil or 0))})
     tl.sort(key=lambda x: x['k'])
     for x in tl: del x['k']
+    def audience(value):
+        m = re.fullmatch(r'(\d+(?:[.,]\d+)?)([kк]|тыс\.?)?', ''.join(value.lower().split()))
+        if m:
+            v = float(m[1].replace(',','.'))*(1000 if m[2] else 1)
+            if v > 0 and v.is_integer(): return int(v)
+    if crm[0][7]!='Аудитория':
+        raise ValueError('CRM: проверьте колонку H')
     allc = []
     extra = {b[0]: pad(b, 17) for b in base[1:] if b and b[0] in byid}
     latest = {}
@@ -91,7 +98,7 @@ def build():
         b = extra.get(r[0], [''] * 17)
         last = latest.get(r[0], [''] * 7)
         tx, src = draft(r)
-        allc.append({'id': r[0], 'n': r[1], 'type': r[2], 'city': r[6], 'url': r[5],
+        allc.append({'id': r[0], 'audience':audience(r[7]), 'n': r[1], 'type': r[2], 'city': r[6], 'url': r[5],
                      'email': b[5], 'phone': b[6], 'tg': b[7], 'inst': b[8],
                      'first': r[10], 'lt': r[11], 'cnt': r[13], 'stage': r[15], 'out': r[17],
                      'last': b[14] or ' '.join(v for v in (last[0], last[4], last[5]) if v),
